@@ -386,7 +386,39 @@ fn screlu_dot(acc: &[i16; HIDDEN], weights: &[i16]) -> i32 {
     }
 }
 
-#[cfg(not(all(target_arch = "x86_64", target_feature = "avx2")))]
+/// AArch64 NEON version. It deliberately uses 16-bit multiply followed by
+/// signed widening multiply, matching the scalar/AVX2 arithmetic exactly;
+/// in particular, it does not use dot-product instructions or change the
+/// network's quantisation.
+#[cfg(all(target_arch = "aarch64", target_feature = "neon"))]
+#[inline(always)]
+fn screlu_dot(acc: &[i16; HIDDEN], weights: &[i16]) -> i32 {
+    use std::arch::aarch64::*;
+    let weights = &weights[..HIDDEN];
+    // SAFETY: NEON is enabled for this target; HIDDEN is 512 or 1024 (both
+    // multiples of eight), and each vector load stays inside the arrays.
+    unsafe {
+        let zero = vdupq_n_s16(0);
+        let qa = vdupq_n_s16(QA as i16);
+        let mut sum = vdupq_n_s32(0);
+        for i in (0..HIDDEN).step_by(8) {
+            let a = vld1q_s16(acc.as_ptr().add(i));
+            let w = vld1q_s16(weights.as_ptr().add(i));
+            let v = vminq_s16(vmaxq_s16(a, zero), qa);
+            // Preserve the scalar formula's i16 wrapping multiply before
+            // widening each signed product to i32.
+            let vw = vmulq_s16(v, w);
+            sum = vaddq_s32(sum, vmull_s16(vget_low_s16(vw), vget_low_s16(v)));
+            sum = vaddq_s32(sum, vmull_s16(vget_high_s16(vw), vget_high_s16(v)));
+        }
+        vaddvq_s32(sum)
+    }
+}
+
+#[cfg(not(any(
+    all(target_arch = "x86_64", target_feature = "avx2"),
+    all(target_arch = "aarch64", target_feature = "neon")
+)))]
 #[inline(always)]
 fn screlu_dot(acc: &[i16; HIDDEN], weights: &[i16]) -> i32 {
     let mut sum = 0i32;
