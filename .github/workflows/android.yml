@@ -1,0 +1,114 @@
+name: Build Android ARM64 (NEON)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/android.yml'
+      - 'src/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'build.rs'
+      - 'nets/**'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Trinity Android ARM64 / NEON
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Rust and Android target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
+          packages: platform-tools
+
+      - name: Install Android NDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "ndk;27.2.12479018"
+          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          if [[ -z "$sdk_root" ]]; then
+            echo "ERROR: Android SDK root was not set by setup-android."
+            exit 1
+          fi
+          ndk="$sdk_root/ndk/27.2.12479018"
+          clang="$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang"
+          test -x "$clang"
+          echo "ANDROID_SDK_ROOT=$sdk_root" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$ndk" >> "$GITHUB_ENV"
+          echo "CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$clang" >> "$GITHUB_ENV"
+
+      - name: Download Trinity's current approved NNUE network
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p nets
+          url="https://github.com/ayman803/trinity-results/raw/refs/heads/main/nets/net-wdl25-900-20261116-1820.nnue"
+          curl --fail --location --silent --show-error --retry 3 --retry-delay 2 \
+            "$url" --output nets/default.nnue
+          expected=12617792
+          actual=$(wc -c < nets/default.nnue | tr -d '[:space:]')
+          if [[ "$actual" != "$expected" ]]; then
+            echo "ERROR: NNUE size is $actual bytes; expected $expected for Trinity's approved 1024-neuron network."
+            exit 1
+          fi
+          echo "Embedded network: nets/default.nnue ($actual bytes)"
+          sha256sum nets/default.nnue
+
+      - name: Run native unit tests
+        run: cargo test --release --locked
+
+      - name: Check native perft
+        shell: bash
+        run: |
+          set -euo pipefail
+          output=$(cargo run --release --locked --quiet -- perft 4)
+          echo "$output"
+          grep -q '197281 nodes' <<< "$output"
+
+      - name: Check native UCI and embedded NNUE
+        shell: bash
+        run: |
+          set -euo pipefail
+          output=$(printf 'uci\nisready\nquit\n' | cargo run --release --locked --quiet)
+          echo "$output"
+          grep -q '^uciok$' <<< "$output"
+          grep -q '^readyok$' <<< "$output"
+          grep -q 'evaluation: NNUE' <<< "$output"
+
+      - name: Build Android ARM64 with NEON
+        run: cargo build --release --locked --target aarch64-linux-android
+
+      - name: Verify Android binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          binary="target/aarch64-linux-android/release/trinity"
+          test -s "$binary"
+          header=$(readelf -h "$binary")
+          echo "$header" | grep -q 'Machine:.*AArch64'
+          file "$binary"
+          mkdir -p dist
+          cp "$binary" dist/trinity-android-arm64-neon
+          chmod +x dist/trinity-android-arm64-neon
+          ls -lh dist/trinity-android-arm64-neon
+
+      - name: Upload Android engine
+        uses: actions/upload-artifact@v4
+        with:
+          name: trinity-android-arm64-neon
+          path: dist/trinity-android-arm64-neon
+          if-no-files-found: error
