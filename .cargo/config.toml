@@ -1,0 +1,5 @@
+# Keep Android's baseline portable across ARM64 devices. AArch64 NEON
+# preserves Trinity's existing signed 16-bit NNUE arithmetic; DotProd is
+# intentionally not enabled.
+[target.aarch64-linux-android]
+rustflags = ["-C", "target-cpu=generic", "-C", "target-feature=+neon"]
