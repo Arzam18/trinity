@@ -172,6 +172,11 @@ network, and the second week merged nothing):
   file is about networks (moredata-600, the WDL lever closed); nothing
   new from forensics or the speed profile. GitHub time goes to
   wdl25-900s2 vs long900s2 (network lane).
+  2026-11-28: nothing running. No idea worth a test: no Scout file this
+  morning; nothing new from forensics or the speed profile. The PC has
+  the last 8 tablebase chunks at 40/60 (2160 of about 4,000 games so
+  far: -6.6 +/- 7.0, undecided) and then the slow-clock calibration
+  pair. Release robustness checks run on today's main in the cloud.
   2026-11-27: nothing running. tm-hump FAILED at 8+0.08 (-3.71 after
   9000) and stood at -4.40 after 6000 at 40/10; dropped, the 40/10 test
   not continued (Changes row). No other idea worth a test: Scout's 27
@@ -1118,6 +1123,9 @@ network, and the second week merged nothing):
   tables on against off -0.09 +/- 3.81 at 10+0.1 (8000 games), 40/60
   continuing; hash-256 40/60 pair; speed check. Release checks for 1.2
   done except those of the freeze day.
+  Updated 28 November (week's close): tested 1 search candidate
+  (tm-hump, failed), merged 0. Friday pair: main +112 over 1.0.0 the
+  same night at 10+0.1. CCRL: 1.0.0 3517 +/- 20, rank 79; rank 50 3574.
 
 ### Speed profile on game positions (28 October; owner with the advisor)
 
@@ -1339,6 +1347,44 @@ small: it ends with KB16-Seed2 unless Seed2 passes against main.
 
 ## Calibrations
 
+CCRL, weekly check of 28 November (ccrl/2026-11-28.md; list of 27
+November): "Trinity 1.0.0 64-bit" 3517 +/- 20 after 438 games (43 wins,
+52 losses, 343 draws, 49.0%), rank 79 on the best-versions list (a week
+ago 3522 +/- 26, 262 games, rank 76-78; the 176 new games, many of them
+the tournament's, were 9 wins, 22 losses, 145 draws). A move of 5, well
+under the 20 that would need a line of its own; the rating is settling
+(the top-100 goal counts as met once it is ranked and settled: ranked
+since 21 November, and two weekly lists within 5 of each other). Rank
+50: 3574 (JustBot 0.5.0, one core, tied with Revenge 4.0 4CPU); rank
+45: 3579; rank 55: 3568. One-core entries hold places down to 3574 at
+rank 49-50, so the top-50 line on one core is 3574. 1.0.0 is 57 below
+it. Calibration opponents on this list: akimbo 3473, Patricia 3489,
+Bread 3521, Prune 3544, Hobbes 3607 +/- 21 (400 games; the script has
+3474, 3488, 3522, 3543, 3612: differences of 1 to 5, left as they are
+until a script change is due anyway).
+GOAL TRACKING (rule 1, an estimate): main = 1.0.0's CCRL rating plus
+main's same-night gap over 1.0.0. At 40/60: +74 +/- 22 (17 November)
+and +58 +/- 19 (23 November, Hash 256; about +62 on the four common
+opponents), together about +66 +/- 14: about 3583, 9 above rank 50. At
+10+0.1: +112 +/- 8 on 27 November (five opponents; +117 on the four
+common ones; +113 on 20 November): about 3632. Skeptic, and the point
+to watch: the gap shrinks as the clock gets slower (+115 at 10+0.1,
+about +66 at 40/60), and CCRL's clock is several times slower again
+than 40/60, so the true figure on CCRL's list is more likely below
+3583 than above it: about level with rank 50, not shown to be above
+it. Second sign that our fast-clock numbers flatter: Hobbes (CCRL 3607)
+holds main to 34% at 10+0.1 and 38% at 40/60, which by itself would
+put main at 3494 and 3529; either Hobbes is much stronger at fast
+clocks than at CCRL's, or main is weaker at CCRL's than our pool says;
+the first is likelier (main's score against it rises with the clock),
+but it is the same warning. To measure the trend instead of guessing
+it, a 40/300 pair (five times slower than 40/60) is queued for the
+free nights before the freeze (Planned, below). Next check: Saturday
+5 December.
+PC work, 22-28 November (runner log, by the day a job ended): 5.1, 0,
+4.9, 0.1, 2.4, 10.2, 8.1 hours; about 4.4 hours a day on average (the
+week's nights went to the tablebase measurement, two calibration pairs
+and the speed check).
 CCRL, weekly check of 21 November (ccrl/2026-11-21.md; list of 21
 November): "Trinity 1.0.0 64-bit" 3522 +/- 26 after 262 games (50.8%),
 now RANKED 76-78 on the best-versions list (a week ago: 3527 +/- 42, 100
@@ -1990,6 +2036,20 @@ drawn games kept as the control.
   two-slot TT prototype (worse or a wash under game pressure). None gets
   a game. Offline node counts resolve about 3-5% at best; small effects
   need games.
+- Slow-clock calibration pair (Session, 28 November): main and 1.0.0
+  at 40/300 (five minutes for 40 moves, five times slower than 40/60),
+  Hash 256, five opponents, 16 rounds (160 games each, about 3.3 hours
+  each: a 40/300 game lasts about 17 minutes, and the runner plans a
+  calibration at 3.4 hours from its history, so a longer job could run
+  into 7 am), on the free nights before the freeze: 2026-11-28-01/-02
+  and 2026-11-28-03/-04, queued behind the tablebase chunks (so most
+  likely Sunday and Monday night). Why: the gap of main over 1.0.0 is
+  +115 at 10+0.1 and about +66 at 40/60, and the goal estimate needs to
+  know where it goes at CCRL's still slower clock. Prediction, before
+  any game: gap +35 to +75 (middle +55), the two nights together at
+  about +/- 37; main against Hobbes 36% to 46%; 0 or 1 games lost on
+  time per run. One night is about +/- 52: no reading from a single
+  night, and a pair split over two nights is labelled as such.
 - Hash-size check (Scout, 7 November): every test and calibration runs
   with Hash 16 MB; at 40/15 about 50x more nodes per move go through the
   table. When the CCRL tester's hash setting is known, run one
