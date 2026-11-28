@@ -177,6 +177,12 @@ network, and the second week merged nothing):
   the last 8 tablebase chunks at 40/60 (2160 of about 4,000 games so
   far: -6.6 +/- 7.0, undecided) and then the slow-clock calibration
   pair. Release robustness checks run on today's main in the cloud.
+  Later (Scout's file came at 8:22 am): no new idea; it looked at the
+  score scale used in training (400, never varied) and set it aside (no
+  direction with a clear forecast). Nothing to queue in either lane.
+  Scout's list is empty: what is left costs speed (a bigger network,
+  closed in October) or days (new data), a question for Ayman and the
+  advisor after 1.2 (rule 8, the revive rule, is the frame for it).
   2026-11-27: nothing running. tm-hump FAILED at 8+0.08 (-3.71 after
   9000) and stood at -4.40 after 6000 at 40/10; dropped, the 40/10 test
   not continued (Changes row). No other idea worth a test: Scout's 27
