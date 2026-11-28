@@ -2556,6 +2556,10 @@ merged by then).
    1.0.0 on them.
 5. At the freeze, on Ayman's word: same-night 40/60 of the release build
    and 1.0.0; a stability run at CCRL-like settings; the package.
+   28 November: the robustness suite passed on today's main (Release
+   checks); the stability run at CCRL-like settings is covered by the
+   40/60 Hash-256 pair of 23 November (1,200 games, no crash, no time
+   loss) and the 40/300 pairs queued for 29-30 November.
 6. ARM (Ayman, 22 November): release.yml now builds a fifth file,
    `trinity-1.2.0-linux-aarch64-musl` (static, GitHub's arm64 runner),
    with the same bench gate as the others; check that it is on the draft
@@ -2713,6 +2717,20 @@ merged by then).
   about two minutes of this run. The caveat of October stands (the test
   separates poorly). The six-engine PC run is step A1 of
   release/RELEASE-1.2.md.
+- Release 1.2, robustness suite (release/README.md) on today's main
+  (28 November, cloud; engine 0a5cf65, bench 948275, against 1.0.0).
+  UCI checks: 18 of 18 passed. Games, 196 in all: Hash 1 MB at 40/4 (80
+  games: 38 wins, 3 losses, 39 draws), Hash 1024 MB at 40/4 (20: 10
+  wins, 10 draws), 2 threads each at 40/8 (16: 5 wins, 1 loss, 10
+  draws), sudden death 5 s with no increment (80: 35 wins, 3 losses, 42
+  draws). No crash, no illegal move, no disconnect, and no game lost on
+  time by main; 1.0.0 lost one on time in sudden death (1 ms over), its
+  known weakness there. One warning from the match program in 80
+  sudden-death games: a line main printed went on past the point where
+  the fifty-move rule ends the game. That concerns the printed line
+  only, not a move played (the search itself scores that point as a
+  draw); noted as cosmetic, not changed before the freeze. Verdict:
+  passes. The one-minute UCI part is repeated on the frozen build.
 - Release 1.2, move similarity on the PC (Ayman, 25 November, about 5 pm
   Pacific; 13-Similarity-Test.bat, main 123325e = the same engine as
   705bf8a, 1000 positions, 100 ms; the engines of the 1.0.0 run plus
