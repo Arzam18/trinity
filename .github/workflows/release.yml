@@ -109,7 +109,7 @@ jobs:
           - Bench: BENCH nodes.
           - Checks against copying: a move-similarity test and a source comparison with several open-source engines, in ESTIMATES.md (section "Release checks").
 
-          Downloads: use `x86-64-v3` on any processor with AVX2 (most made since about 2013); it searches about a third faster than `x86-64-v2`, which is for older processors. `linux-aarch64-musl` is for 64-bit ARM Linux and Android (one static file).
+          Downloads: the `x86-64-v3` (AVX2) file is about 1.5 times as fast as `x86-64-v2`; use `x86-64-v2` only if v3 will not start. `linux-aarch64-musl` is for 64-bit ARM Linux and Android (one static file).
 
           The code is written by Claude (Anthropic's AI), directed and tested by Ayman Mikhail. Licence: GPL-3.0-or-later.
           EOF
