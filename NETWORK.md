@@ -427,6 +427,23 @@ lower is better; the 1024 run's checkpoint rows are still to be pasted):
 
 ### 4. Post-mortem of the 2048 network (16 October)
 
+CORRECTION (29 November; Scout's measurement of the same day,
+scout/2026-11-29.md, 5,800 games at a fixed number of nodes per move, so
+speed is out of the comparison): the 2048 network plays better per node
+than the 1024 one, +36.3 +/- 9.7 at 20,000 nodes and +28.1 +/- 10.4 at
+80,000. So the paragraphs below are wrong on two numbers: its evaluation
+was worth about +30 per node, not "about 0 to -8", and its speed cost at
+8+0.08 was about -60, not -22 to -25 (the ruler of 42 per doubling was
+too low: a doubling of nodes is worth about 100 at the test clocks; the
+network costs 0.56 of a doubling and gains about 0.2 of one). The
+conclusion stands at every clock the project can test: width at 2048 did
+not pay for its speed; near CCRL's clock it would be about level. Its
+integer file is sound (same eval size as the 1024's, correlation 0.98),
+which closes item N4. Gate for any future wider network, before any PC
+night: the same fixed-nodes match in the cloud must show at least +50
+per node for 2048 neurons (+30 for 1536) at 20,000 nodes. Opening that
+question again is Ayman's call (his rule of October closed it).
+
 Result: -29.8 +/- 4.2 in self-play (SPRT #23, 9000 games) against a
 prediction of +15 to +45 and a 70% chance to pass. Both wrong.
 
@@ -819,7 +836,7 @@ since 9 October is hard to read.
 | N2 | Wide network training, 2048 | tools\net\Wide-Network.bat | 2-3 h CPU (convert + shuffle) then about 8-10 h GPU (the 1024 run took 5.0 h); no calibration or SPRT on the PC meanwhile | DONE 15 October 17:51 Pacific: branch net-wide2048-20261015-0709 (10.7 h of training, 72 s per superbatch = 2.4x the 1024 run, above the 1.6-2x guessed; the first start failed on a script bug of Coder 2's, fixed by the Session, data kept) |
 | N3 | Loss of every saved checkpoint on the same positions (condition 1): held-out game positions and training positions | tools\net\Net-Loss.bat | a minute or two of CPU, after N2 | DONE 15 October 17:56 (section 3) |
 | N5 | More-data 1024 network (section 5): after Ayman has put the second Leela file in C:\Trinity\data\leela2 | tools\net\New-Data-Network.bat | about 1 h CPU then 5-6 h GPU; no calibration or SPRT on the PC meanwhile | ready after the download and the Session's review of newdata.ps1 (deletes its own raw parts) |
-| N4 | Quantisation check of the 2048 network (Scout, 16 October): open a Command Prompt in C:\Trinity\tools\net and type `Quant-Check.bat -Branch net-wide2048-20261015-0709 -Checkpoint C:\Trinity\sprt\coder2\checkpoints\trinity-20261015-0709-wide2048-600` | tools\net\Quant-Check.bat | a few minutes of CPU, any time | optional; closes Scout's finding |
+| N4 (CLOSED 29 November: the fixed-nodes games and an eval comparison show the integer file is sound; section 4, correction) | Quantisation check of the 2048 network (Scout, 16 October): open a Command Prompt in C:\Trinity\tools\net and type `Quant-Check.bat -Branch net-wide2048-20261015-0709 -Checkpoint C:\Trinity\sprt\coder2\checkpoints\trinity-20261015-0709-wide2048-600` | tools\net\Quant-Check.bat | a few minutes of CPU, any time | optional; closes Scout's finding |
 
 ## Test requests (lane "network")
 

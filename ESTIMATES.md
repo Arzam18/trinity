@@ -178,6 +178,11 @@ network, and the second week merged nothing):
   closed by its stop rule). The PC has the two 40/300 calibration pairs
   for tonight and tomorrow night. The day went to the freeze: the
   version-number and README changes are prepared on two branches.
+  Later (Scout's file came at 9:44 am): no new idea; a measurement
+  with 5,800 games shows the October wide network is about +30 per node
+  better but loses 0.56 of a doubling in speed, so it still does not
+  pay; the price of speed is corrected (Lessons), NETWORK.md section 4
+  corrected, item N4 closed. Nothing to queue.
   2026-11-28: nothing running. No idea worth a test: no Scout file this
   morning; nothing new from forensics or the speed profile. The PC has
   the last 8 tablebase chunks at 40/60 (2160 of about 4,000 games so
@@ -1308,6 +1313,18 @@ earlier time-use figures carry that small bias).
 
 ## Parked ideas
 
+Note for the talk after 1.2 (Session, 29 November; nothing is reopened
+by this, both items are Ayman's): Scout measured on 29 November that
+the 2048 network is about +30 per node better than the 1024 one (the
+October post-mortem had said about 0). (a) That is the premise the
+teacher-student idea below rests on, and it is now measured instead of
+doubted; its prediction of 17 October stands unrevised (self-play +5 to
++15, 55% to pass), and its open risk is unchanged: the training targets
+are already deep-search scores, which a wider network's static eval may
+not improve on. (b) A wider network itself stays closed; if it is ever
+tried again its gate is a fixed-nodes match in the cloud first (+50 per
+node for 2048 neurons, +30 for 1536; NETWORK.md, section 4).
+
 **PARKED (not started; Ayman's decision, 17 October 2026): idea 6,
 teacher-student.** Use the existing 2048 network (held-out loss 1.3% below
 main's 1024, but 33% slower) to re-score the training positions, then
@@ -1384,7 +1401,11 @@ to watch: the gap shrinks as the clock gets slower (+115 at 10+0.1,
 about +66 at 40/60), and CCRL's clock is several times slower again
 than 40/60, so the true figure on CCRL's list is more likely below
 3583 than above it: about level with rank 50, not shown to be above
-it. Second sign that our fast-clock numbers flatter: Hobbes (CCRL 3607)
+it. One measured reason (Scout, 29 November): part of main's lead is
+speed. By the speed check 1.0.0 runs at 80% of main's speed, about 0.3
+of a doubling, worth about +35 of the +115 at the fast clock (about 100
+a doubling there) and only a few points at CCRL's (where 4 CPUs are
+worth +20 to +30). Second sign that our fast-clock numbers flatter: Hobbes (CCRL 3607)
 holds main to 34% at 10+0.1 and 38% at 40/60, which by itself would
 put main at 3494 and 3529; either Hobbes is much stronger at fast
 clocks than at CCRL's, or main is weaker at CCRL's than our pool says;
@@ -1621,6 +1642,17 @@ was read in trinity-results (last runner log line covered), what was queued.
   refinement. Long, single training runs beat patching.
 - Search tweaks borrowed from stronger engines gave ~0 here; data and
   networks gave almost all the gains.
+- The price of speed (Scout, 29 November): at the test clocks a doubling
+  of search is worth about 100 Elo in self-play, not the 42 of the old
+  ruler. Evidence: fixed-nodes matches (188 at 20,000 nodes, 128 at
+  80,000); #38's split (18% faster, +18.6: 78 a doubling); speed-pick2
+  (+4.6%, +5.6: about 85); nnue-simd alone (+7.7%, +13: about 120); the
+  wide network (0.56 of a doubling slower, about -60). The old ruler
+  came from tm-control (+6.8 for a 12% longer think), but that change
+  only spent the same clock sooner; it never bought more time. At
+  CCRL's clock speed is worth far less (4 CPUs: +20 to +30 on the
+  list). So: price a speed change at about 100 a doubling for a test
+  at 8+0.08, and at a small fraction of that for the CCRL estimate.
 - A search-only measure of where thinking time pays does not predict a
   clock change (tm-hump, 27 November): "what a doubled search finds at
   each move number, judged by a deeper search" forecast about +3 for
