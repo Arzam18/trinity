@@ -15,8 +15,8 @@ frozen bench number before it is attached:
 
 | File | For |
 |---|---|
-| `trinity-1.2.0-windows-x86-64-v3.exe` | Windows, processors with AVX2 (most since about 2013). The file a CCRL tester would use. |
-| `trinity-1.2.0-windows-x86-64-v2.exe` | Windows, older processors |
+| `trinity-1.2.0-windows-x86-64-v3.exe` | Windows, processors with AVX2. The file a CCRL tester would use. |
+| `trinity-1.2.0-windows-x86-64-v2.exe` | Windows, only where the v3 file will not start |
 | `trinity-1.2.0-linux-x86-64-v3` | Linux, AVX2 |
 | `trinity-1.2.0-linux-x86-64-v2` | Linux, older processors |
 | `trinity-1.2.0-linux-aarch64-musl` | 64-bit ARM Linux and Android (one static file) |
@@ -24,12 +24,14 @@ frozen bench number before it is attached:
 The network is inside each file; nothing else is needed. Settings a
 tester sees: `Hash` (MB), `Threads`, `Move Overhead` (ms), `SyzygyPath`.
 
-Which file: the AVX2 file (`x86-64-v3`) on any processor from about 2013
-on. Measured on the PC on 25 November (one thread, Hash 256 MB): it
-searches 2.18 million positions per second, the older-processor file
-1.46 million, a third slower. The release page and README say so in one
-plain line. CCRL's tester already runs the AVX2 file of 1.0.0
-(ESTIMATES.md, Release 1.2, item 4b).
+Which file: the AVX2 file (`x86-64-v3`); the older-processor file
+(`x86-64-v2`) only if v3 will not start. Measured on the PC on 25
+November (one thread, Hash 256 MB): the AVX2 file searches 2.18 million
+positions per second, the older-processor file 1.46 million, so the AVX2
+file is about 1.5 times as fast. The release page and README say so in
+one plain line (wording fixed with the advisor, 29 November). CCRL's
+tester already runs the AVX2 file of 1.0.0 (ESTIMATES.md, Release 1.2,
+item 4b).
 
 ## What the Session does (no steps for Ayman)
 

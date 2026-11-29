@@ -608,3 +608,5 @@ Threads note, naming the five calibration engines in Credits):
 3. Minor: the "How it was built" line still says "CCRL 40/15 rates 1.0.0
    at 3522"; the list of 27 November says 3517 (rank 79). Use "about 3520"
    so it does not go stale every week.
+
+Done (2026-11-29, Session): all three applied. README (branch readme-1.2, 43957a2): "Which file: the x86-64-v3 (AVX2) file is about 1.5 times as fast; use x86-64-v2 only if v3 will not start."; "CCRL 40/15 rates 1.0.0 at about 3520". The same file wording is in the release notes (branch freeze-1.2, 431b822) and in release/RELEASE-1.2.md. The corrected text is with Ayman for his yes; nothing is merged.

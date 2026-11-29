@@ -2135,6 +2135,15 @@ drawn games kept as the control.
   Patricia, Bread, Prune and Hobbes". Your own sentences ("I want to
   build a better mousetrap ...") are untouched. Session's view: yes.
   Yes = it goes in when you publish; No = say what to change.
+  CORRECTED the same day after the advisor's note (branch readme-1.2,
+  43957a2; the release notes on freeze-1.2, 431b822): in (1) the file
+  line now reads "Which file: the x86-64-v3 (AVX2) file is about 1.5
+  times as fast; use x86-64-v2 only if v3 will not start." The first
+  wording, "about a third faster", was wrong: the older file is a third
+  slower (67%), which makes the AVX2 file about 1.5 times as fast; and
+  "any processor from about 2013 on" was not exact. New (5): "CCRL
+  40/15 rates 1.0.0 at 3522" becomes "at about 3520". Still waiting for
+  Ayman's yes on the corrected text.
 
 - 2026-11-26 (Session, from Scout's file of today): may tm-hump be
   tested? Scout measured on Trinity's own games that extra thinking
