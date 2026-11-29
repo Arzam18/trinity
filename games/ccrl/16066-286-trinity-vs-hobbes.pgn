@@ -1,0 +1,25 @@
+[Site "Hobnobbing With Royalty"]
+[Date "2026.11.27"]
+[White "Trinity 1.0.0"]
+[Black "Hobbes 4.0"]
+[Result "1/2-1/2"]
+
+1. e4 {(Book)} e6 {(Book)} 2. d4 {(Book)} d5 {(Book)} 3. e5 {(Book)} c5 {(Book)}
+4. c3 {(Book)} Nc6 {(Book)} 5. Nf3 {(Book)} Bd7 {(Book)}6. a3 {(Book)} f6
+{(Book)} 7. Bd3 {(Book)} Qc7 {(Book)} 8. O-O {(Book)} c4 {(Book)}9. Bc2 {(Bc2)
+0.80/24 8} fxe5 {(fxe5) -0.13/30 22}10. Nxe5 {(Nxe5) 0.58/26 20} Nxe5 {(Nxe5)
+-0.26/32 27} 11. Bf4 {(Bf4) 0.87/29 41} Qb6 {(Qb6) -0.15/34 24}12. Bxe5 {(Bxe5)
+0.78/29 16} Qxb2 {(Qxb2) -0.18/34 22}13. Nd2 {(Nd2 Qxc3 Rb1 b6 Re1 Nf6 Nf3 Qa5
+Ng5 Be7 Re3 O-O-O Nf7 Rhf8 Nxd8 Kxd8 a4 Ne8 Bxh7 Qxa4 Qg4 Kc8 Bg6 Nf6 Qe2)
+0.46/26 11} Qxc3 {(Qxc3) -0.14/34 28}14. Rb1 {(Rb1) 0.25/29 24} b6 {(b6)
+-0.25/34 21} 15. Re1 {(Re1) 0.34/28 21} Nf6 {(Nf6) -0.13/35 24}16. Nf3 {(Nf3)
+0.06/27 15} O-O-O {(O-O-O Ng5 Qa5 Nf7 Be7 h4 Rhf8 Nxd8 Kxd8 a4 Kc8 h5 h6 Qe2 Kb7
+Ra1 Rc8 Bg6 a6 Reb1 Qc3 Ra2 Bd8 f3) -0.17/31 20}17. Ng5 {(Ng5) 0.01/28 17} Qa5
+{(Qa5) -0.16/35 56} 18. Nf7 {(Nf7) 0.48/28 13} Be7 {(Be7) -0.16/34 19}19. Re3
+{(Re3) 0.63/29 11} Rhf8 {(Rhf8) -0.15/32 21}20. Nxd8 {(Nxd8) 0.70/27 17} Kxd8
+{(Kxd8) -0.19/30 21} 21. a4 {(Rh3) 0.17/28 28} Ne8 {(Ne8) -0.18/31 27}22. Qe2
+{(Qe2) 0.23/29 31} g6 {(g6) -0.12/29 31}23. g4 {(g4) 0.01/30 28} Rf7 {(Rf7)
+0.00/39 50} 24. Bg3 {(Bg3) 0.01/31 15} Bd6 {(Bd6) 0.00/40 17}25. Bh4+ {(Bh4+ Be7
+Bg3) -0.01/33 13} Be7 {(Be7) 0.00/51 23}26. Bg3 {(Bg3) 0.01/37 28} Bd6 {(Bd6)
+0.00/47 27} 27. Bh4+ {(Bh4+) 0.01/36 28} Be7 {(Be7) 0.00/53 24}28. Bg3 {(Bg3)
+0.01/38 48} 1/2-1/2

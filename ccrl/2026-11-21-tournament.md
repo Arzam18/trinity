@@ -264,6 +264,29 @@ kingside opened (70.f5, 71.f6) Trinity's queen gave perpetual check
 judgement was the accurate one. Final standings to be recorded when the
 event ends (9th of 16 after 230 games).
 
+## Games 279-348 (27-29 November): nine draws and a loss; 21.5/44 (4 wins, 35 draws, 5 losses)
+- #279 Trinity - Valkand, draw at move 145. Trinity +2.9 by its own count
+  from move 38 (rook ending, two pawns up on paper); Valkand -1.1 the whole
+  way; Trinity's own score fell to 0 by move 89 and it was held.
+- #286 Trinity - Hobbes, draw at move 28 by repetition (Bg3/Bh4+), level.
+- #293 Trinity - PZChessBot, draw at move 70. Trinity +1.0 to +1.8 from the
+  book (it won the exchange, Bxa8); PZChessBot held a rook ending.
+- #300 Trinity - ZigQueen, draw at move 61, queen ending, level.
+- #307 Trinity - Heimdall, draw (from the site's table; no PGN).
+- #314 Trinity - NARC Genesys, draw at move 78. NARC printed +3.6 to +5
+  for 60 moves while Trinity said 0.00: NARC's own scale (see 25 Nov
+  correction), not a Trinity escape.
+- #321 Trinity - Ember, draw at move 59, opposite bishops.
+- #330 Erebus - Trinity, draw at move 75. Trinity worse from the book
+  (-0.8 at its first move, -2.3 at move 30); defended and held.
+- #339 CeylonDemon - Trinity, draw at move 179. Trinity +2 to +3 by its own
+  count at moves 105-125 (rook and knight against rook and bishop, after
+  ...e3-e2); the edge faded and it was drawn. Candidate for the referee:
+  was there a win?
+- #348 Cinder - Trinity, LOSS as Black at move 58. King's Indian Saemisch
+  from the book; Trinity -1.0 at its first move and never better; Cinder
+  won the d6 pawn and the a-pawn ran.
+
 ## Correction (advisor, 27 November): the event did NOT end at 30 games
 I assumed a double round robin (240 games) without checking the Info
 tab; a third cycle is running. Graham's forum post (pasted by Ayman 27 Nov):
