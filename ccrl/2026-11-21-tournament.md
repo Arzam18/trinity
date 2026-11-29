@@ -264,6 +264,13 @@ kingside opened (70.f5, 71.f6) Trinity's queen gave perpetual check
 judgement was the accurate one. Final standings to be recorded when the
 event ends (9th of 16 after 230 games).
 
+## Games 357, 366 (29 November): two draws; 22.5/46 (4 wins, 37 draws, 5 losses)
+- #357 Crownd - Trinity, draw at move 22: both sides traded into a
+  perpetual check (Qg3+/Qh3+), level throughout.
+- #366 Trinity - Ayano, draw at move 81, level throughout; Trinity about
+  -0.3 to -0.7 in the middlegame, then a queen-and-rook ending drawn by
+  perpetual check.
+
 ## Games 279-348 (27-29 November): nine draws and a loss; 21.5/44 (4 wins, 35 draws, 5 losses)
 - #279 Trinity - Valkand, draw at move 145. Trinity +2.9 by its own count
   from move 38 (rook ending, two pawns up on paper); Valkand -1.1 the whole

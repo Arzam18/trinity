@@ -1,0 +1,20 @@
+[Site "Hobnobbing With Royalty"]
+[Date "2026.11.29"]
+[White "crownd"]
+[Black "Trinity 1.0.0"]
+[Result "1/2-1/2"]
+
+1. e4 {(Book)} e5 {(Book)} 2. Nf3 {(Book)} Nc6 {(Book)}3. Bc4 {(Book)} Bc5
+{(Book)} 4. c3 {(Book)} Nf6 {(Book)} 5. b4 {(Book)} Bb6 {(Book)}6. d3 {(Book)}
+d6 {(Book)} 7. a4 {(Book)} a5 {(Book)} 8. b5 {(Book)} Ne7 {(Book)}9. O-O {()
+-0.16/25 15} O-O {(O-O) 0.03/23 19}10. Nbd2 {(Nbd2) 0.02/30 36} Ng6 {(Ng6)
+-0.16/26 22}11. Bb3 {(Bb3) 0.00/33 25} Bg4 {(Bg4 h3 Bh5 Kh1 Qd7 Qc2 c6 Nh2 cxb5
+g4 Nh4 axb5 d5 exd5 Bg6 c4 Bd4 Ra2 Bc5 f3 h6 Ba4 Qc7) 0.23/24 16}12. h3 {(h3)
+0.00/31 21} Bh5 {(Bh5) 0.35/22 10}13. Nc4 {(Nc4) 0.00/37 33} Nh4 {(Nh4) -0.01/25
+13} 14. Nxb6 {(Nxb6) 0.00/40 23} cxb6 {(cxb6) 0.01/33 28}15. g4 {(g4) 0.00/43
+26} Nxg4 {(Nxg4) -0.01/34 11}16. Nxh4 {(Nxh4) 0.00/47 23} Qxh4 {(Qxh4) 0.01/37
+15} 17. hxg4 {(hxg4) 0.00/51 40} Bxg4 {(Bxg4) -0.01/40 14}18. f3 {(f3) 0.00/55
+29} Qg3+ {(Qg3+) 0.01/42 31}19. Kh1 {(Kh1) 0.00/57 19} Qh3+ {(Qh3+ Kg1 Qg3+)
+-0.01/38 12} 20. Kg1 {(Kg1) 0.00/59 24} Qg3+ {(Qg3+) 0.01/41 39}21. Kh1 {(Kh1)
+0.00/60 39} Qh4+ {(Qh4+) -0.01/47 45}22. Kg1 {(Kg1) 0.00/60 26} Qg3+ {(Qg3+)
+-0.01/44 30} 1/2-1/2
