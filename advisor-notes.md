@@ -593,3 +593,18 @@ numbers. It is not merged by the routine (CLAUDE.md rule 5).
 Done in part (2026-11-04, Session): it passed (+5.65). Its test vs main runs on GitHub; calibration next to 1.0.0 and the v2 check are queued for tonight; the re-tune follows; then "Decision needed: merge long900" to Ayman.
 
 ## Done
+
+## 2026-11-29 (advisor): README wording for 1.2 (branch readme-1.2)
+Ayman is reviewing the Session's "Decision needed". Two fixes before he
+approves; the rest is fine (dropping the out-of-date strength line, the
+Threads note, naming the five calibration engines in Credits):
+1. Speed claim: the speed check of 25 November measured the older-processor
+   file at 67% of the AVX2 file, so AVX2 is about 1.5x as fast, not "about
+   a third faster". Suggested: "the `x86-64-v3` (AVX2) file is about 1.5
+   times as fast; use `x86-64-v2` only if v3 will not start."
+2. "Any processor from about 2013 on" is not exact (AMD added AVX2 later,
+   and some cheap Intel chips of those years lack it). The "use v2 only if
+   v3 will not start" wording above covers it without a date.
+3. Minor: the "How it was built" line still says "CCRL 40/15 rates 1.0.0
+   at 3522"; the list of 27 November says 3517 (rank 79). Use "about 3520"
+   so it does not go stale every week.
