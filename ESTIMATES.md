@@ -2144,6 +2144,12 @@ drawn games kept as the control.
   "any processor from about 2013 on" was not exact. New (5): "CCRL
   40/15 rates 1.0.0 at 3522" becomes "at about 3520". Still waiting for
   Ayman's yes on the corrected text.
+  DECIDED 29 November, about 9:45 am Pacific (Ayman: "yes", with the
+  advisor's one change): approved. The change: Credits keep a thank-you
+  to the CCRL testers with the link: "... akimbo, Patricia, Bread,
+  Prune and Hobbes; and the CCRL testers, who rate it." Done on branch
+  readme-1.2 (c1badbd). Not merged: it goes into main on the day 1.2 is
+  published.
 
 - 2026-11-26 (Session, from Scout's file of today): may tm-hump be
   tested? Scout measured on Trinity's own games that extra thinking
@@ -2547,6 +2553,8 @@ merged by then).
    40/15 rates 1.0.0 at 3522" that the advisor added on 22 November (the
    list of 27 November says 3517); the wording is put to Ayman
    (Decisions needed, 29 November).
+   APPROVED by Ayman 29 November with the advisor's fixes and a
+   thank-you to the CCRL testers in Credits (readme-1.2 at c1badbd).
 4. Package plan and steps for Ayman (item 4): WRITTEN 25 November,
    release/RELEASE-1.2.md (five files, what the Session does at the
    freeze, and Ayman's steps A to F with what he will see).
