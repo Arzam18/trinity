@@ -57,7 +57,8 @@ train networks and run SPRT tests. [GUIDE.md](GUIDE.md) explains them.
   Fiekas.
 - Testing: [fastchess](https://github.com/Disservin/fastchess), Stefan
   Pohl's UHO books, python-chess for perft checks, and the engines
-  Trinity is measured against: akimbo, Patricia, Bread, Prune and Hobbes.
+  Trinity is measured against: akimbo, Patricia, Bread, Prune and Hobbes;
+  and the [CCRL](https://computerchess.org.uk/ccrl/) testers, who rate it.
 - Ideas: the Chess Programming Wiki and the open engine community.
 
 ## Licence
