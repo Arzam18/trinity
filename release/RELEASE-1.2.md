@@ -34,9 +34,12 @@ plain line. CCRL's tester already runs the AVX2 file of 1.0.0
 ## What the Session does (no steps for Ayman)
 
 At the freeze, on Ayman's "freeze":
-1. Version number 1.2.0 in Cargo.toml; README tester text (the drafted
-   edits of 18 November); record the frozen commit's full id and its
-   bench number in ESTIMATES.md. Tag `v1.2.0` on that commit.
+1. Version number 1.2.0 and the release-notes lines (branch freeze-1.2,
+   prepared 29 November) are merged into main; the frozen commit's full
+   id and its bench number are recorded in ESTIMATES.md; tag `v1.2.0`
+   on that commit. The README tester text (branch readme-1.2) goes in
+   on the day the release is published, after step E, because it links
+   to the 1.2.0 release page.
 2. Robustness suite on the frozen build (release/README.md): UCI checks
    and the game checks against 1.0.0.
 3. Queue on the PC, the same night: 40/60 calibration of the frozen

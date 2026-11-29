@@ -172,6 +172,12 @@ network, and the second week merged nothing):
   file is about networks (moredata-600, the WDL lever closed); nothing
   new from forensics or the speed profile. GitHub time goes to
   wdl25-900s2 vs long900s2 (network lane).
+  2026-11-29: nothing running. No idea worth a test: no Scout file this
+  morning; Scout's list was empty yesterday. The tablebase measurement
+  is finished (40/60: -2.38 +/- 5.04 after 4080; no measurable cost,
+  closed by its stop rule). The PC has the two 40/300 calibration pairs
+  for tonight and tomorrow night. The day went to the freeze: the
+  version-number and README changes are prepared on two branches.
   2026-11-28: nothing running. No idea worth a test: no Scout file this
   morning; nothing new from forensics or the speed profile. The PC has
   the last 8 tablebase chunks at 40/60 (2160 of about 4,000 games so
@@ -2112,6 +2118,24 @@ drawn games kept as the control.
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
 
+- 2026-11-29 (Session, release work): is this README wording right for
+  the day 1.2 is published (about 3 December)? Four changes, on branch
+  readme-1.2, nothing public yet. (1) "For testers" names 1.2.0 as the
+  current release, drops "The next release won't come before 1.0.0 has
+  a CCRL rating", and adds: "Which file: x86-64-v3 (AVX2) on any
+  processor from about 2013 on; it searches about a third faster than
+  x86-64-v2, which is for older processors. linux-aarch64-musl is for
+  64-bit ARM Linux and Android." (2) The line "Strength: about 3450 on
+  the CCRL scale ... The goal is the CCRL top 100 (about 3455) by
+  October 2027" is taken out (both numbers are out of date); "Every
+  prediction and result is logged in ESTIMATES.md, including the ones
+  that went wrong" stays. (3) UCI options: "Threads (more than one
+  thread is supported)". (4) Credits, Testing: "the engines on the CCRL
+  list" becomes "the engines Trinity is measured against: akimbo,
+  Patricia, Bread, Prune and Hobbes". Your own sentences ("I want to
+  build a better mousetrap ...") are untouched. Session's view: yes.
+  Yes = it goes in when you publish; No = say what to change.
+
 - 2026-11-26 (Session, from Scout's file of today): may tm-hump be
   tested? Scout measured on Trinity's own games that extra thinking
   finds almost nothing in the first six moves after the book and the
@@ -2504,6 +2528,16 @@ merged by then).
    100" strength line, and "the engines on the CCRL list" in Testing),
    point "For testers" at 1.2, and add one line that Trinity supports
    Threads (advisor, 17 November). Drafted 18 November.
+   PREPARED 29 November as two branches, neither merged: freeze-1.2
+   (18d7210: version 1.2.0 in Cargo.toml and Cargo.lock, so the engine
+   answers "Trinity 1.2.0", bench 948275 unchanged; release notes say
+   which file to use and what changed since 1.0.0) for the freeze on
+   Ayman's word; readme-1.2 (2f33955: the README wording) for the day
+   the release is published, not the freeze: its "current release" link
+   to 1.2.0 would be dead until then. The README keeps the line "CCRL
+   40/15 rates 1.0.0 at 3522" that the advisor added on 22 November (the
+   list of 27 November says 3517); the wording is put to Ayman
+   (Decisions needed, 29 November).
 4. Package plan and steps for Ayman (item 4): WRITTEN 25 November,
    release/RELEASE-1.2.md (five files, what the Session does at the
    freeze, and Ayman's steps A to F with what he will see).
