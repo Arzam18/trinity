@@ -5,9 +5,9 @@ A UCI chess engine in Rust with an NNUE evaluation.
 **For testers:** the current release is
 [1.2.0](https://github.com/ayman803/trinity/releases/tag/v1.2.0). The
 `main` branch is ongoing development and is not meant for testing.
-Which file: `x86-64-v3` (AVX2) on any processor from about 2013 on; it
-searches about a third faster than `x86-64-v2`, which is for older
-processors. `linux-aarch64-musl` is for 64-bit ARM Linux and Android.
+Which file: the `x86-64-v3` (AVX2) file is about 1.5 times as fast;
+use `x86-64-v2` only if v3 will not start. `linux-aarch64-musl` is for
+64-bit ARM Linux and Android.
 
 I want to build a better mousetrap. I'm not a programmer, so Claude writes the code and I call the shots. I'd rather try an original idea and fail than to have no original ideas at all.
 
@@ -30,7 +30,7 @@ is built into the binary. `trinity bench` prints `<nodes> nodes <nps> nps`.
 UCI options: `Hash`, `Threads` (more than one thread is supported),
 `Move Overhead`, `SyzygyPath`.
 
-**How it was built:** [the story, with numbers](docs/how-trinity-was-built.md): written by Claude, directed and tested by a non-programmer; CCRL 40/15 rates 1.0.0 at 3522.
+**How it was built:** [the story, with numbers](docs/how-trinity-was-built.md): written by Claude, directed and tested by a non-programmer; CCRL 40/15 rates 1.0.0 at about 3520.
 
 ## What's inside
 
