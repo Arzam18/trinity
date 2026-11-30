@@ -626,3 +626,9 @@ all in games/ccrl/, notes in ccrl/2026-11-21-tournament.md:
    If yes, that is input for the network lane after 1.2, not a 1.2 change.
 Report per game in ESTIMATES.md ("Tournament games: referee check"),
 with one line on the pattern.
+Addition (advisor, 30 November, same note): the tournament games are
+1.0.0. For items 2 and 3, also give main's own evaluation of the same
+positions (as in the 23 November comparison), so we know whether today's
+network still rates those rook endings too high. Ayman, 30 November: the
+freeze (1 December) and the release schedule do not change whatever the
+check finds; any finding is for after 1.2.
