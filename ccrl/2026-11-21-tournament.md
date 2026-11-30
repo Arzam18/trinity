@@ -264,6 +264,16 @@ kingside opened (70.f5, 71.f6) Trinity's queen gave perpetual check
 judgement was the accurate one. Final standings to be recorded when the
 event ends (9th of 16 after 230 games).
 
+## Games 375, 384, 392 (30 November): three draws; 24/49 (4 wins, 40 draws, 5 losses)
+- #375 Trinity - ngn, draw at move 48 (exchange sacrifice 14.Rxf6 by
+  Trinity, level queen ending, perpetual check).
+- #384 Trinity - StockDory, draw at move 60. Trinity -0.5 to -0.8 from the
+  book; held a rook ending; 59.h8=R (the new piece is taken at once, so
+  rook or queen made no difference).
+- #392 clrsrc - Trinity, draw at move 69. Trinity +0.7 to +1.5 by its own
+  count (moves 9-36, after 11.Bxg6 hxg6); clrsrc defended to a level rook
+  ending.
+
 ## Games 357, 366 (29 November): two draws; 22.5/46 (4 wins, 37 draws, 5 losses)
 - #357 Crownd - Trinity, draw at move 22: both sides traded into a
   perpetual check (Qg3+/Qh3+), level throughout.
