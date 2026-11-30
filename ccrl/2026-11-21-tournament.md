@@ -264,6 +264,14 @@ kingside opened (70.f5, 71.f6) Trinity's queen gave perpetual check
 judgement was the accurate one. Final standings to be recorded when the
 event ends (9th of 16 after 230 games).
 
+## Game 406 (30 November): loss to Hobbes; 24.5/51 (4 wins, 41 draws, 6 losses)
+- #406 Hobbes - Trinity, LOSS as Black at move 60. French Advance from the
+  book; Trinity castled long (9...O-O-O) and was slightly worse (-0.2 to
+  -0.5) until 17...e5 (-1.0); after 21...Bxf4 22.Ng3 Bxe3 23.fxe3 White's
+  queen and rooks broke in on the kingside (26.Bxh7, 28.Rf7), -3 by move
+  27, then the d-pawn decided it. Referee question: was 16...Rhg8 / 17...e5
+  the mistake, or was the long-castled position already bad?
+
 ## Game 399 (30 November): draw; 24.5/50 (4 wins, 41 draws, 5 losses)
 - #399 Valkand - Trinity, draw at move 137. Trinity +0.9 to +1.7 by its
   own count from move 9 to 34 (won the a-pawn, 29...Qxa2); Valkand
