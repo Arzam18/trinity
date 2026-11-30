@@ -264,6 +264,13 @@ kingside opened (70.f5, 71.f6) Trinity's queen gave perpetual check
 judgement was the accurate one. Final standings to be recorded when the
 event ends (9th of 16 after 230 games).
 
+## Game 399 (30 November): draw; 24.5/50 (4 wins, 41 draws, 5 losses)
+- #399 Valkand - Trinity, draw at move 137. Trinity +0.9 to +1.7 by its
+  own count from move 9 to 34 (won the a-pawn, 29...Qxa2); Valkand
+  returned material for a rook ending a pawn down (Trinity +0.9, then
+  +0.56) that it held for 90 moves. Second candidate for the referee
+  (with #339): was there a win between moves 20 and 40?
+
 ## Games 375, 384, 392 (30 November): three draws; 24/49 (4 wins, 40 draws, 5 losses)
 - #375 Trinity - ngn, draw at move 48 (exchange sacrifice 14.Rxf6 by
   Trinity, level queen ending, perpetual check).
