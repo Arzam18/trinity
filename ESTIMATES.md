@@ -172,6 +172,12 @@ network, and the second week merged nothing):
   file is about networks (moredata-600, the WDL lever closed); nothing
   new from forensics or the speed profile. GitHub time goes to
   wdl25-900s2 vs long900s2 (network lane).
+  2026-11-30 (run early on Ayman's "run", 6:57 am): nothing running.
+  No idea worth a test: no Scout file yet this morning; Scout's list is
+  empty in both lanes (28 and 29 November). The PC has the slow-clock
+  calibrations: main's first 40/300 run is in (3574 +/- 22); 1.0.0's was
+  cut off when the runner stopped overnight and is queued again. The
+  freeze is tomorrow; its two branches still merge cleanly into main.
   2026-11-29: nothing running. No idea worth a test: no Scout file this
   morning; Scout's list was empty yesterday. The tablebase measurement
   is finished (40/60: -2.38 +/- 5.04 after 4080; no measurable cost,
@@ -1143,6 +1149,9 @@ network, and the second week merged nothing):
   Updated 28 November (week's close): tested 1 search candidate
   (tm-hump, failed), merged 0. Friday pair: main +112 over 1.0.0 the
   same night at 10+0.1. CCRL: 1.0.0 3517 +/- 20, rank 79; rank 50 3574.
+  Week of 30 November (pace routine 30 November): tested 0, merged 0 so
+  far. Freeze of 1.2 planned for 1 December; slow-clock calibrations on
+  the PC.
 
 ### Speed profile on game positions (28 October; owner with the advisor)
 
@@ -2097,6 +2106,19 @@ drawn games kept as the control.
   about +/- 37; main against Hobbes 36% to 46%; 0 or 1 games lost on
   time per run. One night is about +/- 52: no reading from a single
   night, and a pair split over two nights is labelled as such.
+  30 November: main's first run is in (2026-11-28-01, 29 November
+  10:02 am to 2:05 pm, started by day, so the Away button was on; PC
+  idle; 160 games): 3574 +/- 22; akimbo +89, Patricia +124, Bread +100,
+  Prune 0, Hobbes -55 (42.2%, inside the predicted 36% to 46%; it was
+  34% at 10+0.1 and 38% at 40/60, so main gains on Hobbes as the clock
+  slows); 0 games lost on time. It took 4.05 hours, not the 3.3 planned
+  (about 21 minutes a game). 1.0.0's run (2026-11-28-02) was stopped
+  once by keyboard or mouse use and then cut off: the runner itself
+  stopped some time after 4:52 pm (PC restart, shutdown or crash;
+  cause not known, Ayman asked) and came back at 6:48 am. The runner
+  does not repeat such a job by itself, so it is queued again as
+  2026-11-30-01, ahead of the second pair, so that the next finished
+  run gives the first gap. No gap yet.
   RESULT so far (check-in 30 November): main at 40/300 3574 +/- 22
   (2026-11-28-01, 10:02 am-2:05 pm on 29 November, 160 games, PC idle;
   akimbo +89, Patricia +124, Bread +100, Prune 0, Hobbes -55 = 42.2%,

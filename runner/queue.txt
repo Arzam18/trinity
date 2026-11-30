@@ -146,5 +146,6 @@
 2026-11-27-15 | pc | scripts/sprt.ps1 | -Dev tb-on-test -Rounds 120 -TC 40/60 -TestId tb-on-4060
 2026-11-28-01 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 16 -Hash 256
 2026-11-28-02 | pc | scripts/calibrate.ps1 | -Ref release-1.0.0 -TC 40/300 -Rounds 16 -Hash 256
+2026-11-30-01 | pc | scripts/calibrate.ps1 | -Ref release-1.0.0 -TC 40/300 -Rounds 16 -Hash 256
 2026-11-28-03 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 16 -Hash 256
 2026-11-28-04 | pc | scripts/calibrate.ps1 | -Ref release-1.0.0 -TC 40/300 -Rounds 16 -Hash 256
