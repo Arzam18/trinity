@@ -610,3 +610,19 @@ Threads note, naming the five calibration engines in Credits):
    so it does not go stale every week.
 
 Done (2026-11-29, Session): all three applied. README (branch readme-1.2, 43957a2): "Which file: the x86-64-v3 (AVX2) file is about 1.5 times as fast; use x86-64-v2 only if v3 will not start."; "CCRL 40/15 rates 1.0.0 at about 3520". The same file wording is in the release notes (branch freeze-1.2, 431b822) and in release/RELEASE-1.2.md. The corrected text is with Ayman for his yes; nothing is merged.
+
+## 2026-11-30 (advisor): second referee check of tournament games (Ayman asked)
+Same method as the 24 November check (Stockfish only as referee, cloud,
+no PC time, no code change; it does not touch the 1.2 freeze). Seven games,
+all in games/ccrl/, notes in ccrl/2026-11-21-tournament.md:
+1. The loss: #348 Cinder - Trinity. Which move lost it, or was it lost
+   from the book (Trinity -1.0 at its first move)?
+2. Edges not converted: #339 CeylonDemon - Trinity (moves 105-125),
+   #399 Valkand - Trinity (moves 9-40), #228 Trinity - Cinder (moves
+   23-27). Was there a win, or were these endings drawn all along?
+3. Rook endings Trinity rated about +0.8 to +1.0 that were drawn: #46,
+   #53, #90 (and the late parts of #339 and #399). Together with item 2:
+   does Trinity's evaluation run high in rook endings a pawn up or level?
+   If yes, that is input for the network lane after 1.2, not a 1.2 change.
+Report per game in ESTIMATES.md ("Tournament games: referee check"),
+with one line on the pattern.
