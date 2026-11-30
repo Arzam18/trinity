@@ -2088,6 +2088,79 @@ single mistakes (28...Nxe3, 40...Nf3) are ordinary search misses. The
 wanted: main's first 15 moves after the book against Hobbes, with the
 drawn games kept as the control.
 
+## Tournament games: second referee check (advisor note 30 November; Session, 30 November)
+
+Same method as on 25 November, with Stockfish 18 as the referee (a
+scorer only; the cloud machine was rebuilt, so 18 instead of 16; 20 s
+on 2 threads per position, the two flagged moves again at 90 s on 3
+threads; no tablebases here). Next to each of 1.0.0's numbers from the
+game: today's main on the same position (6 million nodes, fresh hash).
+Scores from Trinity's side. Nothing here changes release 1.2 (Ayman, 30
+November); findings are for after it.
+1. The loss, #348 Cinder - Trinity: lost from the book. The referee has
+   -0.7 at Trinity's first own move (Trinity itself -1.0), -1.3 by move
+   15, -1.5 by move 20, -2 by move 38, -3 by move 45, with no single
+   losing move (the largest slips are 0.3: 10...h5, 45...Bd6, 50...Re7).
+   A slow squeeze from a bad opening, like #108 against the same
+   opponent. Main gives the same numbers as 1.0.0 (-1.5 and -3.6 on
+   average where the referee has -1.2 and -2.4).
+2. Edges not converted:
+   - #228 Trinity - Cinder: there was no win. The referee has +0.5 at
+     move 20, +0.25 by move 23 and 0.00 from move 26; four small slips
+     of 0.1 (20.h5, 21.Rxd4, 23.h6, 24.Re2; the referee preferred
+     24.Ra4). Trinity showed +1.2 to +1.5 there, main +0.9 to +1.3.
+   - #399 Valkand - Trinity: no win either. The referee has +0.2 to
+     +0.4 from move 9 to 24 and 0.00 from move 30 to the end, while
+     Trinity showed +0.9 to +1.7. One real slip: 29...Qxa2 (referee:
+     29...Qd2 +0.73, Qxa2 +0.13; 0.6 lost). 1.0.0 plays Qxa2 even with
+     ten times the nodes (it rates the pawn grab +1.0); main plays Qxa2
+     at the game's effort and Qd2 at ten times.
+   - #339 CeylonDemon - Trinity: mostly no win (referee +0.1 to +0.5
+     over moves 100 to 122, where Trinity showed +1.1 to +3.0 and its
+     opponent agreed with it), but ONE MISSED WIN: after White's 123.f5
+     the referee has 123...Ra2+ at +4.2 (rooks come off, and the knight
+     ending wins) and every other move at +0.7 or less; Trinity played
+     123...Ra3 (+0.3) and the game was drawn. Why it missed: with a
+     fresh hash 1.0.0 finds Ra2+ at once (2 million nodes). Replayed
+     here from move 112 with the hash kept from move to move, as in a
+     game, it plays Ra3 at 8 million nodes a move (about its 7 seconds
+     in the game) and Ra2+ at 12 million: it stayed on the line it had
+     chosen two moves earlier. Main, replayed the same way, finds Ra2+
+     at 8 and at 12 million. Half a point lost by 1.0.0 to a kept-hash
+     search miss; one case, not repeated by main.
+3. Does the evaluation run high in endings a pawn up or level? Yes,
+   and main is no better. Averages over the positions scanned
+   (1.0.0 in the game / main today / referee):
+   - #339 moves 100-122 (20 to 12 pieces): +2.09 / +2.05 / +0.25;
+   - #339 moves 126-160 (rook and knight with two pawns against rook
+     and bishop with one): +1.42 / +1.16 / 0.00;
+   - #399 moves 30-44: +0.88 / +1.01 / 0.00;
+   - #399 moves 48-128 (rook ending, two pawns against one on the same
+     side, a textbook draw): +0.68 / +0.78 / 0.00;
+   - #228 moves 20-25: +1.33 / +1.11 / +0.29.
+   Main is within 0.3 of the referee on 2 of these 69 positions. Only
+   at 7 pieces in #339 do all three agree on 0.00. A correction to the
+   note's list: of #46, #53 and #90 only #90 is a rook ending (Trinity
+   a pawn down, +0.6 to +1.1 on main, referee 0.00; measured 23
+   November); #46 is the queen ending and #53 a blocked middlegame.
+Pattern in one line: with the win gone, Trinity (1.0.0 and main alike)
+keeps +0.7 to +2 on the board for dozens of moves where the referee
+says 0.00; about half of such a number is units (Trinity prints about
+twice the referee's size even in won games), the rest is the
+"drawish endings stay high" pattern of 23 November, now also seen in
+rook and minor-piece endings. It cost no points in these games (a high
+number for a drawn position loses nothing by itself); the costs were a
+bad book position (#348), one search miss with a kept hash (#339) and
+one pawn grab (#399).
+For after 1.2: (a) input for the network lane, as the note says: the
+evidence that the eval over-claims in drawish endings is now six
+tournament games; the tablebase measurement on positions no search
+chose (Queen endings, design note) is still the test that would settle
+it. (b) A measurement, not yet a candidate: how often a hash kept from
+earlier moves makes the search play a worse move than a fresh search
+of the same size (replay Trinity's own games both ways; one case found
+here, in 1.0.0 only).
+
 ## Planned, not started
 
 - Measured and dropped before any game (Scout, 7 November; offline node

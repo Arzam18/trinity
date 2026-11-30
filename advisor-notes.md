@@ -633,6 +633,8 @@ network still rates those rook endings too high. Ayman, 30 November: the
 freeze (1 December) and the release schedule do not change whatever the
 check finds; any finding is for after 1.2.
 
+Done (2026-11-30, Session): ESTIMATES.md, "Tournament games: second referee check" (Stockfish 18 as referee; main's own numbers beside 1.0.0's). 1. #348: lost from the book (referee -0.7 at Trinity's first own move, a steady slide, no single losing move). 2. #228 and #399: no win was there (referee +0.5 at most, 0.00 later); one slip in #399 (29...Qxa2, 0.6). #339: mostly no win, but one missed win: 123...Ra2+ (+4.2) instead of Ra3; 1.0.0 finds it with a fresh hash and misses it at the game's effort with the hash kept from earlier moves; main finds it both ways. 3. Yes: where the referee says 0.00 to +0.3, 1.0.0 shows +0.7 to +2.1 and main +0.8 to +2.1 on the same positions (main within 0.3 of the referee on 2 of 69). Of #46, #53 and #90 only #90 is a rook ending. Pattern and the two items for after 1.2 are in the section's last lines. No change to 1.2.
+
 ## 2026-11-30 (advisor): Ayman's rule change: PC sleeps in the day too (CLAUDE.md, runner rule 9)
 Ayman, 30 November: "Change it to include day. My other project is
 finished." CLAUDE.md is updated. For the Session: change runner.ps1 so the
