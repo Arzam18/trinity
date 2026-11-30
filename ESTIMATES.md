@@ -2124,6 +2124,20 @@ drawn games kept as the control.
   does not repeat such a job by itself, so it is queued again as
   2026-11-30-01, ahead of the second pair, so that the next finished
   run gives the first gap. No gap yet.
+  FIRST GAP (30 November, afternoon): 1.0.0's run is in
+  (2026-11-30-01, 7:34 to 11:41 am, PC idle, 160 games): 3508 +/- 22;
+  akimbo +11, Patricia +66, Bread 0, Prune -55, Hobbes -137 (31%); 0
+  games lost on time. Gap of main (29 November) over 1.0.0 (reference
+  from 30 November, another day): +66 +/- 31, inside the predicted +35
+  to +75. On this thin evidence the lead does not keep shrinking past
+  40/60 (+115 at 10+0.1, about +66 at 40/60, +66 +/- 31 at 40/300). Two
+  other readings from the slow clock: our pool rates 1.0.0 at 3508
+  there, close to CCRL's own 3517 (it says 3451 to 3470 at 10+0.1), so
+  the slower our clock, the closer our scale sits to CCRL's; and main's
+  3574 +/- 22 is the rating at rank 50 (3574). Goal estimate unchanged
+  in words: about level with rank 50, not shown above it. The second
+  pair (2026-11-28-03 main, stopped once by keyboard use at noon, and
+  2026-11-28-04 1.0.0) is queued for tonight.
   RESULT so far (check-in 30 November): main at 40/300 3574 +/- 22
   (2026-11-28-01, 10:02 am-2:05 pm on 29 November, 160 games, PC idle;
   akimbo +89, Patricia +124, Bread +100, Prune 0, Hobbes -55 = 42.2%,
