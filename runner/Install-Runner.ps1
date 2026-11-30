@@ -305,6 +305,7 @@ try {
     Write-Host "INSTALLED on '$machine'. The runner is running as $Account." -ForegroundColor Green
     Write-Host "It runs nothing until you approve the scripts: double-click 'Trinity Approve-Scripts' on the desktop." -ForegroundColor Green
     Write-Host "Keep your own account signed in (locking the screen is fine): Windows only holds back update restarts while someone is signed in." -ForegroundColor Yellow
+    Write-Host "Sleep (from 30 November): when Trinity has nothing it can start and the PC has not been used for 30 minutes, the runner puts it to sleep, day or night, and sets a timer to wake it for the next job. Press any key to wake it." -ForegroundColor Green
 } catch {
     Write-Host "PROBLEM: $($_.Exception.Message)" -ForegroundColor Red
     Write-Host "Send Claude a screenshot of this window." -ForegroundColor Yellow

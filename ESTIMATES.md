@@ -2185,6 +2185,20 @@ drawn games kept as the control.
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
 
+- 2026-11-30 (Session, runner): one reinstall, when no job is running
+  (any time before 9 pm today, or any morning after 7), so the PC sleeps
+  when done by day too (your rule change of today, "Approved. Run
+  now")? Steps: open C:\Trinity\runner, double-click
+  Install-Runner.bat, click Yes, type pc, press Enter to keep the key.
+  It ends with "INSTALLED on 'pc'" and a new green line starting "Sleep
+  (from 30 November)". No approval is needed this time. Send a
+  screenshot. After it: when Trinity has nothing it can start and the PC
+  has not been used for 30 minutes, it goes to sleep at any hour; before
+  sleeping it sets a timer to wake itself for the next job (for example
+  9 pm); any key wakes it. By day it stays awake while a video or a
+  download is running. Yes = reinstall; No = the PC keeps sleeping only
+  at night.
+
 - 2026-11-29 (Session, release work): is this README wording right for
   the day 1.2 is published (about 3 December)? Four changes, on branch
   readme-1.2, nothing public yet. (1) "For testers" names 1.2.0 as the

@@ -81,3 +81,34 @@ update if nobody is signed in.
 2. A short real job (time use), then a calibration.
 3. Training: only after a week without incident, with a write area
    designed for it.
+
+## Sleep when done, at any hour (owner, 30 November 2026)
+
+Until now the runner put the PC to sleep only at night (21:00 to 06:55).
+From the next reinstall the same rule holds all day: when no queued job
+can start now (or the queue is empty) and there has been no keyboard or
+mouse use for 30 minutes, the runner puts the PC to sleep. Never during a
+job; never while a job could start within 10 minutes; not with the STOP
+switch on, a restart pending or another Trinity program running.
+- By day the idle time must be known (the beacon is writing), and the PC
+  is left awake while another program asks Windows to stay awake (a
+  video, a download): that is Ayman using it without the keyboard. At
+  night an unknown idle time still counts, as before.
+- Before sleeping the runner sets its own Windows wake timer for the
+  next time a queued job could start: 21:00 for a long job that waits
+  for the evening, 07:30 for a short or resumable one that no longer
+  fits before 06:55. The installed 11 pm and 6 am timers stay.
+- A job queued while the PC sleeps is seen at the next wake: that timer,
+  11 pm, 6 am, or when Ayman uses the PC. So a short job queued in the
+  day on a day Ayman is away waits until 11 pm.
+- After a wake by timer the runner holds the PC awake up to 90 seconds
+  for the idle beacon's first line, so a job due at that moment starts
+  instead of waiting while Windows goes back to sleep.
+- "Trinity Away": a job that can start under Away is waited for (5
+  minutes without use), not slept through.
+- The public log gets a SLEEP line at night, after a job, or when a job
+  is waiting (with the wake time); a PC that merely idles to sleep by
+  day with an empty queue is logged on the PC only.
+Decision logic tested in the cloud with simulated clocks, idle times and
+queues (27 cases); the sleep and the timer themselves can only be seen
+on the PC.
