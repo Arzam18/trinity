@@ -163,8 +163,12 @@ before any code (with the advisor's and Scout's additions):
    PC to sleep, day or night. Still never during a job and never while
    Ayman is using it. Before it sleeps, the runner sets a wake timer for
    the next time a queued job could start (for example 9 pm for a long
-   job), besides the 11 pm and 6 am timers. (Needs the runner changed by
-   the Session and reinstalled; until then the night-only rule runs.)
+   job), besides the 11 pm and 6 am timers. (Runner changed and
+   reinstalled 30 November, 2:41 pm. Session's two careful additions:
+   by day the PC is left awake while another program asks Windows to
+   stay awake, such as a video or a download, and the idle time must be
+   known; a job queued while the PC sleeps waits for the next wake:
+   that timer, 11 pm, 6 am, or Ayman using the PC.)
 10. (Advisor, 17 October) Approve-Scripts itself lists new risky lines
    (deletes, moves, downloads, git push, Windows settings), so Ayman does
    not rely only on the Session's summary. At most one approval a day (a

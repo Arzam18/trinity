@@ -2285,6 +2285,17 @@ here, in 1.0.0 only).
   9 pm); any key wakes it. By day it stays awake while a video or a
   download is running. Yes = reinstall; No = the PC keeps sleeping only
   at night.
+  DONE 30 November, 2:41 pm Pacific (screenshot): INSTALLED on 'pc',
+  with the new line "Sleep (from 30 November) ..."; the runner shows
+  2026-11-28-03 waiting for 21:00. (An earlier reinstall at 12:39 pm
+  still carried the old runner: its download of the scripts came a
+  minute or two before the change reached GitHub at 12:38:46.) First
+  real test tonight: once the PC has been left alone for 30 minutes the
+  public log should show "SLEEP (nothing queued can start now; wake
+  timer set for 21:00)", and at 9 pm the PC should wake by itself and
+  start main's 40/300 run. If the SLEEP line says the timer was NOT
+  set, or the run starts only at 11 pm, the wake timer did not work and
+  the 11 pm fallback did.
 
 - 2026-11-29 (Session, release work): is this README wording right for
   the day 1.2 is published (about 3 December)? Four changes, on branch
