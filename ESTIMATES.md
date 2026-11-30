@@ -178,6 +178,11 @@ network, and the second week merged nothing):
   calibrations: main's first 40/300 run is in (3574 +/- 22); 1.0.0's was
   cut off when the runner stopped overnight and is queued again. The
   freeze is tomorrow; its two branches still merge cleanly into main.
+  Scout's file (7:05 am): no new idea; its fixed-nodes match script is
+  now in the repository (scout/fixed-nodes-match.py, the gate tool for
+  any future wider network), and the wide network at CCRL's clock is
+  read as "level to about 15 behind" (NETWORK.md section 4 updated).
+  The scheduled 7:11 routine found nothing more to do.
   2026-11-29: nothing running. No idea worth a test: no Scout file this
   morning; Scout's list was empty yesterday. The tablebase measurement
   is finished (40/60: -2.38 +/- 5.04 after 4080; no measurable cost,

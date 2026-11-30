@@ -437,11 +437,14 @@ was worth about +30 per node, not "about 0 to -8", and its speed cost at
 too low: a doubling of nodes is worth about 100 at the test clocks; the
 network costs 0.56 of a doubling and gains about 0.2 of one). The
 conclusion stands at every clock the project can test: width at 2048 did
-not pay for its speed; near CCRL's clock it would be about level. Its
+not pay for its speed; near CCRL's clock it would be level to about 15
+behind (Scout, 30 November: two depths cannot tell "the gain holds in
+Elo" from "it holds as a share of a doubling"). Its
 integer file is sound (same eval size as the 1024's, correlation 0.98),
 which closes item N4. Gate for any future wider network, before any PC
 night: the same fixed-nodes match in the cloud must show at least +50
-per node for 2048 neurons (+30 for 1536) at 20,000 nodes. Opening that
+per node for 2048 neurons (+30 for 1536) at 20,000 nodes. The script is
+scout/fixed-nodes-match.py (its header gives the two command lines). Opening that
 question again is Ayman's call (his rule of October closed it).
 
 Result: -29.8 +/- 4.2 in self-play (SPRT #23, 9000 games) against a
