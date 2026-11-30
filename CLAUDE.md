@@ -156,6 +156,15 @@ before any code (with the advisor's and Scout's additions):
    day, never while Ayman is using it. Sleep: Never stays the Windows
    setting, so the PC does not doze off on its own before or between
    jobs. (Needs the runner reinstalled.)
+   (Owner, 30 November 2026: "Change it to include day. My other project
+   is finished.") The same sleep now applies at any hour: when a job ends
+   and no queued job can start now (or the queue is empty), and there
+   has been no keyboard or mouse use for 30 minutes, the runner puts the
+   PC to sleep, day or night. Still never during a job and never while
+   Ayman is using it. Before it sleeps, the runner sets a wake timer for
+   the next time a queued job could start (for example 9 pm for a long
+   job), besides the 11 pm and 6 am timers. (Needs the runner changed by
+   the Session and reinstalled; until then the night-only rule runs.)
 10. (Advisor, 17 October) Approve-Scripts itself lists new risky lines
    (deletes, moves, downloads, git push, Windows settings), so Ayman does
    not rely only on the Session's summary. At most one approval a day (a

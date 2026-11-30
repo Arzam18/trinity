@@ -632,3 +632,23 @@ positions (as in the 23 November comparison), so we know whether today's
 network still rates those rook endings too high. Ayman, 30 November: the
 freeze (1 December) and the release schedule do not change whatever the
 check finds; any finding is for after 1.2.
+
+## 2026-11-30 (advisor): Ayman's rule change: PC sleeps in the day too (CLAUDE.md, runner rule 9)
+Ayman, 30 November: "Change it to include day. My other project is
+finished." CLAUDE.md is updated. For the Session: change runner.ps1 so the
+sleep-when-done rule applies at any hour (same conditions: a job has
+ended or the queue is empty, nothing queued can start now, 30 minutes
+without keyboard or mouse; never during a job). Points to settle in the
+change, as a skeptic:
+1. Waking: a PC asleep at 2 pm must be awake for a 9 pm long-job start
+   and for jobs queued later in the day. Set a wake timer before sleeping
+   for the next possible start; say plainly in the summary what happens
+   to a job queued while the PC sleeps (it waits for the next timer).
+2. Trinity Away: clicking it and walking off must not be followed at once
+   by sleep if a job can start in 5 minutes.
+3. The runner starting up with an empty queue in the morning (after
+   7:30) should not put the PC to sleep while Ayman is about to use it:
+   the 30-minute idle condition covers it; test that case.
+It needs a reinstall by Ayman: give him the steps as a Decision needed
+when it is ready. Not urgent, and not part of the 1.2 freeze (runner
+code, not engine code).
