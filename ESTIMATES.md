@@ -2175,6 +2175,25 @@ it. (b) A measurement, not yet a candidate: how often a hash kept from
 earlier moves makes the search play a worse move than a fresh search
 of the same size (replay Trinity's own games both ways; one case found
 here, in 1.0.0 only).
+(c) Measured by Scout on 1 December (scout/2026-12-01.md; tool
+scout/eval-worth-by-pieces.py, one minute for any build): on 66,703
+positions from Trinity's own calibration games (only those right after
+a capture or pawn move, so a long drawn ending does not count dozens of
+times), main's own number set against how the game ended. With 6 to 9
+pieces a plus below about +1.4 is worth under half of what the same
+number is worth in the middlegame (+0.7 to +1.4: 3.9 points over 50%
+against 8.8); with 10 to 13 pieces about two thirds; from +1.4 up, or
+from 14 pieces up, a number means the same everywhere. So the pattern
+of the six tournament games is real but narrow, about half the size
+the all-positions count suggests. It comes from the training games,
+not from the result weight: the three networks that differ only in
+result weight (0, 0.25, 0.5) show the same gap (0.56, 0.51 and 0.49 of
+the middlegame's slope), so more result weight in endings is ruled out
+by measurement. The direct remedy (count a number for less with few
+pieces left) is known from other engines and is dropped under the
+originality rule, as on 23 November. No candidate follows; the tool
+checks any later network the same way. Scout's guess at the cost: a
+few Elo at most, not measured.
 
 ## Planned, not started
 
