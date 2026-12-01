@@ -3105,7 +3105,8 @@ merged by then).
   games ended with 0.02 to 0.07 s left; today 7 games passed 120 moves,
   4 then). Over the three runs of this check the release line (1.1,
   main, 1.2.0) lost 1 game in 240 on time in sudden death, 1.0.0 lost 8
-  in 240, and 1.0.0 has lost none on time in CCRL's games. Not a risk at
+  in 240; none of 1.0.0's seven losses in the CCRL tournament (notes in
+  ccrl/) was on time. Not a risk at
   CCRL's 40/15 (the clock is refilled every 40 moves; 0 time losses in
   116 games here and in the PC's 40/60 and 40/300 runs), nor with an
   increment (0 in the Friday 10+0.1 pairs). It would matter only in
