@@ -105,10 +105,11 @@ jobs:
 
           - Network: (768x8 king buckets -> 1024)x2 -> 8 output buckets, trained from scratch on Leela-derived data.
           - UCI options: `Hash` (MB, default 16), `Threads` (default 1; scaling tested with 4 threads, see test-results/), `Move Overhead` (ms), `SyzygyPath` (Syzygy tablebases).
+          - Since 1.0.0: a new network (same shape; trained longer and with less weight on game results), a simpler and faster search, and better use of the clock. Measured on our own PC against the same rated engines: about 110 Elo above 1.0.0 at 10+0.1 and about 65 above at 40/60.
           - Bench: BENCH nodes.
           - Checks against copying: a move-similarity test and a source comparison with several open-source engines, in ESTIMATES.md (section "Release checks").
 
-          Downloads: `x86-64-v3` needs a processor with AVX2 (most made since about 2013); `x86-64-v2` runs on older ones; `linux-aarch64-musl` is for 64-bit ARM Linux and Android (one static file).
+          Downloads: the `x86-64-v3` (AVX2) file is about 1.5 times as fast as `x86-64-v2`; use `x86-64-v2` only if v3 will not start. `linux-aarch64-musl` is for 64-bit ARM Linux and Android (one static file).
 
           The code is written by Claude (Anthropic's AI), directed and tested by Ayman Mikhail. Licence: GPL-3.0-or-later.
           EOF
