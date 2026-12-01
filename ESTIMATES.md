@@ -2261,7 +2261,7 @@ differ, the longer one is given. Scores from Trinity's side.
   positions the referee already has at -0.5 to -1.0 (#173 then has one
   real losing move, 40...Nf3); #406 and #117 start near -0.4 and have
   one or two real mistakes; #166 is a slide; #108 was not checked.
-  The moves that flip between a fresh and a game search (four of the
+  The moves that flip between a fresh and a game search (five of the
   twelve for 1.0.0 are better with a fresh hash) add weight to item
   (b) above, the kept-hash measurement, for after 1.2. Nothing here
   changes release 1.2.
