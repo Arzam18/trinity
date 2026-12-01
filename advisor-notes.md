@@ -668,3 +668,15 @@ Ayman asked "would 1.2 have drawn?"): for the four losses (#348, #406,
 main's own move and score in the same position at a fixed equal time,
 and say whether main avoids the mistake. One position per game is not
 proof either way; report it as such.
+
+## 2026-12-01 (advisor): rest for the PC (Ayman: "pc is beginning to malfunction because we use it too much and not sleeping enough")
+Ayman clicked Trinity Away this morning. Let the two queued 40/300 runs
+(2026-11-28-03 main, -04 release-1.0.0) finish today; after them, queue
+NOTHING new for the PC until Ayman says so (the runner then sleeps on its
+own, day or night). Skeptic on the two silent nights (29-30 Nov and
+30 Nov-1 Dec): both were 40/300 runs with 14 games at a time, the PC's
+heaviest and longest full load, and the runner logged nothing before the
+stop, so a crash or shutdown from heat is as likely as a Windows sleep.
+Do not add load to test it. If a third long run stops the same way, say
+so to Ayman as a Decision needed (options: fewer games at a time, or
+shorter runs), not a fix by the Session alone.
