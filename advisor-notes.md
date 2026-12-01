@@ -662,3 +662,9 @@ long-castled position from move 9?). Eight games in all.
 Addition (advisor, 30 November, to the note "second referee check"):
 add the loss #413 PZChessBot - Trinity (17...Bxg5 or 18...Nb4?). Nine
 games in all.
+Addition (advisor, 30 November, to the note "second referee check";
+Ayman asked "would 1.2 have drawn?"): for the four losses (#348, #406,
+#413, and the move the referee names as the mistake in each), also give
+main's own move and score in the same position at a fixed equal time,
+and say whether main avoids the mistake. One position per game is not
+proof either way; report it as such.
