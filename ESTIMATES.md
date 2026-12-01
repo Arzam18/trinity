@@ -172,6 +172,17 @@ network, and the second week merged nothing):
   file is about networks (moredata-600, the WDL lever closed); nothing
   new from forensics or the speed profile. GitHub time goes to
   wdl25-900s2 vs long900s2 (network lane).
+  2026-12-01: nothing running, by choice: release 1.2 is FROZEN (Ayman,
+  7:05 am: "freeze go"; frozen commit 845003e, version 1.2.0, bench
+  948275; section "Release 1.2"). Until the release is published no
+  engine change goes into main: no candidate test starts and the
+  routine merges nothing. Scout's file: no new idea (a measurement of
+  what a plus is worth by number of pieces; result weight by phase
+  ruled out by it; the direct remedy dropped under the originality
+  rule; nothing to queue in either lane). The cloud ran the freeze
+  checks and the referee check of the two new tournament losses. PC:
+  the two 40/300 runs (main, now the frozen build, then 1.0.0), then
+  rest (advisor's note of 1 December).
   2026-11-30 (run early on Ayman's "run", 6:57 am): nothing running.
   No idea worth a test: no Scout file yet this morning; Scout's list is
   empty in both lanes (28 and 29 November). The PC has the slow-clock
@@ -1157,6 +1168,8 @@ network, and the second week merged nothing):
   Week of 30 November (pace routine 30 November): tested 0, merged 0 so
   far. Freeze of 1.2 planned for 1 December; slow-clock calibrations on
   the PC.
+  Updated 1 December: week of 30 November: tested 0, merged 0. Release
+  1.2 frozen on 1 December; nothing is tested until it is published.
 
 ### Speed profile on game positions (28 October; owner with the advisor)
 
@@ -1637,6 +1650,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-11-30 6:21 am PST: read up to "16:52 STARTED 2026-11-28-02" (29 November). RUNNER SILENT: 1.0.0's 40/300 calibration restarted at 4:52 pm and nothing has been logged since, more than 13 hours for a job of about 4 hours (no DONE, no time-limit stop, no SLEEP line): the PC may be off, stuck or offline. main at 40/300: 3574 +/- 22, Hobbes 42% (predicted 36-46%), 0 time losses; no 1.0.0 partner yet, so no gap. No GitHub results in the last 24 hours. No approval pending. Nothing queued.
 - 2026-11-30 6:57 am PST (re-run on Ayman's "run"): new log line "06:48 INTERRUPTED 2026-11-28-02 (the runner stopped while it ran)": the runner itself stopped during 1.0.0's 40/300 run some time after 4:52 pm (a PC restart, shutdown or crash; no result), and it is running again since 6:48 am. 2026-11-28-02..04 are still queued; whether the interrupted job runs again is up to the runner. Nothing new queued.
 - 2026-12-01 6:21 am PST: read up to "19:07 STARTED 2026-11-28-03" (30 November). 1.0.0's 40/300 run (2026-11-30-01) finished at 11:41 am (gap +66 +/- 31, logged by the Session). RUNNER SILENT AGAIN: main's second 40/300 run restarted at 7:07 pm after a DISTURBED stop at noon, and nothing has been logged in the 11 hours since, for a job of about 4 hours. Same pattern as the night of 29-30 November (a 40/300 run that never reports, then "INTERRUPTED" when the runner comes back): the cause may be the PC itself (restart, shutdown or sleep during a long job), now twice in a row on long slow-clock runs. No GitHub results in the last 24 hours. No approval pending. Nothing queued.
+- 2026-12-01 7:15 am PST (pace routine, Session): new log lines "06:52 INTERRUPTED 2026-11-28-03" and "06:52 SLEEP (the night's work is done; no queued job fits before 06:55; wake timer set for 21:00)". Main's second 40/300 run was cut off like 1.0.0's the night before: started 7:07 pm (before 9 pm, so Trinity Away was on), nothing logged, and the runner came back at 6:52 am freshly started, which means Windows itself had just started (Scout, 1 December: the PC was off or frozen since the evening, not asleep; these are the only two INTERRUPTED lines in 170 job starts, both 40/300 runs begun in the evening; the two 40/300 runs begun in the morning finished). An INTERRUPTED job is not run again by itself: queued again as 2026-12-01-01, ahead of 1.0.0's 2026-11-28-04 (advisor's note of 1 December: let the two runs finish today, then nothing new for the PC until Ayman says so). If a third long run is cut off the same way it goes to Ayman as a decision (advisor's note), not a fix by the Session. Two runner findings: (1) the day sleep of the new rule worked twice on 30 November (3:16 pm and 4:23 pm, each with "wake timer set for 21:00"); the 9 pm self-wake was not put to the test, because the run started at 7:07 pm. (2) A defect: at 6:52 am the runner put the PC to sleep two minutes after it was switched on (at night an unknown idle time counted as idle, and right after a start nobody has signed in yet). Fixed in runner.ps1 (no sleep in the first 30 minutes after the PC was switched on or woke while the idle time is unknown; 36 simulated cases pass); it reaches the PC with the next reinstall (Decisions needed). The partial result files an INTERRUPTED calibration leaves in sprt\results are harmless: every run's files carry its own start time in their names, so a later run never mixes them in. No approval pending.
 
 ## Lessons so far
 
@@ -2212,6 +2226,21 @@ here, in 1.0.0 only).
   in words: about level with rank 50, not shown above it. The second
   pair (2026-11-28-03 main, stopped once by keyboard use at noon, and
   2026-11-28-04 1.0.0) is queued for tonight.
+  1 December: main's second run (2026-11-28-03) was cut off overnight
+  like 1.0.0's the night before (started 7:07 pm, runner back at 6:52
+  am, INTERRUPTED; Runner check-ins). Queued again as 2026-12-01-01,
+  first, then 1.0.0's 2026-11-28-04; with Trinity Away clicked this
+  morning (advisor's note) both can run today, in the day, like the
+  two runs that finished. Main is now the frozen 1.2.0 build (same
+  engine, new version number), so this pair is also the freeze
+  measurement. Prediction, unchanged and written before any game: gap
+  +35 to +75; this pair alone about +/- 31; pooled with the first pair
+  (+66 +/- 31) about +/- 22; main against Hobbes 36% to 46%; 0 or 1
+  games lost on time per run; about 4.1 hours each. Skeptic: two of
+  four 40/300 runs were cut off, both begun in the evening; if one of
+  today's stops the same way it is the third, and goes to Ayman as a
+  decision (advisor's note of 1 December). A gap from runs on two
+  different days is labelled as such.
   RESULT so far (check-in 30 November): main at 40/300 3574 +/- 22
   (2026-11-28-01, 10:02 am-2:05 pm on 29 November, 160 games, PC idle;
   akimbo +89, Patricia +124, Bread +100, Prune 0, Hobbes -55 = 42.2%,
@@ -2297,6 +2326,11 @@ here, in 1.0.0 only).
   start main's 40/300 run. If the SLEEP line says the timer was NOT
   set, or the run starts only at 11 pm, the wake timer did not work and
   the 11 pm fallback did.
+  RESULT (1 December): the day sleep worked twice on 30 November (3:16
+  pm and 4:23 pm; the log shows "SLEEP (nothing queued can start now;
+  wake timer set for 21:00)" both times). The 9 pm self-wake was not
+  put to the test: main's run started at 7:07 pm, before 9. That run
+  was then cut off overnight (Runner check-ins, 1 December).
 
 - 2026-11-29 (Session, release work): is this README wording right for
   the day 1.2 is published (about 3 December)? Four changes, on branch
@@ -2798,6 +2832,36 @@ merged by then).
    checks); the stability run at CCRL-like settings is covered by the
    40/60 Hash-256 pair of 23 November (1,200 games, no crash, no time
    loss) and the 40/300 pairs queued for 29-30 November.
+   FROZEN 1 December 2026 (Ayman, 7:05 am Pacific: "freeze go").
+   Frozen commit: 845003e66a19efb1fe328157b6e1eee9386ff9e1 (the merge
+   of freeze-1.2 into main). Version 1.2.0; bench 948275. The engine
+   answers "id name Trinity 1.2.0". Against the code the release checks
+   ran on (705bf8a, 25 November) the only difference in the engine's
+   files is the version number in Cargo.toml and Cargo.lock; the
+   release workflow's notes got the two prepared lines. Checked on the
+   frozen commit: clean rebuild in the cloud, bench 948275; GitHub's
+   own CI on that commit passes on Linux and Windows (19 unit tests
+   each, bench 948275 on both); UCI checks 18 of 18. The game checks
+   against 1.0.0 are under "Release checks". From now until the
+   release is published no engine change goes into main (the guard on
+   main stays on; the routine merges nothing).
+   The three values for Ayman's step B (release/RELEASE-1.2.md):
+   version number 1.2.0; full id of the commit
+   845003e66a19efb1fe328157b6e1eee9386ff9e1; bench node count 948275.
+   Tag: this session cannot push a tag (GitHub refuses it here, as it
+   allows this session branches only); the Release workflow puts tag
+   v1.2.0 on the frozen commit itself when Ayman publishes, as it did
+   for 1.0.0, so nothing is missing.
+   Freeze measurement on the PC: the plan was a same-night 40/60 pair
+   and the speed check. Changed by the advisor's note of 1 December
+   (rest for the PC after today's runs): nothing new is queued. The
+   two 40/300 runs already planned are the freeze measurement, and
+   main's is now a run of the frozen build itself (2026-12-01-01, then
+   1.0.0's 2026-11-28-04; "Planned, not started", slow-clock pair).
+   The 40/60 Hash-256 pair (23 November) and the speed check (25
+   November) were made on the same engine and stand. The speed check
+   of the published files (after step E) waits for Ayman's word on PC
+   use.
 6. ARM (Ayman, 22 November): release.yml now builds a fifth file,
    `trinity-1.2.0-linux-aarch64-musl` (static, GitHub's arm64 runner),
    with the same bench gate as the others; check that it is on the draft

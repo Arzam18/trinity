@@ -135,7 +135,7 @@ try {
     Run-Icacls @("$RunnerDir\repo", "/grant", "${Account}:(OI)(CI)M")
     Run-Icacls @("$RunnerDir\secret", "/inheritance:r", "/grant", "*S-1-5-32-544:(OI)(CI)F", "/grant", "*S-1-5-18:(OI)(CI)F",
         "/grant", "${Owner}:(OI)(CI)F", "/grant", "${Account}:(OI)(CI)R")
-    foreach ($f in @("runner.ps1", "Approve-Scripts.ps1", "beacon.ps1")) { Copy-Item -LiteralPath (Join-Path $Repo "runner\$f") -Destination $RunnerDir -Force }
+    foreach ($f in @("runner.ps1", "Approve-Scripts.ps1", "beacon.ps1", "Power-History.ps1")) { Copy-Item -LiteralPath (Join-Path $Repo "runner\$f") -Destination $RunnerDir -Force }
     # Calibration opponents (Ayman's .exe files in sprt\opponents): the runner
     # account could not read that folder (21 October, "access denied"), so the
     # installer, an administrator, copies them to $RunnerDir\opponents (read-only
@@ -183,12 +183,15 @@ try {
     )
     Set-Content -LiteralPath "$RunnerDir\Runner-Status.ps1" -Value $statusPs
     Set-Content -LiteralPath "$RunnerDir\Runner-Status.bat" -Value "@echo off`r`n`"$ps`" -NoProfile -ExecutionPolicy Bypass -File `"$RunnerDir\Runner-Status.ps1`"`r`npause"
+    # Power-History (1 December): when and how the PC slept, was shut down or
+    # stopped without warning, from Windows' System log (read only).
+    Set-Content -LiteralPath "$RunnerDir\Power-History.bat" -Value "@echo off`r`n`"$ps`" -NoProfile -ExecutionPolicy Bypass -File `"$RunnerDir\Power-History.ps1`"`r`npause"
     $desktop = [Environment]::GetFolderPath("Desktop")
     if ("$env:USERDOMAIN\$env:USERNAME" -eq $Owner -and (Test-Path $desktop)) {
-        foreach ($b in @("Approve-Scripts", "Stop-Runner", "Start-Runner", "Runner-Status", "Away")) { Copy-Item "$RunnerDir\$b.bat" (Join-Path $desktop "Trinity $b.bat") -Force }
-        Write-Host "Shortcuts placed on the desktop: Trinity Approve-Scripts, Trinity Stop-Runner, Trinity Start-Runner, Trinity Runner-Status, Trinity Away."
+        foreach ($b in @("Approve-Scripts", "Stop-Runner", "Start-Runner", "Runner-Status", "Away", "Power-History")) { Copy-Item "$RunnerDir\$b.bat" (Join-Path $desktop "Trinity $b.bat") -Force }
+        Write-Host "Shortcuts placed on the desktop: Trinity Approve-Scripts, Trinity Stop-Runner, Trinity Start-Runner, Trinity Runner-Status, Trinity Away, Trinity Power-History."
     } else {
-        Write-Host "The five .bat shortcuts are in $RunnerDir."
+        Write-Host "The six .bat shortcuts are in $RunnerDir."
     }
 
     Step "GitHub key for trinity-results"

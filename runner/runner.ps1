@@ -637,6 +637,7 @@ $script:JobSinceSleep = $false
 $script:NothingFits = $false
 $script:NextStart = $null
 $script:WokeAt = $null
+$script:StartedAt = Get-Date   # the runner starts when Windows starts
 function Initialize-Sleeper {
     if ("TrinityRunner.Sleeper" -as [type]) { return }
     Add-Type -TypeDefinition @'
@@ -704,8 +705,22 @@ function Test-SleepNow {
     # Not for a few minutes: a job that can start within 10 minutes is waited for awake.
     if ($script:NextStart -and ($script:NextStart - (Get-Date)).TotalMinutes -lt 10) { return $false }
     $idle = Get-IdleMinutes
-    if (Test-Evening) { return ($null -eq $idle -or $idle -ge 30) }
-    if ($null -eq $idle -or $idle -lt 30) { return $false }
+    if ($null -eq $idle) {
+        # Idle time unknown (nobody signed in, or the beacon stopped). By day
+        # that never counts as idle. At night it does, but not in the first
+        # 30 minutes after the PC was switched on or woke: someone has just
+        # pressed a button (1 December: asleep again at 6:52 am, two
+        # minutes after Ayman switched the PC on).
+        if (-not (Test-Evening)) { return $false }
+        $since = if ($script:WokeAt) { $script:WokeAt } else { $script:StartedAt }
+        if ($since -and ((Get-Date) - $since).TotalMinutes -lt 30) {
+            Write-Note "Not sleeping yet: the PC was switched on or woke less than 30 minutes ago and nobody has signed in."
+            return $false
+        }
+        return $true
+    }
+    if (Test-Evening) { return ($idle -ge 30) }
+    if ($idle -lt 30) { return $false }
     $why = Get-StayAwakeReason
     if ($why) { Write-Note "Not sleeping by day: $why."; return $false }
     return $true

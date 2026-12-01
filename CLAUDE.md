@@ -169,6 +169,13 @@ before any code (with the advisor's and Scout's additions):
    stay awake, such as a video or a download, and the idle time must be
    known; a job queued while the PC sleeps waits for the next wake:
    that timer, 11 pm, 6 am, or Ayman using the PC.)
+   (Session, 1 December: at 6:52 am the runner put the PC to sleep two
+   minutes after Ayman switched it on, because nobody had signed in
+   yet. From the next reinstall it does not sleep the PC in the first
+   30 minutes after it was switched on or woke while nobody is signed
+   in. The same reinstall adds a desktop button "Trinity
+   Power-History": Windows' own record of sleeps, shutdowns and
+   unexpected stops, for a screenshot.)
 10. (Advisor, 17 October) Approve-Scripts itself lists new risky lines
    (deletes, moves, downloads, git push, Windows settings), so Ayman does
    not rely only on the Session's summary. At most one approval a day (a

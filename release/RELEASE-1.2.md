@@ -7,6 +7,13 @@ CCRL until Ayman says so, and only Ayman writes to Graham.
 Dates: freeze 1 December (Ayman's word that morning); checks done by
 about 2 December; release published and Ayman's email about 3-8 December.
 
+FROZEN on 1 December 2026 (Ayman, 7:05 am: "freeze go"). The three
+values for step B:
+
+- Version number: `1.2.0`
+- Full id of the commit: `845003e66a19efb1fe328157b6e1eee9386ff9e1`
+- Bench node count: `948275`
+
 ## What the package is
 
 A GitHub release page "Trinity 1.2.0" (tag `v1.2.0`) with five files,
@@ -38,15 +45,20 @@ item 4b).
 At the freeze, on Ayman's "freeze":
 1. Version number 1.2.0 and the release-notes lines (branch freeze-1.2,
    prepared 29 November) are merged into main; the frozen commit's full
-   id and its bench number are recorded in ESTIMATES.md; tag `v1.2.0`
-   on that commit. The README tester text (branch readme-1.2) goes in
+   id and its bench number are recorded in ESTIMATES.md. (Done 1
+   December. The tag `v1.2.0` is put on that commit by the Release
+   workflow when Ayman publishes, as for 1.0.0: the Session cannot
+   push tags.) The README tester text (branch readme-1.2) goes in
    on the day the release is published, after step E, because it links
    to the 1.2.0 release page.
 2. Robustness suite on the frozen build (release/README.md): UCI checks
    and the game checks against 1.0.0.
 3. Queue on the PC, the same night: 40/60 calibration of the frozen
    build and of 1.0.0 with Hash 256 (five opponents), and the speed
-   check (`scripts/speedcheck.ps1 -Release 1.0.0`).
+   check (`scripts/speedcheck.ps1 -Release 1.0.0`). (Changed 1
+   December, advisor's note "rest for the PC": the two 40/300 runs
+   already queued, the frozen build and 1.0.0, are the freeze
+   measurement; nothing else is queued until Ayman says so.)
 4. Checks already run on today's main and repeated only if main changes
    before the freeze: source comparison and move similarity (ESTIMATES.md,
    "Release checks").

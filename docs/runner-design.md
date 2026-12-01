@@ -112,3 +112,23 @@ switch on, a restart pending or another Trinity program running.
 Decision logic tested in the cloud with simulated clocks, idle times and
 queues (27 cases); the sleep and the timer themselves can only be seen
 on the PC.
+
+Correction, 1 December 2026 (Session, after the first night): at 6:52 am
+the runner put the PC to sleep two minutes after Ayman had switched it
+on. At night an unknown idle time (the beacon silent) counted as idle,
+and right after a start nobody has signed in yet, so the beacon is
+silent. Now, while the idle time is unknown, the runner does not sleep
+the PC in the first 30 minutes after it was switched on or woke
+(`$script:StartedAt`, `$script:WokeAt` in Test-SleepNow); after those 30
+minutes the night rule is as before, and by day an unknown idle time
+never counts as idle. 36 simulated cases pass. Needs a reinstall.
+
+Power-History (same day): `runner/Power-History.ps1`, installed with a
+desktop button "Trinity Power-History". It reads Windows' System log
+(read only) and lists, for the last four days, when the PC went to
+sleep, was shut down (and which program asked), started, or stopped
+without warning (Kernel-Power 41, EventLog 6008, a heat shutdown, a
+blue-screen restart), and when each of the last five jobs last wrote to
+its output file. No user or computer names are shown. Made because two
+long jobs were cut off overnight with the PC found off in the morning;
+one screenshot tells "switched off" from "crashed".
