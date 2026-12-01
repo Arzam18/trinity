@@ -671,6 +671,8 @@ main's own move and score in the same position at a fixed equal time,
 and say whether main avoids the mistake. One position per game is not
 proof either way; report it as such.
 
+Done (2026-12-01, Session; the three additions above): ESTIMATES.md, "Losses #406 and #413, and the frozen build at each loss's mistake" (under the second referee check). #406: not 16...Rhg8 or 17...e5 (both the referee's own choice, like 9...O-O-O); the long-castled position was only slightly worse (-0.3 to -0.5 up to move 18); the mistake is 19...Rg4 (f4 -0.4, Rg4 -1.2), then 25...Rdg8 (0.3). #413: not 18...Nb4 (the referee's own choice at -2.5); the book position was already -1.0; then 13...Nc8 (0.5) and 17...Bxg5 (0.4 to 0.7). #348: lost from the book, as logged on 30 November. Would 1.2 have drawn: at twelve named positions (these three games plus #117, #173, #166), 20 s each with a fresh hash, the frozen 1.2.0 build plays better than the game move in 5, the same in 6, slightly worse in 1; but 1.0.0 with a fresh 20 s also improves on its own game move in 5. At the three costliest moves (#173 40...Nf3, #406 19...Rg4, #413 17...Bxg5) the frozen build repeats the game's move every time. So nothing says 1.2 would have drawn them; one position per game is not proof either way. One correction to 25 November: on a longer look #117's 28...Nxe3 was not a single losing move (-1.54 against -1.69; the position was already about -1.5).
+
 ## 2026-12-01 (advisor): rest for the PC (Ayman: "pc is beginning to malfunction because we use it too much and not sleeping enough")
 Ayman clicked Trinity Away this morning. Let the two queued 40/300 runs
 (2026-11-28-03 main, -04 release-1.0.0) finish today; after them, queue

@@ -2195,6 +2195,77 @@ originality rule, as on 23 November. No candidate follows; the tool
 checks any later network the same way. Scout's guess at the cost: a
 few Elo at most, not measured.
 
+### Losses #406 and #413, and the frozen build at each loss's mistake (advisor's additions of 30 November; Session, 1 December)
+
+Same method (Stockfish 18 as a scorer only). Scan: every move from
+Trinity's first own move, 20 s on 2 threads per position. The named
+moves again with the referee restricted to the moves in question (60 s
+on 3 threads), so their scores stand side by side; where the two looks
+differ, the longer one is given. Scores from Trinity's side.
+- #406 Hobbes - Trinity: not 16...Rhg8 and not 17...e5; both are the
+  referee's own choice, and so is 9...O-O-O. The long-castled position
+  was slightly worse from the book and stayed so: referee -0.3 to -0.5
+  from move 9 to move 18. The mistake is 19...Rg4 (19...f4 -0.4, Rg4
+  -1.2: 0.8 lost), then 25...Rdg8 (Nb3 -1.6, Rdg8 -1.9), and a slide
+  from -2.1 at move 26 to -2.8 at move 32. 15...f5 looked like a slip
+  in the scan (0.4) but not on the longer look (f5 -0.45, Nb3 -0.38).
+- #413 PZChessBot - Trinity: not 18...Nb4 (the referee's own choice,
+  in a position already at -2.5). The book position was already bad:
+  referee -1.0 at Trinity's first own move (Trinity itself -0.9). Then
+  13...Nc8 (Ne8 -0.9, Nc8 -1.4: 0.5 lost) and 17...Bxg5 (17...h6 -1.9,
+  Bxg5 -2.3: 0.4 lost on the longer look, 0.7 in the scan); 16...Qc8
+  cost nothing measurable. From move 19 the referee has -2.9 to -3.5.
+  Lost mostly from the book, like #348 and #173.
+- Would 1.2 have avoided the mistakes (Ayman: "would 1.2 have drawn?")
+  Twelve positions: the moves named above, the three largest slips of
+  #348, and the named moves of #117, #173 and #166. 1.0.0 and the
+  frozen 1.2.0 build each think 20 s on one thread, Hash 256, fresh
+  hash (about the game's time per move, on a machine of about the
+  tester's speed). In brackets: the referee's score of that move.
+
+  | game, move played | referee: game move / its best | 1.0.0 at 20 s | 1.2.0 at 20 s |
+  |---|---|---|---|
+  | #406 15...f5 | -0.45 / Nb3 -0.38 | Nb3 (-0.38) | Nb3 (-0.38) |
+  | #406 19...Rg4 | -1.17 / f4 -0.37 | f4 (-0.37) | Rg4 (-1.17) |
+  | #406 25...Rdg8 | -1.93 / Nb3 -1.59 | Rdg8 (-1.93) | Nb3 (-1.59) |
+  | #413 13...Nc8 | -1.43 / Ne8 -0.93 | Ne8 (-0.93) | Ne8 (-0.93) |
+  | #413 16...Qc8 | -1.75 / Qe8 -1.71 | h6 (-1.64) | h6 (-1.64) |
+  | #413 17...Bxg5 | -2.33 / h6 -1.89 | Bxg5 (-2.33) | Bxg5 (-2.33) |
+  | #348 10...h5 | -0.87 / a6 -0.75 | h5 (-0.87) | h5 (-0.87) |
+  | #348 45...Bd6 | -3.24 / Rf7 -3.33 | Bd6 (-3.24) | Bd6 (-3.24) |
+  | #348 50...Re7 | -3.90 / Re7 -3.90 | Re7 (-3.90) | Rc7 (-4.14) |
+  | #117 28...Nxe3 | -1.69 / Rf8 -1.54 | Nh2 (-2.20) | Nxe3 (-1.69) |
+  | #173 40...Nf3 | -2.47 / Be7 -0.36 | Nf3 (-2.47) | Nf3 (-2.47) |
+  | #166 17...c5 | -0.42 / Ng5 -0.25 | Be6 (-0.24) | Be6 (-0.24) |
+
+  Reading: the frozen build plays a better move than the game's in 5
+  of the 12 (Nb3 twice, Ne8, h6, Be6), the same move in 6 and a
+  slightly worse one in 1. But 1.0.0 itself, given a fresh 20 seconds,
+  also leaves its own game move in 6 of the 12, for the better in 5.
+  So most of the difference is a fresh search against the game's
+  conditions (the time spent on that move, the hash kept from earlier
+  moves, another machine), not 1.0.0 against 1.2. At the three moves
+  that cost most (#173 40...Nf3, 2.1; #406 19...Rg4, 0.8; #413
+  17...Bxg5, 0.4) the frozen build plays the game's move all three
+  times; 1.0.0 with a fresh hash avoids one (19...f4), and main chose
+  f4 too at 6 million nodes in the scan but Rg4 at 20 seconds: a close
+  call for both versions. Answer: nothing here says 1.2 would have
+  drawn these games. One position per game is not proof either way
+  (the advisor's caution); the fair measure of 1.2 against 1.0.0 is
+  games, and those say +66 +/- 31 at 40/300 against the same pool.
+- Correction to 25 November: for #117 the first check (Stockfish 16)
+  had 28...Rf8 at -0.7 and Nxe3 at -2.0; today's longer side-by-side
+  look (Stockfish 18) has -1.54 and -1.69. The position was already
+  about -1.5, and Nxe3 was not the single losing move it looked like.
+- The seven losses in one line: #348, #413 and #173 start from book
+  positions the referee already has at -0.5 to -1.0 (#173 then has one
+  real losing move, 40...Nf3); #406 and #117 start near -0.4 and have
+  one or two real mistakes; #166 is a slide; #108 was not checked.
+  The moves that flip between a fresh and a game search (four of the
+  twelve for 1.0.0 are better with a fresh hash) add weight to item
+  (b) above, the kept-hash measurement, for after 1.2. Nothing here
+  changes release 1.2.
+
 ## Planned, not started
 
 - Measured and dropped before any game (Scout, 7 November; offline node
