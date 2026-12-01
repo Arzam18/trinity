@@ -2302,6 +2302,23 @@ here, in 1.0.0 only).
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
 
+- 2026-12-01 (Session, runner): one reinstall tomorrow morning
+  (Wednesday 2 December, or any later morning; not today, while the PC
+  runs the two calibrations), then one screenshot? Why: (1) this
+  morning at 6:52 the runner put the PC to sleep two minutes after you
+  switched it on; the reinstall fixes that. (2) It adds a desktop
+  button "Trinity Power-History": Windows' own record of when the PC
+  went to sleep, was shut down or stopped without warning. That should
+  tell us why two long jobs were cut off overnight (29-30 November and
+  30 November-1 December). Steps: open C:\Trinity\runner, double-click
+  Install-Runner.bat, click Yes, type pc, press Enter to keep the key.
+  It ends with "INSTALLED on 'pc'", and a few lines above that it says
+  "Shortcuts placed on the desktop: ... Trinity Power-History." Then,
+  on the desktop, double-click "Trinity Power-History": a black window
+  lists the last four days, oldest first. Send a screenshot of that
+  whole window. No approval is needed. Yes = both steps; No = the PC
+  can again go to sleep right after you switch it on before 6:55 am,
+  and the cause of the two cut-off nights stays a guess.
 - 2026-11-30 (Session, runner): one reinstall, when no job is running
   (any time before 9 pm today, or any morning after 7), so the PC sleeps
   when done by day too (your rule change of today, "Approved. Run
