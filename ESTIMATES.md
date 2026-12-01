@@ -2321,6 +2321,21 @@ few Elo at most, not measured.
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
 
+- 2026-12-01 (Session, release 1.2): build the release files (step B
+  of release/RELEASE-1.2.md)? Ready from today, on the day you choose
+  with the advisor (the plan says about 2-3 December). The frozen build
+  passed its checks with one note for you: in the game checks it lost
+  1 game of 80 on time at "5 seconds for the whole game, nothing added
+  per move", at move 136, when its clock was simply used up (1.0.0 lost
+  one the same way; details under "Release checks"). CCRL's time
+  control refills the clock every 40 moves, and there it lost none (116
+  games here, and none in the PC's slow-clock runs). The Session's
+  advice: release as it is. The three values for step B: Version number
+  1.2.0; Full id of the commit
+  845003e66a19efb1fe328157b6e1eee9386ff9e1; Bench node count 948275.
+  Yes = do step B (2 minutes, then about 10 minutes of waiting) and
+  tell the Session "draft is up"; nothing is public until step E. No =
+  say what you want looked at first.
 - 2026-12-01 (Session, runner): one reinstall tomorrow morning
   (Wednesday 2 December, or any later morning; not today, while the PC
   runs the two calibrations), then one screenshot? Why: (1) this
@@ -3069,6 +3084,39 @@ merged by then).
   only, not a move played (the search itself scores that point as a
   draw); noted as cosmetic, not changed before the freeze. Verdict:
   passes. The one-minute UCI part is repeated on the frozen build.
+- Release 1.2, robustness suite on the FROZEN build (1 December, cloud;
+  commit 845003e, "Trinity 1.2.0", bench 948275, against 1.0.0). UCI
+  checks: 18 of 18 passed. Games, 196 in all: Hash 1 MB at 40/4 (80
+  games: 36 wins, 1 loss, 43 draws), Hash 1024 MB at 40/4 (20: 10 wins,
+  2 losses, 8 draws), 2 threads each at 40/8 (16: 10 wins, 6 draws),
+  sudden death 5 s with no increment (80: 33 wins, 7 losses, 40 draws).
+  No crash, no illegal move, no disconnect. In the 116 games at
+  repeating controls (CCRL's kind) no game was lost on time by either
+  side. NOT CLEAN in one line: in sudden death the frozen build lost 1
+  game of 80 on time (1 ms over, at move 136), and 1.0.0 lost 1 the same
+  way (2 ms over, at move 153). Cause, from the game's own clock: with
+  5 seconds for the whole game and nothing added per move, the frozen
+  build had 0.8 s left at move 41, 0.105 s at move 81, 0.051 s at move
+  101 and 0.014 s at move 126; from there every move was played in 1 to
+  2 ms, which is what the match program measures for an instant reply,
+  and the clock was simply used up ten moves later. No fault in how the
+  clock is handled: no engine can play on once a no-increment clock is
+  at zero. The same engine lost none of 80 on 28 November (its longest
+  games ended with 0.02 to 0.07 s left; today 7 games passed 120 moves,
+  4 then). Over the three runs of this check the release line (1.1,
+  main, 1.2.0) lost 1 game in 240 on time in sudden death, 1.0.0 lost 8
+  in 240, and 1.0.0 has lost none on time in CCRL's games. Not a risk at
+  CCRL's 40/15 (the clock is refilled every 40 moves; 0 time losses in
+  116 games here and in the PC's 40/60 and 40/300 runs), nor with an
+  increment (0 in the Friday 10+0.1 pairs). It would matter only in
+  games of well over 100 moves at a few seconds for the whole game with
+  no increment. By the letter of the suite ("no game lost on time by
+  the release") the sudden-death line is not met; by cause it is the
+  end of the clock, not a defect. The Session's reading: not a reason to
+  hold the release, and not a reason to touch the time code after the
+  freeze; put to Ayman with the step-B decision. Two cosmetic warnings
+  as on 28 November (a printed line going on past a draw by rule: once
+  from the frozen build, five times from 1.0.0).
 - Release 1.2, move similarity on the PC (Ayman, 25 November, about 5 pm
   Pacific; 13-Similarity-Test.bat, main 123325e = the same engine as
   705bf8a, 1000 positions, 100 ms; the engines of the 1.0.0 run plus
