@@ -659,3 +659,6 @@ Done (2026-11-30, Session; Ayman: "Approved. Run now", 12:31 pm): runner.ps1 cha
 Addition (advisor, 30 November, to the note "second referee check" above): add the new loss #406 Hobbes -
 Trinity to item 1 (was 16...Rhg8 or 17...e5 the mistake, or the
 long-castled position from move 9?). Eight games in all.
+Addition (advisor, 30 November, to the note "second referee check"):
+add the loss #413 PZChessBot - Trinity (17...Bxg5 or 18...Nb4?). Nine
+games in all.

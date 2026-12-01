@@ -264,6 +264,16 @@ kingside opened (70.f5, 71.f6) Trinity's queen gave perpetual check
 judgement was the accurate one. Final standings to be recorded when the
 event ends (9th of 16 after 230 games).
 
+## Game 413 (30 November): loss to PZChessBot 8.0 (CCRL 3611 +/- 68); 24.5/52 (4 wins, 41 draws, 7 losses)
+- #413 PZChessBot - Trinity, LOSS as Black, adjudicated after 40.Bf4
+  (Trinity -7.6). Hedgehog English from the book; Trinity rated itself
+  -0.9 at its first move and -1.9 after 10...bxc5 (a pawn up but
+  passive); 17...Bxg5 18.Nd6 put a knight on d6 for good, and 18...Nb4
+  (-4.65 from -2.12) was the big drop; 24...Nxa2 won a pawn but the
+  knight was offside, White took c5 and b4, and the a-pawn was stopped
+  on a3. Referee question: was 18...Nb4 the mistake (or 17...Bxg5)?
+  Note: ccrl.live shows both engines' scores from White's side.
+
 ## Game 406 (30 November): loss to Hobbes; 24.5/51 (4 wins, 41 draws, 6 losses)
 - #406 Hobbes - Trinity, LOSS as Black at move 60. French Advance from the
   book; Trinity castled long (9...O-O-O) and was slightly worse (-0.2 to
