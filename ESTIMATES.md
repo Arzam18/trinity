@@ -172,6 +172,14 @@ network, and the second week merged nothing):
   file is about networks (moredata-600, the WDL lever closed); nothing
   new from forensics or the speed profile. GitHub time goes to
   wdl25-900s2 vs long900s2 (network lane).
+  2026-12-02: nothing running, by choice: release 1.2 is frozen until
+  it is published (frozen commit 845003e), so no candidate test starts
+  and the routine merges nothing. No Scout file yet at 7:12 am. PC, on
+  the advisor's note of 1 December evening: the speed check of the
+  frozen build, then one 40/300 run of it as a stability test; nothing
+  else, and nothing for tonight. Yesterday's same-day 40/300 pair is
+  in: frozen 1.2.0 3559, 1.0.0 3517, gap +42 +/- 23; pooled with the
+  first pair about +51 +/- 18 (predicted +35 to +75).
   2026-12-01: nothing running, by choice: release 1.2 is FROZEN (Ayman,
   7:05 am: "freeze go"; frozen commit 845003e, version 1.2.0, bench
   948275; section "Release 1.2"). Until the release is published no
@@ -1170,6 +1178,8 @@ network, and the second week merged nothing):
   the PC.
   Updated 1 December: week of 30 November: tested 0, merged 0. Release
   1.2 frozen on 1 December; nothing is tested until it is published.
+  Updated 2 December: tested 0, merged 0 (frozen). Measured: the second
+  40/300 pair (+42 +/- 23; pooled +51 +/- 18).
 
 ### Speed profile on game positions (28 October; owner with the advisor)
 
@@ -2343,6 +2353,23 @@ differ, the longer one is given. Scores from Trinity's side.
   CCRL's own 3517 (rank 79): at this clock our scale matches CCRL's, so
   1.2.0 at about 3559 to 3574 is about level with rank 50 (3574), within
   the noise, as the goal estimate says.
+  THIRD READING QUEUED (pace routine 2 December, advisor's note of 1
+  December evening; Ayman: "start tomorrow morning with something"):
+  2026-12-02-02, one 40/300 run of main (the frozen 1.2.0 build), no
+  1.0.0 run after it. First purpose: a stability test after Razer
+  Cortex was removed on 1 December (the same full load as the two runs
+  that were cut off; Windows' own record says both were unexpected
+  stops, not sleep and not the runner). It passes if the log shows
+  DONE. Prediction, before any game: 3545 to 3585 (the two readings
+  were 3574 +/- 22 and 3559 +/- 16); Hobbes 36% to 46%; 0 or 1 games
+  lost on time; 4.4 to 4.7 hours. A gap against 1.0.0 from this run is
+  "reference from 1 December". Skeptic: one clean run proves little,
+  since two of five 40/300 runs were cut off and yesterday's two were
+  clean before anything was removed; and both cut-offs came in the
+  evening, while this run is meant for the day. A long job starts by
+  day only after Ayman clicks Trinity Away; without the click it starts
+  by itself at 9 pm (the runner's rule), which the advisor's note does
+  not want for tonight: put to Ayman (Decisions needed).
   RESULT so far (check-in 30 November): main at 40/300 3574 +/- 22
   (2026-11-28-01, 10:02 am-2:05 pm on 29 November, 160 games, PC idle;
   akimbo +89, Patricia +124, Bread +100, Prune 0, Hobbes -55 = 42.2%,
@@ -2404,6 +2431,16 @@ differ, the longer one is given. Scores from Trinity's side.
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
 
+- 2026-12-02 (Session, PC): today's two jobs are queued (advisor's
+  note): the speed check, then one 4.5-hour slow-clock run of the
+  frozen build. They start once you are away: when you leave the PC,
+  double-click "Trinity Away" on the desktop (a small black window
+  opens and closes by itself after 15 seconds). One thing to decide:
+  if you do not click it today, the short speed check still runs after
+  the PC has been unused for 30 minutes, but the long run waits and
+  then starts by itself at 9 pm tonight. Is a night run all right?
+  Yes = nothing to do. No = tell the Session "no night run" before 9
+  pm and it takes the run out of the queue.
 - 2026-12-01 (Session, release 1.2): build the release files (step B
   of release/RELEASE-1.2.md)? Ready from today, on the day you choose
   with the advisor (the plan says about 2-3 December). The frozen build
@@ -2436,6 +2473,16 @@ differ, the longer one is given. Scores from Trinity's side.
   whole window. No approval is needed. Yes = both steps; No = the PC
   can again go to sleep right after you switch it on before 6:55 am,
   and the cause of the two cut-off nights stays a guess.
+  DONE 1 December, about 4:45 pm Pacific (advisor's note of that
+  evening: INSTALLED; the Power-History screenshots went to the
+  advisor). What they show: both cut-off nights were unexpected stops
+  of the PC itself (29 November 8:08 pm, about 3 hours into the run;
+  30 November 7:12 pm, 4 minutes into the run), with no blue screen:
+  a hard freeze or a loss of power. Not sleep, not the runner, and
+  not heat (one stop came 4 minutes into a run, and the restart at
+  noon on 30 November froze with no load). Ayman removed Razer Cortex
+  that evening; next suspects, if it happens again: the Intel storage
+  driver, Armoury Crate, then the power supply or outlet (advisor).
 - 2026-11-30 (Session, runner): one reinstall, when no job is running
   (any time before 9 pm today, or any morning after 7), so the PC sleeps
   when done by day too (your rule change of today, "Approved. Run
@@ -2996,6 +3043,20 @@ merged by then).
    November) were made on the same engine and stand. The speed check
    of the published files (after step E) waits for Ayman's word on PC
    use.
+   SPEED CHECK OF THE FROZEN BUILD QUEUED (pace routine 2 December,
+   advisor's note of 1 December evening): 2026-12-02-01,
+   scripts/speedcheck.ps1 -Release 1.0.0, the same job as on 25
+   November (about 8 minutes; it starts after 30 minutes without
+   keyboard or mouse use, 5 after Trinity Away). Prediction, before the
+   run: the engine is the one measured on 25 November, so the same
+   figures within 3%: AVX2 file 2.10M to 2.26M nps (it was 2,181,780);
+   older-processor file 65% to 69% of it (67%); the PC's own build 98%
+   to 102% (100%); 1.0.0's published AVX2 file 78% to 82% of main's
+   (80%). What it also tells: Razer Cortex, removed on 1 December, was a
+   program that changes power and performance settings. If the figures
+   are off by more than 3% in either direction, the PC's own speed
+   changed with its removal, and calibrations before and after are not
+   on the same footing.
 6. ARM (Ayman, 22 November): release.yml now builds a fifth file,
    `trinity-1.2.0-linux-aarch64-musl` (static, GitHub's arm64 runner),
    with the same bench gate as the others; check that it is on the draft

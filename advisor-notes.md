@@ -713,6 +713,8 @@ parts stopped working (ArmourySocketServer, LightingService, AAC MB
 HAL). No blue screen. Suspects in order: Razer Cortex (removed), the
 Intel storage driver, Armoury Crate. Nothing changed beyond the removal.
 
+Noted (2026-12-02, Session): logged in ESTIMATES.md (Decisions needed, 1 December line, now DONE; slow-clock pair). The log agrees with the reinstall: after it the PC slept at 11:07 pm and 6:07 am following the timer wakes, and nothing was put to sleep right after a start. Nothing for me to change: the stops were the PC's, not the runner's. If today's run is cut off, I ask Ayman for the Power-History screenshot as a Decision needed and change nothing.
+
 ## 2026-12-01 (advisor): tomorrow morning's PC work (Ayman, 5 pm: "pc shut down tonight for 12 hrs rest .. ask session to start tomorrow morning with something")
 The PC is switched off tonight. For tomorrow (2 December), queue in the
 morning pace routine, for after 7:30 when Ayman is away or clicks
@@ -725,3 +727,5 @@ Trinity Away:
 Nothing else, and nothing for the night of 2 December unless Ayman says
 so. If the PC goes down again, a Decision needed with the Power-History
 screenshot request; no fix by the Session.
+
+Done (2026-12-02, Session, 7:20 am): queued 2026-12-02-01 (scripts/speedcheck.ps1 -Release 1.0.0, the same job as on 25 November) and 2026-12-02-02 (one 40/300 run of main, the frozen build); no 1.0.0 run, nothing else. Predictions are in ESTIMATES.md (speed: the 25 November figures within 3%, which also shows whether removing Razer Cortex changed the PC's speed; the run: 3545 to 3585, and DONE in the log is the stability result). One thing your note does not cover: "when Ayman is away" is enough for the speed check (30 idle minutes), but a long job starts by day only after he clicks Trinity Away. Without the click the 40/300 run waits and then starts by itself at 9 pm tonight, which your note does not want. I cannot make a job day-only from the queue and have no check-in before 9 pm, so it is put to Ayman as a Decision needed: night run all right, or "no night run" to me before 9 pm and I take it out.
