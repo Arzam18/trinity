@@ -1662,6 +1662,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-01 6:21 am PST: read up to "19:07 STARTED 2026-11-28-03" (30 November). 1.0.0's 40/300 run (2026-11-30-01) finished at 11:41 am (gap +66 +/- 31, logged by the Session). RUNNER SILENT AGAIN: main's second 40/300 run restarted at 7:07 pm after a DISTURBED stop at noon, and nothing has been logged in the 11 hours since, for a job of about 4 hours. Same pattern as the night of 29-30 November (a 40/300 run that never reports, then "INTERRUPTED" when the runner comes back): the cause may be the PC itself (restart, shutdown or sleep during a long job), now twice in a row on long slow-clock runs. No GitHub results in the last 24 hours. No approval pending. Nothing queued.
 - 2026-12-01 7:15 am PST (pace routine, Session): new log lines "06:52 INTERRUPTED 2026-11-28-03" and "06:52 SLEEP (the night's work is done; no queued job fits before 06:55; wake timer set for 21:00)". Main's second 40/300 run was cut off like 1.0.0's the night before: started 7:07 pm (before 9 pm, so Trinity Away was on), nothing logged, and the runner came back at 6:52 am freshly started, which means Windows itself had just started (Scout, 1 December: the PC was off or frozen since the evening, not asleep; these are the only two INTERRUPTED lines in 170 job starts, both 40/300 runs begun in the evening; the two 40/300 runs begun in the morning finished). An INTERRUPTED job is not run again by itself: queued again as 2026-12-01-01, ahead of 1.0.0's 2026-11-28-04 (advisor's note of 1 December: let the two runs finish today, then nothing new for the PC until Ayman says so). If a third long run is cut off the same way it goes to Ayman as a decision (advisor's note), not a fix by the Session. Two runner findings: (1) the day sleep of the new rule worked twice on 30 November (3:16 pm and 4:23 pm, each with "wake timer set for 21:00"); the 9 pm self-wake was not put to the test, because the run started at 7:07 pm. (2) A defect: at 6:52 am the runner put the PC to sleep two minutes after it was switched on (at night an unknown idle time counted as idle, and right after a start nobody has signed in yet). Fixed in runner.ps1 (no sleep in the first 30 minutes after the PC was switched on or woke while the idle time is unknown; 36 simulated cases pass); it reaches the PC with the next reinstall (Decisions needed). The partial result files an INTERRUPTED calibration leaves in sprt\results are harmless: every run's files carry its own start time in their names, so a later run never mixes them in. No approval pending.
 - 2026-12-02 6:21 am PST: read up to "06:07 SLEEP". Second 40/300 pair, same day (1 December, both by day, neither cut off): frozen 1.2.0 3559, 1.0.0 3517: gap +42 +/- 23; pooled with the first pair about +51 +/- 18 (prediction +35 to +75); Hobbes 42%; 0 time losses. The PC then slept (4:38 pm, 11:07 pm, 6:07 am) with nothing queued. No GitHub results in the last 24 hours. No approval pending. Nothing queued (the advisor's note names this morning's PC work; that is the Session's to queue).
+- 2026-12-02 1:50 pm PST (Session, after Scout's file): read up to "12:36 SLEEP (nothing queued can start now)". Both jobs of the advisor's note ran by day, back to back: the speed check (2026-12-02-01, 7:31-7:40 am; the frozen build's AVX2 file 2,198,174 nps, 0.8% above 25 November; every figure but one inside its prediction) and the third 40/300 run of the frozen build (2026-12-02-02, 7:40 am-12:35 pm, DONE after 295 min; 3566 +/- 21, inside 3545-3585; Hobbes 42.2%; 0 time losses). No unexpected stop. The PC slept at 12:36 pm. Nothing is queued, and nothing goes in for tonight (advisor's note). No approval pending. Results are in "Release 1.2" (speed check) and "Planned, not started" (slow-clock pair).
 
 ## Lessons so far
 
@@ -2186,6 +2187,26 @@ it. (b) A measurement, not yet a candidate: how often a hash kept from
 earlier moves makes the search play a worse move than a fresh search
 of the same size (replay Trinity's own games both ways; one case found
 here, in 1.0.0 only).
+(b) ANSWERED 2 December (Scout, scout/2026-12-02.md; tool
+scout/kept-vs-fresh.py; the frozen engine against itself at the same
+number of nodes per move, one side playing as in a game, the other
+told "new game" before every move, which clears the hash table and the
+move statistics). The memory between moves is a large plus: +241 +/-
+17 at 20,000 nodes (1,200 games; Scout had predicted +50 to +110) and
++121 +/- 28 at 200,000 (200 games). On the same positions a fresh
+search of the same size plays another move in 37 to 39%; where the two
+differ, the kept search's move is better by 0.22 +/- 0.06 pawns at
+20,000 nodes and 0.12 +/- 0.08 at 200,000 (judged by a fresh search 20
+times as large). The kept search has the worse move by more than 0.2
+pawn in 8.3% and 4.2% of positions and the better one in 13.6% and
+8.2%: wrong sometimes, right about twice as often. So a miss like #339
+is the rare side of ordinary scatter between two searches, nothing
+tells the bad cases apart in advance, and giving the memory up would
+cost far more than they do: no candidate. Limits (Scout's own, and
+they stand): 20,000 and 200,000 nodes against about 10 million for a
+tournament move, with the match gap halving over that tenfold step;
+and the figure mixes the hash table with the move statistics, which
+cannot be separated without changing code.
 (c) Measured by Scout on 1 December (scout/2026-12-01.md; tool
 scout/eval-worth-by-pieces.py, one minute for any build): on 66,703
 positions from Trinity's own calibration games (only those right after
@@ -2253,9 +2274,14 @@ differ, the longer one is given. Scores from Trinity's side.
   of the 12 (Nb3 twice, Ne8, h6, Be6), the same move in 6 and a
   slightly worse one in 1. But 1.0.0 itself, given a fresh 20 seconds,
   also leaves its own game move in 6 of the 12, for the better in 5.
-  So most of the difference is a fresh search against the game's
-  conditions (the time spent on that move, the hash kept from earlier
-  moves, another machine), not 1.0.0 against 1.2. At the three moves
+  So the difference is not 1.0.0 against 1.2. (Corrected 2 December,
+  Scout: nor does it point at the hash kept from earlier moves, as
+  this entry first said. These 12 positions were picked because the
+  game move was a mistake; search such a position a second time, with
+  any hash, and the second search often does better simply because
+  the first was chosen for doing badly. On positions nobody picked, a
+  second search of the same size plays another move 37 to 39% of the
+  time anyway.) At the three moves
   that cost most (#173 40...Nf3, 2.1; #406 19...Rg4, 0.8; #413
   17...Bxg5, 0.4) the frozen build plays the game's move all three
   times; 1.0.0 with a fresh hash avoids one (19...f4), and main chose
@@ -2272,9 +2298,9 @@ differ, the longer one is given. Scores from Trinity's side.
   positions the referee already has at -0.5 to -1.0 (#173 then has one
   real losing move, 40...Nf3); #406 and #117 start near -0.4 and have
   one or two real mistakes; #166 is a slide; #108 was not checked.
-  The moves that flip between a fresh and a game search (five of the
-  twelve for 1.0.0 are better with a fresh hash) add weight to item
-  (b) above, the kept-hash measurement, for after 1.2. Nothing here
+  (A sentence here said the five of twelve "add weight" to item (b),
+  the kept-hash measurement. Struck 2 December: they do not; item (b)
+  is now answered by Scout's measurement, below it.) Nothing here
   changes release 1.2.
 
 ## Planned, not started
@@ -2370,6 +2396,24 @@ differ, the longer one is given. Scores from Trinity's side.
   day only after Ayman clicks Trinity Away; without the click it starts
   by itself at 9 pm (the runner's rule), which the advisor's note does
   not want for tonight: put to Ayman (Decisions needed).
+  THIRD READING RESULT (Session, 2 December, 1:50 pm; 2026-12-02-02,
+  7:40 am to 12:35 pm, by day with Trinity Away, PC idle, DONE): 3566
+  +/- 21, inside 3545 to 3585; akimbo +89, Patricia +55, Bread +77,
+  Prune +22, Hobbes -55 = 42.2% (inside 36% to 46%; the third run in a
+  row at exactly 13.5 of 32); 0 games lost on time (all 8 lost games
+  were adjudicated). It took 4.9 hours, a little over the predicted 4.4
+  to 4.7. Stability: the run finished and the PC went to sleep at 12:36
+  pm; that is three full-load runs in two days without a stop, all by
+  day. It does not yet clear the evening, when both stops came, and it
+  cannot say Razer Cortex was the cause (yesterday's two runs were
+  clean before it was removed). All three readings of main at 40/300
+  (3574 +/- 22, 3559 +/- 16, 3566 +/- 21; 480 games) average 3565 +/-
+  11; 1.0.0's two (3508, 3517) average 3514 +/- 13, three below CCRL's
+  own 3517. Gap over all runs +51 +/- 17 (runs of four different days;
+  the one same-day pair gave +42 +/- 23). Goal estimate, unchanged in
+  words: 1.2.0 at about 3565 against 3574 at rank 50, so about level
+  with rank 50 and not shown above it; the gap is 9 below, inside the
+  noise of either number.
   RESULT so far (check-in 30 November): main at 40/300 3574 +/- 22
   (2026-11-28-01, 10:02 am-2:05 pm on 29 November, 160 games, PC idle;
   akimbo +89, Patricia +124, Bread +100, Prune 0, Hobbes -55 = 42.2%,
@@ -2441,6 +2485,9 @@ differ, the longer one is given. Scores from Trinity's side.
   then starts by itself at 9 pm tonight. Is a night run all right?
   Yes = nothing to do. No = tell the Session "no night run" before 9
   pm and it takes the run out of the queue.
+  DONE 2 December: no longer needed. Both jobs ran by day (speed
+  check 7:31 to 7:40 am; the slow-clock run 7:40 am to 12:35 pm,
+  finished normally); nothing is queued for tonight.
 - 2026-12-01 (Session, release 1.2): build the release files (step B
   of release/RELEASE-1.2.md)? Ready from today, on the day you choose
   with the advisor (the plan says about 2-3 December). The frozen build
@@ -3057,6 +3104,19 @@ merged by then).
    are off by more than 3% in either direction, the PC's own speed
    changed with its removal, and calibrations before and after are not
    on the same footing.
+   RESULT (Session, 2 December; 2026-12-02-01, 7:31 to 7:40 am,
+   approved commit 0d5c769 in the log; "main (bench 948275)" = the
+   frozen build): AVX2 file 2,198,174 nps (2.08M to 2.29M over the 12
+   positions): inside 2.10M to 2.26M, 0.8% above 25 November.
+   Older-processor file 1,460,144 = 66%: inside 65% to 69%. The PC's
+   own build 2,138,464 = 97%: just BELOW 98% to 102% (it was 100%; a
+   2% difference between two builds of the same code on one day, noted,
+   no reading). 1.0.0's published AVX2 file 1,738,506 = 79% of main's:
+   inside 78% to 82%; its older-processor file 1,338,559. So the frozen
+   build is as fast as the engine measured on 25 November, the advice
+   to testers stands (the AVX2 file, about 1.5 times as fast), and the
+   PC's speed did not change when Razer Cortex was removed: calibrations
+   before and after are on the same footing.
 6. ARM (Ayman, 22 November): release.yml now builds a fifth file,
    `trinity-1.2.0-linux-aarch64-musl` (static, GitHub's arm64 runner),
    with the same bench gate as the others; check that it is on the draft
