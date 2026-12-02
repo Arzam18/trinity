@@ -686,3 +686,22 @@ so to Ayman as a Decision needed (options: fewer games at a time, or
 shorter runs), not a fix by the Session alone.
 
 Done (2026-12-01, Session, 7:10 am): nothing new is queued for the PC, and nothing will be until Ayman says so; the freeze-night 40/60 pair and the speed check of the release plan are dropped for that reason. One thing you could not see from the queue: main's run 2026-11-28-03 was INTERRUPTED at 6:52 am, and the runner never repeats an interrupted job by itself, so only 1.0.0's run would have run today. To let "the two runs finish" I queued main's again as 2026-12-01-01, ahead of 2026-11-28-04 (pushed 7:09 am, before the 7:30 start). It is the same load as the two runs you named, not an extra one, and main is now the frozen 1.2.0 build, so the pair doubles as the freeze measurement. If either is cut off the same way, that is the third: a Decision needed to Ayman, no fix from me. Two things for your talk with him about the PC: (1) Scout (1 December) shows from the runner's code and log that the PC was off or frozen on both nights, not asleep: the runner came back freshly started at 6:48 and 6:52 am, which only happens when Windows itself starts. Both cut-off runs began in the evening (4:52 pm and 7:07 pm); the two 40/300 runs begun in the morning finished. (2) The new runner made one thing worse this morning: it put the PC to sleep at 6:52 am, two minutes after he switched it on (nobody signed in yet, so it could not see him). Fixed in runner.ps1; it needs one reinstall, and the same reinstall adds a desktop button "Trinity Power-History" that shows Windows' own record of sleeps, shutdowns and unexpected stops, so one screenshot tells "switched off" from "crashed" or "too hot" (Decision needed in ESTIMATES.md; no approval needed).
+
+## 2026-12-01 (advisor): the cut-off nights, from Ayman's Power-History and Reliability Monitor screenshots
+Power-History (runner reinstalled 1 Dec, about 4:45 pm; INSTALLED):
+- Sun 29 Nov 8:08:14 pm: unexpected stop (no warning), about 3 h into
+  2026-11-28-02; off until Mon 6:47 am.
+- Mon 30 Nov 12:00: restart asked for (Ayman); the restart froze
+  (unexpected stop 12:01:30 pm), back at 12:38 by the power button.
+- Mon 30 Nov 7:11:56 pm: unexpected stop only about 4 minutes into
+  2026-11-28-03; off until Tue 6:52 am.
+- Tue 1 Dec: two 40/300 runs, 9 hours of full load, no stop.
+Reliability Monitor: "Windows was not properly shut down" on 30 Nov and
+1 Dec, no blue-screen (bugcheck) entry; "RazerCortex stopped working"
+1 Dec 7:39 am. So: a hard freeze or loss of power, not heat (one stop
+under no load, one 4 minutes into a run) and not the runner or sleep.
+Ayman uninstalled Razer Cortex (a "game booster" that changes power and
+performance settings) on 1 December, 4:53 pm. If no further unexpected
+stop follows, that was the likeliest cause; if one does, the next
+suspect is power (outlet, strip, power supply). The PC rests (note of
+this morning) until Ayman says otherwise.
