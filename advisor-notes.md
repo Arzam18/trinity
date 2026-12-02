@@ -712,3 +712,16 @@ froze; after the 12:38 power-button start, three ASUS Armoury Crate
 parts stopped working (ArmourySocketServer, LightingService, AAC MB
 HAL). No blue screen. Suspects in order: Razer Cortex (removed), the
 Intel storage driver, Armoury Crate. Nothing changed beyond the removal.
+
+## 2026-12-01 (advisor): tomorrow morning's PC work (Ayman, 5 pm: "pc shut down tonight for 12 hrs rest .. ask session to start tomorrow morning with something")
+The PC is switched off tonight. For tomorrow (2 December), queue in the
+morning pace routine, for after 7:30 when Ayman is away or clicks
+Trinity Away:
+1. The release plan's speed check on the frozen 1.2.0 build (short;
+   dropped on 1 December only because of the rest).
+2. Then one 40/300 run of main (the frozen build), as a stability test
+   after Razer Cortex was removed (same load as the two cut-off runs),
+   which also gives a third 40/300 reading. No 1.0.0 run after it.
+Nothing else, and nothing for the night of 2 December unless Ayman says
+so. If the PC goes down again, a Decision needed with the Power-History
+screenshot request; no fix by the Session.
