@@ -264,6 +264,21 @@ kingside opened (70.f5, 71.f6) Trinity's queen gave perpetual check
 judgement was the accurate one. Final standings to be recorded when the
 event ends (9th of 16 after 230 games).
 
+## Games 420-450 (1 December): a loss and four draws; 26.5/57 (4 wins, 45 draws, 8 losses)
+- #420 ZigQueen - Trinity, LOSS as Black at move 91. French from the book;
+  Trinity -0.9 at its first move, -1.5 by move 17, a slow kingside squeeze
+  (g4-g5-h5), -3 from move 41; 83...Rxe3 gave the exchange and the
+  a-pawn went.
+- #427 Heimdall - Trinity, draw at move 65, King's Indian; Trinity about
+  -0.7 for 40 moves, then a level rook ending.
+- #434 NARC Genesys - Trinity, draw at move 53 (Sicilian Dragon, level
+  rook ending; NARC printed -1 to -3 on its own scale).
+- #441 Ember - Trinity, draw at move 30 by perpetual check (Qg5+/Qh5+).
+- #450 Trinity - Erebus, draw at move 102. Trinity worse from the book
+  (-0.4 at its first move, -0.9 by move 11; Erebus up to +3.5 by its own
+  count after 15...Bxb2 16.Bxh6 Bxa1); Trinity defended and held a
+  rook-and-knight ending.
+
 ## Game 413 (30 November): loss to PZChessBot 8.0 (CCRL 3611 +/- 68); 24.5/52 (4 wins, 41 draws, 7 losses)
 - #413 PZChessBot - Trinity, LOSS as Black, adjudicated after 40.Bf4
   (Trinity -7.6). Hedgehog English from the book; Trinity rated itself
