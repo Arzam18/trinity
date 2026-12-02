@@ -1651,6 +1651,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-11-30 6:57 am PST (re-run on Ayman's "run"): new log line "06:48 INTERRUPTED 2026-11-28-02 (the runner stopped while it ran)": the runner itself stopped during 1.0.0's 40/300 run some time after 4:52 pm (a PC restart, shutdown or crash; no result), and it is running again since 6:48 am. 2026-11-28-02..04 are still queued; whether the interrupted job runs again is up to the runner. Nothing new queued.
 - 2026-12-01 6:21 am PST: read up to "19:07 STARTED 2026-11-28-03" (30 November). 1.0.0's 40/300 run (2026-11-30-01) finished at 11:41 am (gap +66 +/- 31, logged by the Session). RUNNER SILENT AGAIN: main's second 40/300 run restarted at 7:07 pm after a DISTURBED stop at noon, and nothing has been logged in the 11 hours since, for a job of about 4 hours. Same pattern as the night of 29-30 November (a 40/300 run that never reports, then "INTERRUPTED" when the runner comes back): the cause may be the PC itself (restart, shutdown or sleep during a long job), now twice in a row on long slow-clock runs. No GitHub results in the last 24 hours. No approval pending. Nothing queued.
 - 2026-12-01 7:15 am PST (pace routine, Session): new log lines "06:52 INTERRUPTED 2026-11-28-03" and "06:52 SLEEP (the night's work is done; no queued job fits before 06:55; wake timer set for 21:00)". Main's second 40/300 run was cut off like 1.0.0's the night before: started 7:07 pm (before 9 pm, so Trinity Away was on), nothing logged, and the runner came back at 6:52 am freshly started, which means Windows itself had just started (Scout, 1 December: the PC was off or frozen since the evening, not asleep; these are the only two INTERRUPTED lines in 170 job starts, both 40/300 runs begun in the evening; the two 40/300 runs begun in the morning finished). An INTERRUPTED job is not run again by itself: queued again as 2026-12-01-01, ahead of 1.0.0's 2026-11-28-04 (advisor's note of 1 December: let the two runs finish today, then nothing new for the PC until Ayman says so). If a third long run is cut off the same way it goes to Ayman as a decision (advisor's note), not a fix by the Session. Two runner findings: (1) the day sleep of the new rule worked twice on 30 November (3:16 pm and 4:23 pm, each with "wake timer set for 21:00"); the 9 pm self-wake was not put to the test, because the run started at 7:07 pm. (2) A defect: at 6:52 am the runner put the PC to sleep two minutes after it was switched on (at night an unknown idle time counted as idle, and right after a start nobody has signed in yet). Fixed in runner.ps1 (no sleep in the first 30 minutes after the PC was switched on or woke while the idle time is unknown; 36 simulated cases pass); it reaches the PC with the next reinstall (Decisions needed). The partial result files an INTERRUPTED calibration leaves in sprt\results are harmless: every run's files carry its own start time in their names, so a later run never mixes them in. No approval pending.
+- 2026-12-02 6:21 am PST: read up to "06:07 SLEEP". Second 40/300 pair, same day (1 December, both by day, neither cut off): frozen 1.2.0 3559, 1.0.0 3517: gap +42 +/- 23; pooled with the first pair about +51 +/- 18 (prediction +35 to +75); Hobbes 42%; 0 time losses. The PC then slept (4:38 pm, 11:07 pm, 6:07 am) with nothing queued. No GitHub results in the last 24 hours. No approval pending. Nothing queued (the advisor's note names this morning's PC work; that is the Session's to queue).
 
 ## Lessons so far
 
@@ -2331,6 +2332,17 @@ differ, the longer one is given. Scores from Trinity's side.
   today's stops the same way it is the third, and goes to Ayman as a
   decision (advisor's note of 1 December). A gap from runs on two
   different days is labelled as such.
+  SECOND PAIR RESULT (check-in 2 December; same day, PC idle, neither
+  run cut off): main = frozen 1.2.0 (bench 948275) 3559 +/- 16
+  (2026-12-01-01, 7:34-11:56 am; akimbo +89, Patricia +66, Bread +77,
+  Prune +11, Hobbes -55 = 42.2%, inside 36-46%), 1.0.0 3517 +/- 17
+  (2026-11-28-04, 11:57 am-4:37 pm; Hobbes -112): gap +42 +/- 23, inside
+  +35 to +75. 0 games lost on time in either run. Pooled with the first
+  pair (+66 +/- 31, two days): about +51 +/- 18 at 40/300, close to the
+  predicted middle (+55). 1.0.0 at 3508 and 3517 at 40/300 sits on
+  CCRL's own 3517 (rank 79): at this clock our scale matches CCRL's, so
+  1.2.0 at about 3559 to 3574 is about level with rank 50 (3574), within
+  the noise, as the goal estimate says.
   RESULT so far (check-in 30 November): main at 40/300 3574 +/- 22
   (2026-11-28-01, 10:02 am-2:05 pm on 29 November, 160 games, PC idle;
   akimbo +89, Patricia +124, Bread +100, Prune 0, Hobbes -55 = 42.2%,
