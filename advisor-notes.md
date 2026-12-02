@@ -705,3 +705,10 @@ performance settings) on 1 December, 4:53 pm. If no further unexpected
 stop follows, that was the likeliest cause; if one does, the next
 suspect is power (outlet, strip, power supply). The PC rests (note of
 this morning) until Ayman says otherwise.
+Addition (advisor, 1 Dec, Reliability Monitor for 30 Nov): RazerCortex
+stopped working 7:33 am and 3:06 pm (and 1 Dec 7:39 am); Intel(R) Rapid
+Storage Technology stopped working at 12:01 pm, the minute the restart
+froze; after the 12:38 power-button start, three ASUS Armoury Crate
+parts stopped working (ArmourySocketServer, LightingService, AAC MB
+HAL). No blue screen. Suspects in order: Razer Cortex (removed), the
+Intel storage driver, Armoury Crate. Nothing changed beyond the removal.
