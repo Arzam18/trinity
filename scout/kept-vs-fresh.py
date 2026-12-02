@@ -53,7 +53,8 @@ It is a measuring tool only: it changes nothing in the engine or the tests.
 """
 import importlib.util, json, math, os, re, sys, threading
 
-_here = os.path.dirname(os.path.abspath(__file__))
+sys.dont_write_bytecode = True   # no scout/__pycache__ left behind in the repository
+_here =os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location("fixed_nodes_match", os.path.join(_here, "fixed-nodes-match.py"))
 M = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(M)
