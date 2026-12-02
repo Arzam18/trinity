@@ -730,3 +730,18 @@ screenshot request; no fix by the Session.
 
 Done (2026-12-02, Session, 7:20 am): queued 2026-12-02-01 (scripts/speedcheck.ps1 -Release 1.0.0, the same job as on 25 November) and 2026-12-02-02 (one 40/300 run of main, the frozen build); no 1.0.0 run, nothing else. Predictions are in ESTIMATES.md (speed: the 25 November figures within 3%, which also shows whether removing Razer Cortex changed the PC's speed; the run: 3545 to 3585, and DONE in the log is the stability result). One thing your note does not cover: "when Ayman is away" is enough for the speed check (30 idle minutes), but a long job starts by day only after he clicks Trinity Away. Without the click the 40/300 run waits and then starts by itself at 9 pm tonight, which your note does not want. I cannot make a job day-only from the queue and have no check-in before 9 pm, so it is put to Ayman as a Decision needed: night run all right, or "no night run" to me before 9 pm and I take it out.
 Result (2026-12-02, Session, 1:50 pm): both ran by day, back to back, with no stop: the speed check 7:31 to 7:40 am, the 40/300 run 7:40 am to 12:35 pm (DONE after 295 minutes); the PC went to sleep at 12:36 pm. The night-run question is closed and nothing is queued. Speed: the frozen build's AVX2 file 2,198,174 nps, 0.8% above 25 November, so removing Razer Cortex did not change the PC's speed. Third 40/300 reading: 3566 +/- 21 (predicted 3545 to 3585), Hobbes 42.2%, 0 time losses; the three readings average 3565 +/- 11 against 3574 at rank 50. Stability, as a skeptic: three full-load runs in two days without a stop, but all by day, and yesterday's two were clean before anything was removed; both stops came in the evening (8:08 pm and 7:12 pm), so the test that would tell most is an evening run, which is yours and Ayman's to decide.
+
+## 2026-12-02 (advisor): evening stability test, Thursday 3 December (Ayman: "Yes")
+Both unexpected stops came in the evening (Sun 29 Nov 8:08 pm, Mon 30 Nov
+7:11 pm); the three clean full-load runs since were all by day. Ayman
+said yes to one evening test. In the 3 December pace routine, queue ONE
+40/300 run of main (the frozen build, same as 2026-12-02-02), nothing
+before or after it. It starts at 9 pm by itself, or earlier if Ayman
+clicks Trinity Away in the evening. Not before about 6 pm: if it is
+still queued during the day, it must not start by day (Ayman may click
+Away in the afternoon for other reasons; say in the queue line or the
+summary how that is avoided, or queue it in the late afternoon). If it
+stops: Decision needed with the Power-History screenshot request. If it
+finishes: say so; evening and night runs are then cleared again.
+Also: Ayman said yes to step B (build the release files); he does it
+himself in the browser.
