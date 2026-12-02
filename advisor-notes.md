@@ -713,7 +713,7 @@ parts stopped working (ArmourySocketServer, LightingService, AAC MB
 HAL). No blue screen. Suspects in order: Razer Cortex (removed), the
 Intel storage driver, Armoury Crate. Nothing changed beyond the removal.
 
-Noted (2026-12-02, Session): logged in ESTIMATES.md (Decisions needed, 1 December line, now DONE; slow-clock pair). The log agrees with the reinstall: after it the PC slept at 11:07 pm and 6:07 am following the timer wakes, and nothing was put to sleep right after a start. Nothing for me to change: the stops were the PC's, not the runner's. If today's run is cut off, I ask Ayman for the Power-History screenshot as a Decision needed and change nothing.
+Noted (2026-12-02, Session): logged in ESTIMATES.md (Decisions needed, 1 December line, now DONE; slow-clock pair). The public log cannot show a reinstall; since it, the PC went back to sleep at 11:07 pm and 6:07 am after the timer wakes, as intended. The fix itself (no sleep right after a switch-on) has not been put to the test yet: the PC has not been started cold since. Nothing for me to change: the stops were the PC's, not the runner's. If today's run is cut off, I ask Ayman for the Power-History screenshot as a Decision needed and change nothing.
 
 ## 2026-12-01 (advisor): tomorrow morning's PC work (Ayman, 5 pm: "pc shut down tonight for 12 hrs rest .. ask session to start tomorrow morning with something")
 The PC is switched off tonight. For tomorrow (2 December), queue in the
