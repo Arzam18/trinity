@@ -172,6 +172,17 @@ network, and the second week merged nothing):
   file is about networks (moredata-600, the WDL lever closed); nothing
   new from forensics or the speed profile. GitHub time goes to
   wdl25-900s2 vs long900s2 (network lane).
+  2026-12-03, afternoon: still nothing running, by rule: Ayman changed
+  the originality rule this morning (published ideas allowed, with the
+  source named; no code looked at or copied) and asked for the fence
+  first, then a new plan. The fence is in (CLAUDE.md, "Fence"; 55
+  built-in cases, tested live). The plan is written (section "Plan
+  after 1.2": ten search and speed candidates, two network ones) and
+  waits for his approval; no candidate starts before it. The reasons
+  given this morning for not testing the ending-eval remedy no longer
+  hold; it is row 4 of the plan. Teacher-student is unparked by Ayman:
+  prediction and disk plan are in the plan section; the hello job
+  reports the PC's free space.
   2026-12-03: nothing running. Release 1.2.0 was published on 2
   December, so the freeze is over and main is open to candidates
   again. No idea worth a test: no Scout file yet at 7:12 am, and
@@ -1382,6 +1393,11 @@ not improve on. (b) A wider network itself stays closed; if it is ever
 tried again its gate is a fixed-nodes match in the cloud first (+50 per
 node for 2048 neurons, +30 for 1536; NETWORK.md, section 4).
 
+UNPARKED 3 December 2026 (Ayman, 9:13 am: "lets start teacher-student").
+Prediction (-8 to +10, 25% to pass), disk and script: section "Plan
+after 1.2", table B and the notes under it. The text below is the entry
+as it stood while parked.
+
 **PARKED (not started; Ayman's decision, 17 October 2026): idea 6,
 teacher-student.** Use the existing 2048 network (held-out loss 1.3% below
 main's 1024, but 33% slower) to re-score the training positions, then
@@ -2560,6 +2576,13 @@ test runs as before.
   the log clears evening and night runs again; INTERRUPTED means the
   PC stopped once more, and goes to Ayman as a decision with the
   Power-History screenshot request (no fix by the Session).
+  OVERTAKEN the same morning (advisor's note of 3 December): Ayman
+  clicked Trinity Away and the run started at 7:32 am; he says day and
+  night make no difference for the PC, and the advisor closed the
+  stability check with this run: no separate evening test. If it
+  finishes, it is the fourth full-load run without a stop since Razer
+  Cortex was removed and the PC is back to normal use, night runs
+  included. Its result is logged when it is in.
   RESULT so far (check-in 30 November): main at 40/300 3574 +/- 22
   (2026-11-28-01, 10:02 am-2:05 pm on 29 November, 160 games, PC idle;
   akimbo +89, Patricia +124, Bread +100, Prune 0, Hobbes -55 = 42.2%,
@@ -2621,6 +2644,40 @@ test runs as before.
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
 
+- 2026-12-03 (Session, plan): approve the plan after 1.2 (section
+  "Plan after 1.2")? Ten search and speed ideas, each from a published
+  description with its page named, none needing the PC. In order: lazy
+  updates of the network's first layer (speed), double extension of a
+  singular move, a third correction table, the evaluation scaled by the
+  pieces left (Scout's ending finding), move history over four plies,
+  ProbCut, upcoming repetition, staged move generation, one reduction
+  rule, a hash table with several entries per slot. Expected for all
+  ten together: about +7 self-play, two passes of ten the likeliest
+  count, +2 to +5 on the CCRL scale; about two weeks of GitHub tests at
+  one or two candidates a day. The routine merges the ones that pass
+  (your rule of 1 November). Two network ideas are listed apart:
+  teacher-student (you started it today) and a network with two extra
+  small layers (a bigger job; it would come back to you before any
+  work). Yes = the Session starts with rows 1 and 2. Or name the rows
+  to drop or move.
+- 2026-12-03 (Session, network setting): let this chat open the Chess
+  Programming Wiki? Today it cannot: the network setting of the cloud
+  environment it runs in ("Default") refuses the site, so the plan's
+  pages were found by web search only. To read a description in full
+  before writing its code, three sites are needed:
+  www.chessprogramming.org, arxiv.org (papers) and talkchess.com (the
+  forum). Steps, in this chat's window on claude.ai: at the top, in the
+  title bar, click the cloud environment name ("Default"); click Edit;
+  under Network access keep "Limited"; in the box "Allowed domains"
+  add the three names above, one per line; leave "Allow package
+  managers" ticked; save. It worked when a new look at that box shows
+  the three names. If the screen looks different, send a screenshot
+  and change nothing. (The environment named "trinity" is the one
+  saved for this repository, but a running chat cannot be moved onto
+  it; adding the sites there instead would work only through helper
+  sessions.) The fence still refuses every code site whatever this
+  setting says. Yes = add them; No = the Session works from search
+  summaries and cannot read the full descriptions.
 - 2026-12-03 (Session, PC): tonight's stability test (your "Yes" of
   2 December) is queued and starts by itself at 9 pm; it runs about
   5 hours. One thing it needs from you today: do not double-click
@@ -2632,6 +2689,10 @@ test runs as before.
   has been unused for 30 minutes. Is that all right? Yes = nothing to
   do. No (you want to use Trinity Away by day today) = tell the
   Session and it takes the run out of the queue until the evening.
+  CLOSED 3 December (advisor's note, Ayman: "there is no difference
+  in pc performance for day and night"): the run started at 7:32 am
+  after Trinity Away and counts as the stability check; no separate
+  evening test.
 - 2026-12-02 (Session, PC): today's two jobs are queued (advisor's
   note): the speed check, then one 4.5-hour slow-clock run of the
   frozen build. They start once you are away: when you leave the PC,
