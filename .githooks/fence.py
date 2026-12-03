@@ -217,6 +217,14 @@ def check(tool, data):
         # A search may name code hosts as sites to leave OUT (blocked_domains);
         # that keeps results away from them, so only the rest is checked.
         data = {k: v for k, v in data.items() if k != "blocked_domains"}
+        # A search aimed at GitHub as a whole names no project; refuse it too.
+        aimed = [str(d) for d in (data.get("allowed_domains") or [])]
+        aimed += re.findall(r"site:(\S+)", str(data.get("query", "")))
+        for d in aimed:
+            host = re.sub(r"^(?:https?://)?(?:www\.)?", "", d.lower()).split("/")[0]
+            if re.search(r"(?:^|\.)github(?:usercontent)?\.com$", host) and not d.lower().rstrip("/").endswith("/" + OWNER) \
+                    and ("/" + OWNER + "/") not in d.lower():
+                return "a search aimed at GitHub (%s)" % d[:60]
     if tool in ("WebFetch", "WebSearch", "Agent", "Task"):
         for s in strings(data):
             why = scan(s, False) or (scan_gh(s) if tool in ("Agent", "Task") else None)
@@ -282,6 +290,8 @@ def self_test():
         (False, "WebSearch", {"query": "late move reductions chessprogramming wiki"}, "an ordinary search"),
         (False, "WebSearch", {"query": "material scaling of a network evaluation", "blocked_domains": ["github.com", "gitlab.com"]}, "a search that leaves code hosts OUT"),
         (True, "WebSearch", {"query": "history pruning", "allowed_domains": ["github.com"]}, "a search limited TO a code host"),
+        (True, "WebSearch", {"query": "site:github.com history pruning rust engine"}, "a search aimed at GitHub as a whole"),
+        (False, "WebSearch", {"query": "site:github.com/ayman803/trinity runner design"}, "a search inside Trinity's own pages"),
         (False, "Bash", {"command": "git clone https://github.com/ayman803/trinity-results.git r"}, "Trinity's results repository"),
         (False, "Bash", {"command": "git -c user.name=ayman803 -c user.email=7761579+ayman803@users.noreply.github.com commit -q -m 'x' && git push origin main"}, "an ordinary commit and push"),
         (False, "Bash", {"command": "gh api \"repos/ayman803/trinity/actions/runs?per_page=5\" --jq '.workflow_runs[].id'"}, "gh on Trinity"),
