@@ -368,6 +368,14 @@ on (55 checks, 0 wrong)".
   works in Claude Code sessions opened on this repository, in the cloud;
   the PC's scripts are not touched (they download engine programs for
   calibration and the similarity test, never source).
+- Reading a source (Session, 3 December): `sources/read_page.py` shows a
+  page of the Chess Programming Wiki or arXiv as prose only; every code
+  block and fragment is cut out before anything is displayed. Use it for
+  every published description, and log the page in `sources/README.md`.
+  It answers limit (1) for those two sites. (Ayman allowed this chat's
+  environment to reach www.chessprogramming.org, chessprogramming.org
+  and arxiv.org on 3 December; talkchess.com was left out on the
+  advisor's advice and is not searched either.)
 - One consequence: release checklist item 1 (the source comparison) needs
   other engines' source text on the machine, which the fence now refuses.
   Before the next release that check gets its own narrow opening (one

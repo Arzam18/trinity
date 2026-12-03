@@ -1,0 +1,24 @@
+# Sources read
+
+Owner's rule of 3 December 2026 (CLAUDE.md, "Originality rule"): a public
+idea may be used from its published description, with the source named;
+no code is looked at or copied, "including code snippets shown on the
+Wiki or in papers".
+
+`read_page.py` is how a page is read here: it downloads one page of the
+Chess Programming Wiki (or an arXiv page) and prints the prose only.
+Every code block and code fragment is cut out before anything is shown
+and replaced by "[code removed]". It reads those two sites and no other.
+
+    python3 -I sources/read_page.py <address>              sections of the page
+    python3 -I sources/read_page.py <address> <word> ...   sections whose heading has a word
+
+Log of pages read, newest last. One line each: date, page, sections,
+what for. The candidate's row in ESTIMATES.md ("Changes") names the same
+page.
+
+| date | page | sections read | for |
+|---|---|---|---|
+| 2026-12-03 | https://www.chessprogramming.org/NNUE | Accumulator, Efficient Updates, Fused Updates, Copy-Make, Lazy Updates, Accumulator Refresh Table, Pairwise Multiplication, Multiple Layers, LayerStacks | plan row 1 (lazy updates; measured, dropped) and table B |
+| 2026-12-03 | https://www.chessprogramming.org/Singular_Extensions | Singular Extensions, Restricted SE, Modern Singular Extensions (the section "Singularity and Pathology" is a quotation shown as code and was removed whole) | plan row 2 (double extension) |
+| 2026-12-03 | https://www.chessprogramming.org/Search_Progression | all | plan row 2: the page names "Double/triple/negative extensions" in its list of features and gives no mechanism |
