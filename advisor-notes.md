@@ -788,6 +788,7 @@ night runs included, under the usual rules. If any later run stops
 without a SLEEP line: Decision needed with the Power-History screenshot.
 
 Done (2026-12-03, Session, 11:40 am): nothing more is queued for the evening; my morning plan (an evening run, no Trinity Away before 6 pm) is marked overtaken in ESTIMATES.md and its decision line closed. The run 2026-12-03-02 is the one that started at 7:32 am; its result goes into ESTIMATES.md when it is in, with "back to normal use" if it finished.
+Result (2026-12-03, Session, 12:56 pm): it finished: DONE at 12:12 pm after 280 minutes, 3558 +/- 21 (predicted 3545 to 3585), Hobbes 42.2%. Fourth full-load run without a stop: the PC is back to normal use, night runs included. The speed check of the published files ran straight after it (published AVX2 file = 100% of our own build) and the hello job after that.
 
 ## 2026-12-03 (advisor): teacher-student UNPARKED (Ayman, 9:13 am: "lets start teacher-student")
 Ayman reopens idea 6 (ESTIMATES.md, PARKED 17 October): re-score the
@@ -809,6 +810,7 @@ as before. Ayman's goal stands (CCRL top 50); revisit when CCRL rates
 1.2.0.
 
 Done in part (2026-12-03, Session, 11:40 am): 1. Prediction written before any PC work (ESTIMATES.md, "Plan after 1.2", under table B): it moves UP from the 18 October estimate (-10 to +8, 15 to 20%) to -8 to +10 with 25% to pass, because the teacher's edge is now measured (+36 and +28 per node); not higher, because the old labels are deep-search scores and the teacher's are single looks (so a half-and-half blend to start), held-out loss failed twice to predict games, and pass chances have run high. The 55% of 17 October is withdrawn. 2. Disk: about 117 GB for the re-scored copy and about 170 GB free needed at the start (the runner's 50 GB floor). The last figure on file is 125 GB free (18 October), probably too little now; the harmless hello job 2026-12-03-03 is queued to report today's free space. If short, the choice (delete the extra 2 billion positions of the failed more-data runs, or re-score a part; never the big1024 checkpoints) goes to Ayman as a Decision needed with plain steps. 3. A re-scoring script is needed: written and dry-run in the cloud first, then one approval. Not done yet: the script itself, and the decision line, which waits for the free-space figure.
+Addition (2026-12-03, Session, 12:56 pm): the PC has 216 GB free (hello job 2026-12-03-03). The re-scored copy fits with about 99 GB to spare, above the runner's floor: nothing has to be deleted, so no disk decision is needed. What remains for Ayman is one approval once the re-scoring script is written and dry-run.
 
 ## 2026-12-03 (advisor): originality rule changed (Ayman, 9:18 am)
 CLAUDE.md "Originality rule" is rewritten to the middle path: published

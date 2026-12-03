@@ -172,6 +172,10 @@ network, and the second week merged nothing):
   file is about networks (moredata-600, the WDL lever closed); nothing
   new from forensics or the speed profile. GitHub time goes to
   wdl25-900s2 vs long900s2 (network lane).
+  2026-12-03, about 1 pm: the plan is approved (Ayman, about 12:45 pm).
+  Rows 1 and 2 are being prepared: their Wiki pages are read first,
+  then each gets its Changes row with source and prediction before any
+  game. Scout's file of today gives row 4 its shape and numbers.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -1700,6 +1704,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-02 6:21 am PST: read up to "06:07 SLEEP". Second 40/300 pair, same day (1 December, both by day, neither cut off): frozen 1.2.0 3559, 1.0.0 3517: gap +42 +/- 23; pooled with the first pair about +51 +/- 18 (prediction +35 to +75); Hobbes 42%; 0 time losses. The PC then slept (4:38 pm, 11:07 pm, 6:07 am) with nothing queued. No GitHub results in the last 24 hours. No approval pending. Nothing queued (the advisor's note names this morning's PC work; that is the Session's to queue).
 - 2026-12-02 1:50 pm PST (Session, after Scout's file): read up to "12:36 SLEEP (nothing queued can start now)". Both jobs of the advisor's note ran by day, back to back: the speed check (2026-12-02-01, 7:31-7:40 am; the frozen build's AVX2 file 2,198,174 nps, 0.8% above 25 November; every figure but one inside its prediction) and the third 40/300 run of the frozen build (2026-12-02-02, 7:40 am-12:35 pm, DONE after 295 min; 3566 +/- 21, inside 3545-3585; Hobbes 42.2%; 0 time losses). No unexpected stop. The PC slept at 12:36 pm. Nothing is queued, and nothing goes in for tonight (advisor's note). No approval pending. Results are in "Release 1.2" (speed check) and "Planned, not started" (slow-clock pair).
 - 2026-12-03 6:21 am PST: read up to "2026-12-03 06:01 SLEEP". Nothing new since the Session's 2 December line: the PC slept at 11:07 pm and 6:01 am with nothing queued. No GitHub results in the last 24 hours. No approval pending (approved commit 0d5c7699ac). Nothing queued: tonight's evening stability run (advisor's note of 2 December) is the pace routine's to queue, timed so it cannot start by day.
+- 2026-12-03 12:56 pm PST (Session): read up to "12:23 SLEEP (nothing queued can start now)". Three jobs ran back to back after Trinity Away, none stopped: the 40/300 run of the 1.2.0 engine (2026-12-03-02, 7:32 am-12:12 pm, DONE after 280 min: 3558 +/- 21, inside 3545-3585, Hobbes 42.2%), the speed check of the published 1.2.0 files (2026-12-03-01, 12:12-12:21 pm: AVX2 file 2,165,184 nps = 100% of our own build, older-processor file 67%, both inside their predictions) and the hello job (2026-12-03-03: 216 GB free, write checks good). Stability: fourth full-load run without a stop; the check is closed (advisor's note) and the PC is back to normal use. Nothing is queued. No approval pending.
 
 ## Lessons so far
 
@@ -2342,10 +2347,17 @@ differ, the longer one is given. Scores from Trinity's side.
 
 ## Plan after 1.2 (public ideas allowed; owner's rule of 3 December 2026)
 
-Status: PROPOSED by the Session on 3 December 2026. No new candidate
-starts until Ayman approves it through the advisor (Decisions needed, 3
-December). One exception, already his decision: teacher-student (3
-December, 9:13 am: "lets start teacher-student").
+Status: APPROVED by Ayman on 3 December 2026, about 12:45 pm ("YES ...
+follow advisors advice"; the advisor's advice: approve the plan). The
+Session starts with rows 1 and 2. Proposed by the Session the same
+morning. Teacher-student was already his decision (3 December, 9:13 am:
+"lets start teacher-student").
+Reading the sources: since about 12:50 pm the Session can open the Chess
+Programming Wiki and arXiv (Ayman approved www.chessprogramming.org and
+arxiv.org; the www address only forwards to chessprogramming.org, the
+same site, so that name was added too). talkchess.com is left out on
+the advisor's advice (a forum where code and test results are often
+pasted); the Session does not search it either.
 
 How the list was made. (1) An inventory of Trinity's own code: what it
 has and what it lacks. (2) Every earlier test: about 47 search, speed
@@ -2445,6 +2457,23 @@ network's first layer; depth offsets between search threads.
 Under the fence: before the next release, the source comparison needs
 its own narrow opening (CLAUDE.md, "Fence"), and the move-similarity
 test runs as before.
+
+Added 3 December, afternoon:
+- Row 4 is built to Scout's shape, not one factor per piece group
+  (scout/2026-12-03.md, tool scout/ending-scale-fit.py): with 13 pieces
+  or fewer a SMALL evaluation is shrunk and a large one left alone,
+  e' = e * (k + (1 - k) * min(|e|, W) / W), with k and W per group (2
+  to 5 pieces: 0.25 and 600; 6 to 9: 0.25 and 300; 10 to 13: 0.35 and
+  200; 14 and more: no change). Reason, from Scout's table: with 6 to 9
+  pieces a plus of +0.7 to +1.4 wins far less than in the middlegame,
+  but a plus of +2.4 to +4.2 wins as much or more, so a plain factor
+  would repair the first and break the second. Scout's forecast: +1 to
+  +6, one chance in three; the plan's stays 0 to +6 and 25%.
+- Teacher-student disk: the PC has 216 GB free (hello job 2026-12-03-03,
+  12:21 pm). The re-scored copy (about 117 GB) fits and leaves about 99
+  GB, above the runner's 50 GB floor. Nothing has to be deleted. Still
+  to come: the re-scoring script, dry-run in the cloud, then one
+  approval.
 
 ## Planned, not started
 
@@ -2583,6 +2612,18 @@ test runs as before.
   finishes, it is the fourth full-load run without a stop since Razer
   Cortex was removed and the PC is back to normal use, night runs
   included. Its result is logged when it is in.
+  FOURTH READING RESULT (Session, 3 December; 2026-12-03-02, 7:32 am
+  to 12:12 pm, DONE after 280 minutes, PC idle): 3558 +/- 21, inside
+  3545 to 3585; akimbo +55, Patricia +55, Bread +89, Prune +11, Hobbes
+  -55 = 42.2% (13.5 of 32 for the fourth time running); no game lost on
+  time is reported. It finished without a stop: four full-load runs in
+  three days since Razer Cortex was removed, so by the advisor's note
+  the stability check is closed and the PC is back to normal use, night
+  runs included. All four readings of the 1.2.0 engine at 40/300 (3574,
+  3559, 3566, 3558; 640 games) average 3563 +/- 10; 1.0.0's two average
+  3514 +/- 13; gap +49 +/- 16 (runs of different days). Goal estimate,
+  unchanged in words: about level with rank 50 (3574), 11 below it on
+  these numbers, inside the noise.
   RESULT so far (check-in 30 November): main at 40/300 3574 +/- 22
   (2026-11-28-01, 10:02 am-2:05 pm on 29 November, 160 games, PC idle;
   akimbo +89, Patricia +124, Bread +100, Prune 0, Hobbes -55 = 42.2%,
@@ -2660,6 +2701,8 @@ test runs as before.
   small layers (a bigger job; it would come back to you before any
   work). Yes = the Session starts with rows 1 and 2. Or name the rows
   to drop or move.
+  DECIDED 3 December, about 12:45 pm (Ayman: "YES ... follow advisors
+  advice"): approved. The Session starts with rows 1 and 2.
 - 2026-12-03 (Session, network setting): let this chat open the Chess
   Programming Wiki? Today it cannot: the network setting of the cloud
   environment it runs in ("Default") refuses the site, so the plan's
@@ -2678,6 +2721,12 @@ test runs as before.
   sessions.) The fence still refuses every code site whatever this
   setting says. Yes = add them; No = the Session works from search
   summaries and cannot read the full descriptions.
+  DONE 3 December, about 12:50 pm: Ayman said yes to two of the three
+  (the advisor's advice: www.chessprogramming.org and arxiv.org, not
+  talkchess.com) and approved them on a card the Session sent, so no
+  typing was needed. One more name followed on a second card:
+  chessprogramming.org, the same site (the www address only forwards
+  to it). Both sites open now. The list is exactly those three names.
 - 2026-12-03 (Session, PC): tonight's stability test (your "Yes" of
   2 December) is queued and starts by itself at 9 pm; it runs about
   5 hours. One thing it needs from you today: do not double-click
@@ -3371,6 +3420,13 @@ merged by then).
    runs. If the PC is never free for 30 minutes today, it runs after
    the stability run instead (about 2 am, 9 minutes, one thread),
    which does not touch that run's result.
+   RESULT (Session, 3 December; 2026-12-03-01, 12:12 to 12:21 pm,
+   right after the stability run, approved commit 0d5c769 in the log):
+   the published 1.2.0 AVX2 file 2,165,184 nps (2.05M to 2.34M), inside
+   2.13M to 2.27M and 100% of the PC's own AVX2 build of the same code
+   (2,174,769); the published older-processor file 1,450,958 = 67%,
+   inside 64% to 69%. The files testers download are exactly as fast
+   as the builds we measured. Nothing is left open for release 1.2.
 6. ARM (Ayman, 22 November): release.yml now builds a fifth file,
    `trinity-1.2.0-linux-aarch64-musl` (static, GitHub's arm64 runner),
    with the same bench gate as the others; check that it is on the draft
