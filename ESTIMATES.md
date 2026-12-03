@@ -2324,6 +2324,112 @@ differ, the longer one is given. Scores from Trinity's side.
   is now answered by Scout's measurement, below it.) Nothing here
   changes release 1.2.
 
+## Plan after 1.2 (public ideas allowed; owner's rule of 3 December 2026)
+
+Status: PROPOSED by the Session on 3 December 2026. No new candidate
+starts until Ayman approves it through the advisor (Decisions needed, 3
+December). One exception, already his decision: teacher-student (3
+December, 9:13 am: "lets start teacher-student").
+
+How the list was made. (1) An inventory of Trinity's own code: what it
+has and what it lacks. (2) Every earlier test: about 47 search, speed
+and time candidates since October, 16 merged; about 27 networks. (3)
+Published descriptions only; each row names its page. No other engine's
+code was opened (the fence was on first). One limit today: this
+session's network setting does not let it open the Chess Programming
+Wiki, so the pages were found by web search (titles and summaries) and
+each description is read in full before its candidate is written
+(Decisions needed).
+
+As a skeptic, first (rule 7):
+- The lesson on file is "search tweaks borrowed from stronger engines
+  gave about 0 here; data and networks gave almost all the gains", and
+  small changes to settled rules failed about 3 times in 4. Trinity
+  already has most of the standard list (null move, reductions, singular
+  extensions, three history tables, two correction tables, a refresh
+  table for the network). What is left are refinements, two speed items
+  and the network's shape.
+- Pass chances ran 1.6 times too high in the October review; the
+  chances below are already cut for that.
+- Expected, for all ten rows of table A together: about +7 self-play
+  (two passes of ten is the likeliest count), which history turns into
+  +2 to +5 on the CCRL scale. The network rows add about +1 and +3 in
+  expectation. The gap to rank 50 is about 9 with noise of 11 on our
+  side alone: the list can plausibly close it, not by a wide margin.
+
+Table A. Search and speed lane, in order of expected gain per cost.
+Once the plan is approved, the pace routine may test these and merge
+the ones that pass their planned bounds with 0 crashes and 0 illegal
+moves (rule 5). Each gets its Changes row with the source before any
+game. Cost is GitHub time; none needs the PC.
+
+| # | idea | lane | public source | what it does, in one line | predicted self-play | chance to pass | cost |
+|---|---|---|---|---|---|---|---|
+| 1 | Lazy updates of the network's first layer | speed | Chess Programming Wiki, NNUE, "lazy updates": https://www.chessprogramming.org/NNUE | Work out the network's first layer only when a position is really evaluated, not at every move made; many positions are cut off before that. | 3% to 8% faster; +2 to +9 | 40% | 1 test (9,000 to 18,000 games, 4 to 8 hours), bounds [-4, 1] if the search is unchanged. Dropped on 13 and 20 October under the old rule. |
+| 2 | Double extension of a singular move | search | Wiki, Singular Extensions: https://www.chessprogramming.org/Singular_Extensions ; Search Progression: https://www.chessprogramming.org/Search_Progression | When one move is far better than all the others, look two plies deeper at it instead of one. | +1 to +7 | 25% | 1 test [0, 5] |
+| 3 | Correction history keyed on the last moves | search | Wiki, Static Evaluation Correction History: https://www.chessprogramming.org/Static_Evaluation_Correction_History | A third memory of how wrong the evaluation has been, looked up by the moves just played instead of the pawn or piece layout. | 0 to +6 | 25% | 1 test [0, 5]. The two tables Trinity has both passed (+4.0, +3.55). |
+| 4 | Evaluation scaled by the pieces left | search (evaluation code, no training) | Principle: Wiki, Tapered Eval: https://www.chessprogramming.org/Tapered_Eval ; the amounts from Scout's own measurement of 1 December | Make a small plus count for less when few pieces are left, so that +1.0 means the same in an ending as in a middlegame. | 0 to +6 | 25% | 1 test [0, 5] at 8+0.08 and, as an extra merge condition, one at 40/10 (endings weigh more in longer games); a re-tune of the margins if merged. Dropped on 23 November and 1 December under the old rule. |
+| 5 | Move history over four plies | search | Wiki, History Heuristic (continuation history): https://www.chessprogramming.org/History_Heuristic | Order and reduce quiet moves also by what was played four plies earlier (now: one and two). | 0 to +5 | 25% | 1 test [0, 5] |
+| 6 | ProbCut | search | Wiki, ProbCut (M. Buro, 1994): https://www.chessprogramming.org/ProbCut | Cut a line early when a shallow look at the captures already beats the target by a margin. | -1 to +6 | 20% | 1 test [0, 5] |
+| 7 | Upcoming repetition | search | Wiki, Repetitions: https://www.chessprogramming.org/Repetitions ; M. van Kervinck, "A fast software-based method for upcoming cycle detection in search trees", 2013 | See one move earlier that a repetition can be forced, and score it as a draw at once. | 0 to +4 | 15% | 1 test [0, 5]; about a day of code |
+| 8 | Staged move generation | speed | Wiki, Move Generation: https://www.chessprogramming.org/Move_Generation | Produce the stored best move, then the captures, then the quiet moves in turn, so a cut-off saves producing the rest. | 0% to 4% faster; 0 to +4 | 20% | 1 test [-4, 1]; a large rewrite of the move loop, so the highest risk of a bug |
+| 9 | Reduce more when the stored best move is a capture | search | Wiki, Late Move Reductions ("heuristic reductions"): https://www.chessprogramming.org/Late_Move_Reductions | Search the other moves a little less deep when the stored best move is a capture. | -2 to +4 | 15% | 1 test [0, 5]; a small change to a settled rule |
+| 10 | Hash table with several entries per slot | search | Wiki, Transposition Table (buckets, replacement schemes): https://www.chessprogramming.org/Transposition_Table | Keep three or four positions per slot and replace the least useful one. | -2 to +4 | 10% | 2 tests (8+0.08 and 40/10). A two-slot trial in October was a wash, and at CCRL's settings one search fills only 12 to 14% of the table (Scout, 2 December). |
+
+Running all ten: about 12 tests of 4 to 8 hours, two at a time, one or
+two new candidates a day: about two weeks. An SPSA re-tune follows every
+two merged changes.
+
+Table B. Network lane. Merged only on Ayman's OK, after SPRT, the v2
+check, calibration and an SPSA re-tune (CLAUDE.md).
+
+| # | idea | public source | what it does, in one line | predicted self-play | chance to pass | cost |
+|---|---|---|---|---|---|---|
+| A | Teacher-student (STARTED, Ayman, 3 December) | G. Hinton, O. Vinyals, J. Dean, "Distilling the Knowledge in a Neural Network", 2015: https://arxiv.org/abs/1503.02531 | Re-score the training positions with the stronger but slower 2048 network and train a 1024 network on a blend of the old scores and the new ones. | -8 to +10, middle +2 | 25% | One new re-scoring script (Ayman's approval), about 117 GB of disk for the re-scored copy, 1 to 2 hours of re-scoring, one training night (900 superbatches, 7.5 hours), one day of GitHub tests, then the usual checks. |
+| B | Two small layers behind the big one | Wiki, Stockfish NNUE (a network of four layers): https://www.chessprogramming.org/Stockfish_NNUE ; NNUE: https://www.chessprogramming.org/NNUE | Let the network combine its 1024 features in two small further layers before the output; it costs some speed. | 0 to +25 | 20% | New network code in the engine and a trainer change (3 to 5 days), two training nights, two GitHub days; a fixed-nodes match first, as for a wide network. The price of speed is the risk: the 2048 network was better per node and still lost 30. |
+
+Teacher-student, prediction and disk (advisor's note of 3 December):
+- Prediction, written before any PC work. The 18 October skeptic
+  estimate was -10 to +8 with 15 to 20% to pass. Since then Scout
+  measured the teacher: the 2048 network is +36 +/- 10 better per node
+  at 20,000 nodes and +28 +/- 10 at 80,000 (29 November). That moves
+  the estimate UP, modestly: -8 to +10, 25% to pass. Why not more: (1)
+  the old labels are deep-search scores and the teacher's are single
+  looks, so a pure re-score could swap good labels for weaker ones;
+  hence a blend, half and half to start; (2) held-out loss failed twice
+  to predict games; (3) a student usually keeps a fraction of the
+  teacher's edge, here perhaps 3 to 9 of the 30; (4) pass chances have
+  run high. The 55% and "+5 to +25" of 17 October are withdrawn.
+- Disk. The re-scored copy of the 3.65 billion positions is about 117
+  GB; the runner starts no job under 50 GB free and stops one under 30,
+  so about 170 GB must be free at the start. The last figure on file is
+  125 GB free (18 October), before the 5.65-billion set was made, so it
+  is probably too little as things stand. The hello job 2026-12-03-03
+  is queued to report today's free space (it is harmless and already
+  approved). If space is short, the choices go to Ayman as a decision:
+  delete the extra 2 billion positions of the two failed more-data
+  runs, or re-score a part. The big1024 checkpoints are never deleted.
+- Script. Re-scoring needs a new tool (read each position, write the
+  blended score), so it needs one approval. It is written and dry-run
+  in the cloud first; nothing runs on the PC before Ayman approves it.
+
+Not on the list, because already tested here: history pruning (twice:
++0.3 +/- 4.1 and -1.0 +/- 3.7); razoring and futility in the quiescence
+search (removed, +58 and +60); the margins and counts of reverse
+futility, late move pruning and futility (tested both ways); removing
+the check extension, the negative extension or the reduction at
+non-improving nodes (all kept); 16 king buckets, a 2048-wide network,
+more data, result weight and training length (network lane, closed by
+test).
+Known to the Session but with no published description in words found
+yet, so not candidates under the rule until a source is named: history
+tables that know which squares are attacked; "pairwise" outputs of the
+network's first layer; depth offsets between search threads.
+
+Under the fence: before the next release, the source comparison needs
+its own narrow opening (CLAUDE.md, "Fence"), and the move-similarity
+test runs as before.
+
 ## Planned, not started
 
 - Measured and dropped before any game (Scout, 7 November; offline node
