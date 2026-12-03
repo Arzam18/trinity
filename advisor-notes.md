@@ -753,3 +753,9 @@ up, and all five build jobs printed "bench: 948275 nodes", the frozen
 number. Step C is therefore checked; next is step D (laptop) when Ayman
 chooses, then E and F. Power-History at 4:30 pm: no unexpected stop since
 Mon 30 Nov 7:11 pm; the restart of 1 Dec 4:56 pm was clean.
+Addition (advisor, 2 Dec 4:44 pm): step D passed. Ayman downloaded
+trinity-1.2.0-windows-x86-64-v3.exe from the draft and ran it: "id name
+Trinity 1.2.0", "id author Ayman Mikhail", options Hash, Threads, Move
+Overhead, SyzygyPath; bench "948275 nodes 2027714 nps". Next: step E
+(publish) when Ayman chooses; the README branch readme-1.2 goes in on
+that day (his approval of 29 November).
