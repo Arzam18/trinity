@@ -745,3 +745,11 @@ stops: Decision needed with the Power-History screenshot request. If it
 finishes: say so; evening and night runs are then cleared again.
 Also: Ayman said yes to step B (build the release files); he does it
 himself in the browser.
+
+## 2026-12-02 (advisor): step B done, draft checked
+Ayman ran the Release workflow at 4:33 pm (run 47004218816, success). The
+draft "Trinity 1.2.0" (tag v1.2.0, target 845003e66a19, five files) is
+up, and all five build jobs printed "bench: 948275 nodes", the frozen
+number. Step C is therefore checked; next is step D (laptop) when Ayman
+chooses, then E and F. Power-History at 4:30 pm: no unexpected stop since
+Mon 30 Nov 7:11 pm; the restart of 1 Dec 4:56 pm was clean.
