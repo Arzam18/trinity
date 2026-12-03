@@ -9,6 +9,17 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.githooks/fence.py\"",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

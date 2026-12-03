@@ -332,6 +332,54 @@ task's stored instructions (for example the daily Scout run's "ABSOLUTE
 RULE — NO COPYING", which still has the 13 October text and can only be
 edited from its own conversation).
 
+## Fence against other engines' code (owner, 3 December 2026: "build the fences first")
+
+A guard that makes the "no code" half of the originality rule hard to
+break by accident. Code: `.githooks/fence.py`. Claude Code runs it before
+every tool call (`.claude/settings.json`, PreToolUse) in every session
+that opens this repository: the Session, Scout, the morning check-in, the
+advisor. Every session start prints "Fence against other engines' code:
+on (51 checks, 0 wrong)".
+- Refused: any page, file, download, clone or search on GitHub that is
+  not ayman803's own; gists; GitLab, Codeberg, Bitbucket, SourceForge and
+  similar code hosts; sites that serve or search their files; other
+  engines' test logs; attaching another repository to a session. It
+  checks web fetches, web searches, shell commands (curl, wget, git, gh,
+  pip, cargo and any other), tasks handed to helper agents, and the
+  address fields of connected tools.
+- Allowed: every other website (the Chess Programming Wiki, papers,
+  forums, CCRL), Trinity's own repositories, and four named downloads,
+  each a program to run or a set of opening positions, never source
+  code: Stockfish's ready-made program (the referee and a similarity
+  yardstick), the fastchess match program, the opening-position books,
+  and PowerShell. The list is in the file; a new entry needs a dated line
+  here. Stockfish's archive also carries a source folder, so it is
+  fetched only with `release/get_referee.sh`, which keeps the program
+  alone and deletes the rest.
+- Limits, plainly: (1) it cannot see code printed on an allowed page (a
+  snippet on the Wiki, in a paper or in a forum post); the rule says do
+  not copy it. (2) It knows only the sites listed in the file; some other
+  website that shows code is not caught. (3) It reads addresses as they
+  are written; an address that a script puts together while running is
+  not seen. (4) It does nothing about what a model already knows from its
+  training; the release checks (source comparison, move similarity) stay
+  the proof. (5) It is a guard against slips, not a lock: never bypass,
+  switch off or weaken it, the same rule as for the guard on main. (6) It
+  works in Claude Code sessions opened on this repository, in the cloud;
+  the PC's scripts are not touched (they download engine programs for
+  calibration and the similarity test, never source).
+- One consequence: release checklist item 1 (the source comparison) needs
+  other engines' source text on the machine, which the fence now refuses.
+  Before the next release that check gets its own narrow opening (one
+  script that fetches, compares mechanically, shows only the percentages
+  and deletes the files), on Ayman's word.
+- Tested 3 December, live in the Session: refused another engine's
+  project page (curl), attaching another repository, and a helper agent
+  sent to GitLab; allowed Trinity's own page; the referee program came
+  through its script with no source kept; the guard on main still
+  refuses an untested engine commit. The 51 built-in cases:
+  `python3 .githooks/fence.py --self-test`.
+
 ## Scout (daily idea task)
 
 A scheduled task runs at 6:44 am Pacific (after the 6:20 am morning
