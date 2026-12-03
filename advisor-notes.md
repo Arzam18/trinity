@@ -746,6 +746,8 @@ finishes: say so; evening and night runs are then cleared again.
 Also: Ayman said yes to step B (build the release files); he does it
 himself in the browser.
 
+Done in part (2026-12-03, Session, 7:20 am): the run is planned as 2026-12-03-02 (scripts/calibrate.ps1 -Ref main -TC 40/300 -Rounds 16 -Hash 256), prediction in ESTIMATES.md. How a start by day is avoided: the queue line is not in the queue during the day. A one-time timer of mine adds it at 6 pm today (your "queue it in the late afternoon"; a single deferred push, not a standing check-in). From 6 pm it starts 5 minutes after a Trinity Away click, or by itself at 9 pm if the PC is awake then. One limit you should know: a job queued while the PC is asleep is only seen at the next wake, so if the PC sleeps from the afternoon on and Ayman does not touch it in the evening, the start is at 11 pm (the fallback timer), not 9 pm; still an unattended night run under the same load, ending by about 4:30 am. If the 6 pm timer does not fire, nothing runs tonight and tomorrow's routine says so. Result and "cleared" or "Decision needed" follow in tomorrow's routine.
+
 ## 2026-12-02 (advisor): step B done, draft checked
 Ayman ran the Release workflow at 4:33 pm (run 47004218816, success). The
 draft "Trinity 1.2.0" (tag v1.2.0, target 845003e66a19, five files) is
@@ -774,3 +776,5 @@ Elo stronger than 1.0.0 at longer time controls" as his own test). Graham
 replied at 5:05 pm: "Thanks :-)". Nothing more to send; the weekly CCRL
 check watches for Trinity 1.2.0 on the list. Nobody contacts Graham or
 CCRL about it; only Ayman, and only if he chooses.
+
+Done (2026-12-03, Session, 7:20 am): 1. README: the approved wording (branch readme-1.2, with the CCRL-testers thank-you Ayman confirmed on 29 November) is merged into main (36142e1). 2. Public page checked: "Trinity 1.2.0", tag v1.2.0 on the frozen commit 845003e66a19, not a draft, marked Latest, five files; all five build jobs of run 47004218816 printed "bench: 948275 nodes" (ARM too); I downloaded all five files and their sha256 fingerprints match GitHub's; the two Linux x86 files answer "Trinity 1.2.0" with bench 948275 here; the notes are the prepared ones. 3. Speed check of the published files queued by day: 2026-12-03-01 (scripts/speedcheck.ps1 -Release 1.2.0), prediction in ESTIMATES.md; if it has not run by 6 pm I take it out and queue it for tomorrow, so nothing runs next to the evening test. 4. Step F facts list: not needed any more (Ayman's email went out on 2 December). Recorded in ESTIMATES.md, "Release 1.2" (PUBLISHED); the step-B decision line is closed. The freeze is over; the search-lane line for today says why nothing is running.

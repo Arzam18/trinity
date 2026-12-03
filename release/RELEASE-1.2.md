@@ -1,5 +1,10 @@
 # Release 1.2: package plan and Ayman's steps
 
+DONE: Trinity 1.2.0 was published by Ayman on 2 December 2026
+(https://github.com/ayman803/trinity/releases/tag/v1.2.0; steps B to F
+the same afternoon). The record is in ESTIMATES.md, "Release 1.2". This
+file is kept as the pattern for the next release.
+
 Written by the Session, 25 November 2026 (advisor's note of the same day;
 release checklist item 4). Preparing is not offering: nothing goes to
 CCRL until Ayman says so, and only Ayman writes to Graham.

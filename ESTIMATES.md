@@ -172,6 +172,22 @@ network, and the second week merged nothing):
   file is about networks (moredata-600, the WDL lever closed); nothing
   new from forensics or the speed profile. GitHub time goes to
   wdl25-900s2 vs long900s2 (network lane).
+  2026-12-03: nothing running. Release 1.2.0 was published on 2
+  December, so the freeze is over and main is open to candidates
+  again. No idea worth a test: no Scout file yet at 7:12 am, and
+  Scout's list has been empty in both lanes since 28 November (its
+  last four files are measurements: wide network does not pay, tables
+  cost nothing, what a plus is worth by pieces, memory between moves
+  is a plus). Considered and not started: the tablebase-truth
+  measurement of ending evals (referee check, item (a)): Scout's
+  figures of 1 December already size the pattern, and the direct
+  remedy is barred by the originality rule, so it would not lead to a
+  candidate; the teacher-student idea stays parked unless Ayman
+  reopens it; no network run has a reason (length, result weight and
+  more data are closed; the wide network fails its gate). What comes
+  after 1.2 (rule 8: park, or a next line of work) is Ayman's to
+  settle with the advisor. PC: the speed check of the published files
+  by day, one 40/300 stability run this evening.
   2026-12-02: nothing running, by choice: release 1.2 is frozen until
   it is published (frozen commit 845003e), so no candidate test starts
   and the routine merges nothing. No Scout file yet at 7:12 am. PC, on
@@ -1180,6 +1196,10 @@ network, and the second week merged nothing):
   1.2 frozen on 1 December; nothing is tested until it is published.
   Updated 2 December: tested 0, merged 0 (frozen). Measured: the second
   40/300 pair (+42 +/- 23; pooled +51 +/- 18).
+  Updated 3 December: tested 0, merged 0. Release 1.2.0 published on
+  2 December (Ayman) and offered to CCRL by Ayman's email the same
+  day. Measured: third 40/300 reading 3566 +/- 21 (average of three
+  3565 +/- 11, rank 50 at 3574).
 
 ### Speed profile on game positions (28 October; owner with the advisor)
 
@@ -2415,6 +2435,21 @@ differ, the longer one is given. Scores from Trinity's side.
   words: 1.2.0 at about 3565 against 3574 at rank 50, so about level
   with rank 50 and not shown above it; the gap is 9 below, inside the
   noise of either number.
+  EVENING STABILITY RUN (advisor's note of 2 December; Ayman: "Yes"):
+  one more 40/300 run of main (the frozen engine; main differs from
+  the release only in documents), tonight, 3 December, nothing before
+  or after it. It must not start by day, and a long job starts by day
+  whenever Ayman clicks Trinity Away, so the queue line (2026-12-03-02)
+  goes in at 6 pm by a one-time timer of the Session (the advisor's
+  "queue it in the late afternoon"; not a new standing check-in). From
+  then it starts 5 minutes after a Trinity Away click, or by itself at
+  9 pm if the PC is awake, or at 11 pm when the fallback timer wakes
+  it (a job queued while the PC sleeps waits for the next wake).
+  Prediction, before any game: 3545 to 3585 again; Hobbes 36% to 46%;
+  0 or 1 games lost on time; 4.4 to 5.0 hours. What decides: DONE in
+  the log clears evening and night runs again; INTERRUPTED means the
+  PC stopped once more, and goes to Ayman as a decision with the
+  Power-History screenshot request (no fix by the Session).
   RESULT so far (check-in 30 November): main at 40/300 3574 +/- 22
   (2026-11-28-01, 10:02 am-2:05 pm on 29 November, 160 games, PC idle;
   akimbo +89, Patricia +124, Bread +100, Prune 0, Hobbes -55 = 42.2%,
@@ -2504,6 +2539,10 @@ differ, the longer one is given. Scores from Trinity's side.
   Yes = do step B (2 minutes, then about 10 minutes of waiting) and
   tell the Session "draft is up"; nothing is public until step E. No =
   say what you want looked at first.
+  DONE 2 December: Ayman did steps B to F himself that afternoon
+  (B 4:33 pm, published 4:45 pm, email to Graham 5:02 pm; advisor's
+  notes). Checked by the Session on 3 December (section "Release
+  1.2", PUBLISHED). Nothing is open for release 1.2.
 - 2026-12-01 (Session, runner): one reinstall tomorrow morning
   (Wednesday 2 December, or any later morning; not today, while the PC
   runs the two calibrations), then one screenshot? Why: (1) this
@@ -3118,6 +3157,35 @@ merged by then).
    to testers stands (the AVX2 file, about 1.5 times as fast), and the
    PC's speed did not change when Razer Cortex was removed: calibrations
    before and after are on the same footing.
+   PUBLISHED 2 December 2026 (Ayman did every step himself; times
+   from the advisor's notes): step B at 4:33 pm (Release workflow, run
+   47004218816), C (draft with five files), D on the laptop (the
+   downloaded Windows AVX2 file answers "id name Trinity 1.2.0", bench
+   948275), E at 4:45 pm: "Trinity 1.2.0" is public and marked Latest,
+   https://github.com/ayman803/trinity/releases/tag/v1.2.0 . Step F:
+   Ayman emailed Graham at 5:02 pm (the link, the AVX2 file, the
+   settings, "about 50 Elo stronger than 1.0.0 at longer time
+   controls" as his own test); Graham answered at 5:05 pm: "Thanks
+   :-)". Nothing more is sent; nobody but Ayman contacts Graham or
+   CCRL. The weekly CCRL check watches for 1.2.0 on the list.
+   Checked by the Session, 3 December: the tag v1.2.0 points at the
+   frozen commit 845003e66a19efb1fe328157b6e1eee9386ff9e1; the release
+   is not a draft; all five build jobs printed "bench: 948275 nodes"
+   (the ARM one too); all five published files, downloaded here, have
+   the fingerprints GitHub lists (sha256 08676d9f...caa9 for the
+   Windows AVX2 file); the two Linux x86 files answer "Trinity 1.2.0"
+   with bench 948275 in the cloud. The notes on the page are the
+   prepared ones. README: the approved tester text (branch readme-1.2)
+   is on main since 3 December, 7:15 am. The freeze is over.
+   SPEED CHECK OF THE PUBLISHED FILES QUEUED (3 December, advisor's
+   note): 2026-12-03-01, scripts/speedcheck.ps1 -Release 1.2.0, by
+   day (a short job: it starts after 30 minutes without keyboard or
+   mouse use). Prediction, before the run: the published AVX2 file
+   within 3% of the PC's own AVX2 build of the same code, 2.13M to
+   2.27M nps (GitHub may build with a newer compiler than the PC);
+   the published older-processor file 64% to 69% of the AVX2 figure.
+   If it has not run by 6 pm it is taken out again and queued for
+   tomorrow, so that nothing runs next to the evening stability test.
 6. ARM (Ayman, 22 November): release.yml now builds a fifth file,
    `trinity-1.2.0-linux-aarch64-musl` (static, GitHub's arm64 runner),
    with the same bench gate as the others; check that it is on the draft
