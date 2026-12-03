@@ -816,3 +816,40 @@ use other engines' ideas (docs/how-trinity-was-built.md, README if it
 says so) in plain words, dated; (2) Scout: the ending-eval problem's
 "direct remedy, barred by the originality rule" (1 December) may now be
 proposed from its published description, with the source named.
+
+## 2026-12-03 (advisor): FIRST build the fence, THEN rewrite the plan (Ayman, 9:25 am: "build the fences first .. and then we rewrite the plan")
+Rule wording in CLAUDE.md now carries Ayman's own sentences: any public
+idea is allowed from its description, with its source named; nobody
+looks at or copies other engines' code; originality tests continue.
+
+1. The fence (Session, cloud only, no PC work and no approval needed):
+   a hook like .githooks/guard-main.py, switched on at session start by
+   .claude/hooks/session-start.sh, in every cloud session that has this
+   repository (Session, Scout, the check-in, the advisor). Before
+   WebFetch, Bash (curl, wget, git clone/fetch/pull, gh) and attaching a
+   repository, it checks every address: github.com and
+   raw.githubusercontent.com pass only for ayman803/*; other repositories
+   there, gist.github.com, gitlab.com, codeberg.org, bitbucket.org,
+   sourceforge.net code pages and similar code hosts are refused with a
+   message naming the rule. Release-check and referee downloads of
+   engine BINARIES (the similarity test, Stockfish as referee) need a
+   narrow, named exception (release download addresses of the listed
+   engines only, never source pages); say how it is kept narrow.
+   Test it: a refused address, an allowed one (this repository), the
+   binary exception, and that guard-main still works. Record it in
+   CLAUDE.md under its own heading, in plain words, with its limits
+   (other websites, snippets on allowed pages, the model's training).
+2. Then the plan (only after 1 is in): a new section in ESTIMATES.md,
+   "Plan after 1.2 (public ideas allowed)". List the public ideas that
+   could help Trinity that it does not already use, each with: the
+   public source (link), what it does in one plain line, predicted
+   self-play gain and chance to pass, cost (GitHub time, PC nights),
+   and lane (search, speed, time, network). Order them by expected
+   gain per cost. Keep teacher-student in the network lane as started.
+   Include the ending-eval remedy Scout found on 1 December. Mark which
+   ones the routine may test and merge under rule 5 (search, speed,
+   time) and which need Ayman (networks). Put the plan to Ayman as a
+   Decision needed through the advisor before starting new candidates.
+3. Correct public texts that say the agents may not use other engines'
+   ideas: docs/how-trinity-was-built.md (and README, NETWORK.md if they
+   say so), one dated plain sentence each.

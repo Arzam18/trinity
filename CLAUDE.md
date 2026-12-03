@@ -302,10 +302,15 @@ git hooks.
 ## Originality rule (set by the owner, 13 October 2026; changed 3 December 2026)
 
 (Owner, 3 December 2026, in his words: "change our original rule to the
-middle path you described .. why reinvent the wheel".) For the Session,
-Fable and Scout alike:
-- Allowed: ideas from published descriptions: the Chess Programming
-  Wiki, papers, books, general explanations of techniques.
+middle path you described .. why reinvent the wheel" and "as long as an
+idea is public we would handicap Trinity because human programmers use
+the public ideas .. we are NOT to copy code .. a public idea that makes
+her better is fine as long as the resulting code is original and sight
+the source of the idea .. and we keep doing originality tests"; and
+"DO NOT LOOK AT OR COPY CODE".) For the Session, Fable and Scout alike:
+- Allowed: any public idea, from its published description: the Chess
+  Programming Wiki, papers, books, talks, forum posts that explain a
+  technique in words.
 - Not allowed: reading other engines' source code, commit logs or test
   logs, and copying any code, including code snippets shown on the Wiki
   or in papers. Every line is written from scratch from the description.
