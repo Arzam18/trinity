@@ -759,3 +759,12 @@ Trinity 1.2.0", "id author Ayman Mikhail", options Hash, Threads, Move
 Overhead, SyzygyPath; bench "948275 nodes 2027714 nps". Next: step E
 (publish) when Ayman chooses; the README branch readme-1.2 goes in on
 that day (his approval of 29 November).
+Addition (advisor, 2 Dec 4:45 pm): step E done. Ayman published "Trinity
+1.2.0" (tag v1.2.0, 845003e, five files, marked Latest):
+https://github.com/ayman803/trinity/releases/tag/v1.2.0
+For the Session: put the approved README wording (branch readme-1.2,
+with the CCRL-testers thank-you if Ayman confirmed it) on main, check the
+public page, and queue the speed check of the published files (by day
+only; tomorrow evening's slot is the stability test). Then give Ayman
+the step F facts list for his email to Graham; he sends it after
+Graham's tournament ends (3 Trinity games left on 2 December).
