@@ -339,7 +339,7 @@ break by accident. Code: `.githooks/fence.py`. Claude Code runs it before
 every tool call (`.claude/settings.json`, PreToolUse) in every session
 that opens this repository: the Session, Scout, the morning check-in, the
 advisor. Every session start prints "Fence against other engines' code:
-on (51 checks, 0 wrong)".
+on (53 checks, 0 wrong)".
 - Refused: any page, file, download, clone or search on GitHub that is
   not ayman803's own; gists; GitLab, Codeberg, Bitbucket, SourceForge and
   similar code hosts; sites that serve or search their files; other
@@ -377,8 +377,12 @@ on (51 checks, 0 wrong)".
   project page (curl), attaching another repository, and a helper agent
   sent to GitLab; allowed Trinity's own page; the referee program came
   through its script with no source kept; the guard on main still
-  refuses an untested engine commit. The 51 built-in cases:
-  `python3 .githooks/fence.py --self-test`.
+  refuses an untested engine commit. The 53 built-in cases:
+  `python3 .githooks/fence.py --self-test`. (Same day: it refused one
+  of the Session's own web searches that named code hosts only as sites
+  to leave out, and a shell command whose text mentioned one; the first
+  was a false alarm and is corrected, the second is as intended: text
+  that mentions such an address is written with the Edit tool.)
 
 ## Scout (daily idea task)
 
