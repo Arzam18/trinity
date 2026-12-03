@@ -786,3 +786,22 @@ it, four full-load runs since Razer Cortex was removed (1 Dec x2, 2 Dec,
 3 Dec). If it finishes without a stop, the PC is back to normal use,
 night runs included, under the usual rules. If any later run stops
 without a SLEEP line: Decision needed with the Power-History screenshot.
+
+## 2026-12-03 (advisor): teacher-student UNPARKED (Ayman, 9:13 am: "lets start teacher-student")
+Ayman reopens idea 6 (ESTIMATES.md, PARKED 17 October): re-score the
+training positions with the existing 2048 network, then train a 1024
+network on those scores. Before any PC work, as for every candidate:
+1. Write the prediction first (the 18 October skeptic estimate was
+   self-play -10 to +8, 15-20% to pass; update it with Scout's 29
+   November measurement of +30 per node for the 2048 network, and say
+   which way it moves).
+2. Plan the disk: the re-scored copy needs about 117 GB; state free
+   space on the PC and what, if anything, must be deleted (never the
+   big1024 checkpoints). Anything that needs deleting or a new script
+   is a Decision needed / approval for Ayman, with plain steps.
+3. Use the ordinary network-merge path if it passes (SPRT, v2 check,
+   calibration, SPSA re-tune, then Ayman's OK). The PC is cleared for
+   normal use, night runs included (note of this morning).
+Also: search candidates only when a real idea exists (Scout's list),
+as before. Ayman's goal stands (CCRL top 50); revisit when CCRL rates
+1.2.0.
