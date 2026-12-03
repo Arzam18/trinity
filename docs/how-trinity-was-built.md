@@ -67,6 +67,15 @@ release, a mechanical check compared Trinity's source with major Rust
 engines, and a move-similarity test put Trinity at 77-81% agreement with
 other engines, the same range unrelated engines show with each other.
 
+*Changed on 3 December 2026, the day after release 1.2.0:* published
+ideas may now be used (for example from the Chess Programming Wiki or a
+paper), each with its source named in ESTIMATES.md, because human
+programmers build on them too. What stays: no code is looked at or
+copied from other engines, every line is written from scratch from the
+description, and the originality checks run before every release.
+Everything from 13 October up to and including 1.2.0 was built under the
+stricter rule above.
+
 ## What surprised me
 
 - **Speed.** From the first commit to a version that later rated

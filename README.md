@@ -15,6 +15,13 @@ Claude (Anthropic's AI) writes the code in Claude Code. I run every test
 on my own two machines and decide what gets merged. No code is copied from
 other engines.
 
+Since 3 December 2026 (after release 1.2.0) Trinity may use published
+ideas, for example from the Chess Programming Wiki or a paper, each with
+its source named in ESTIMATES.md. The code for them is still written from
+scratch: nobody looks at other engines' code, and the originality checks
+run before every release. Up to 1.2.0 the rule was stricter: from 13
+October no new idea came from other engines at all.
+
 Every prediction and result is logged in
 [ESTIMATES.md](ESTIMATES.md), including the ones that went wrong.
 
