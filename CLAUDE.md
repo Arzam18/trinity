@@ -299,20 +299,29 @@ git hooks.
    engines when that folder exists. Measure the gain with calibration,
    not SPRT.
 
-## Originality rule (set by the owner, 13 October 2026)
+## Originality rule (set by the owner, 13 October 2026; changed 3 December 2026)
 
-Absolute, for the Session, Fable and Scout alike. For every new idea from
-now on, do not read other engines' code, commit logs, test logs, or forum
-posts about their techniques. Drop any idea you recognise as another
-engine's. Allowed sources: Trinity's own code and data, first principles,
-and science from outside computer chess. Ideas already in Trinity stay.
-One exception: the release checks may run other engines (similarity test)
-and compare their source text mechanically to prove Trinity copies
-nothing; nothing learned there may be used.
-Second exception (owner, 13 October 2026): loss forensics may use an
-outside engine (Stockfish) purely as a referee that scores positions, to
-find which of Trinity's moves was the mistake. Nothing is taken from how
-that engine works.
+(Owner, 3 December 2026, in his words: "change our original rule to the
+middle path you described .. why reinvent the wheel".) For the Session,
+Fable and Scout alike:
+- Allowed: ideas from published descriptions: the Chess Programming
+  Wiki, papers, books, general explanations of techniques.
+- Not allowed: reading other engines' source code, commit logs or test
+  logs, and copying any code, including code snippets shown on the Wiki
+  or in papers. Every line is written from scratch from the description.
+- Each candidate that uses a published idea names its source (page or
+  paper, with link) in its ESTIMATES.md row, so it can be checked.
+- Before each release, the source comparison and move-similarity checks
+  (release checklist) still run.
+Ideas already in Trinity stay. Exceptions kept from 13 October: the
+release checks may run other engines (similarity test) and compare their
+source text mechanically to prove Trinity copies nothing; loss forensics
+may use an outside engine (Stockfish) purely as a referee that scores
+positions. Public texts that say the agents may not use other engines'
+ideas (the write-up, the README) are corrected to this rule.
+(Original rule, 13 October to 2 December: no ideas from other engines'
+code, commit logs, test logs or forum posts; first principles and
+science from outside computer chess only.)
 
 ## Scout (daily idea task)
 

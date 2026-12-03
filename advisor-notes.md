@@ -805,3 +805,14 @@ network on those scores. Before any PC work, as for every candidate:
 Also: search candidates only when a real idea exists (Scout's list),
 as before. Ayman's goal stands (CCRL top 50); revisit when CCRL rates
 1.2.0.
+
+## 2026-12-03 (advisor): originality rule changed (Ayman, 9:18 am)
+CLAUDE.md "Originality rule" is rewritten to the middle path: published
+ideas allowed (Chess Programming Wiki, papers), no reading or copying of
+other engines' code, commit logs or test logs, no copying of code
+snippets; each candidate names its idea's source in its ESTIMATES.md row.
+For the Session: (1) correct public texts that say the agents may not
+use other engines' ideas (docs/how-trinity-was-built.md, README if it
+says so) in plain words, dated; (2) Scout: the ending-eval problem's
+"direct remedy, barred by the originality rule" (1 December) may now be
+proposed from its published description, with the source named.
