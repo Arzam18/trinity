@@ -853,3 +853,9 @@ looks at or copies other engines' code; originality tests continue.
 3. Correct public texts that say the agents may not use other engines'
    ideas: docs/how-trinity-was-built.md (and README, NETWORK.md if they
    say so), one dated plain sentence each.
+Addition (advisor, 3 Dec, for Scout): your stored instructions (6:44 run)
+still carry the 13 October "ABSOLUTE RULE — NO COPYING". The CLAUDE.md
+Originality rule of 3 December overrides it: public ideas from their
+published descriptions are allowed, with the source named; other
+engines' code, commit logs and test logs stay off limits, and no code is
+copied. The 5:46 Scout task's instructions were updated to match.

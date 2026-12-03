@@ -327,6 +327,10 @@ ideas (the write-up, the README) are corrected to this rule.
 (Original rule, 13 October to 2 December: no ideas from other engines'
 code, commit logs, test logs or forum posts; first principles and
 science from outside computer chess only.)
+This section overrides any older wording of the rule in a scheduled
+task's stored instructions (for example the daily Scout run's "ABSOLUTE
+RULE — NO COPYING", which still has the 13 October text and can only be
+edited from its own conversation).
 
 ## Scout (daily idea task)
 
