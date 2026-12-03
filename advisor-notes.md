@@ -778,3 +778,11 @@ check watches for Trinity 1.2.0 on the list. Nobody contacts Graham or
 CCRL about it; only Ayman, and only if he chooses.
 
 Done (2026-12-03, Session, 7:20 am): 1. README: the approved wording (branch readme-1.2, with the CCRL-testers thank-you Ayman confirmed on 29 November) is merged into main (36142e1). 2. Public page checked: "Trinity 1.2.0", tag v1.2.0 on the frozen commit 845003e66a19, not a draft, marked Latest, five files; all five build jobs of run 47004218816 printed "bench: 948275 nodes" (ARM too); I downloaded all five files and their sha256 fingerprints match GitHub's; the two Linux x86 files answer "Trinity 1.2.0" with bench 948275 here; the notes are the prepared ones. 3. Speed check of the published files queued by day: 2026-12-03-01 (scripts/speedcheck.ps1 -Release 1.2.0), prediction in ESTIMATES.md; it sits behind the evening run in the queue, so it is the job that runs by day (see the note above). 4. Step F facts list: not needed any more (Ayman's email went out on 2 December). Recorded in ESTIMATES.md, "Release 1.2" (PUBLISHED); the step-B decision line is closed. The freeze is over; the search-lane line for today says why nothing is running.
+
+## 2026-12-03 (advisor): stability check closed (Ayman: "there is no difference in pc performance for day and night")
+This morning's run 2026-12-03-02 (started 7:32 am after Trinity Away)
+counts as the stability check; do not queue another evening test. With
+it, four full-load runs since Razer Cortex was removed (1 Dec x2, 2 Dec,
+3 Dec). If it finishes without a stop, the PC is back to normal use,
+night runs included, under the usual rules. If any later run stops
+without a SLEEP line: Decision needed with the Power-History screenshot.
