@@ -3,9 +3,11 @@
 A UCI chess engine in Rust with an NNUE evaluation.
 
 **For testers:** the current release is
-[1.0.0](https://github.com/ayman803/trinity/releases/tag/v1.0.0). The
-`main` branch is ongoing development and is not meant for testing. The
-next release won't come before 1.0.0 has a CCRL rating.
+[1.2.0](https://github.com/ayman803/trinity/releases/tag/v1.2.0). The
+`main` branch is ongoing development and is not meant for testing.
+Which file: the `x86-64-v3` (AVX2) file is about 1.5 times as fast;
+use `x86-64-v2` only if v3 will not start. `linux-aarch64-musl` is for
+64-bit ARM Linux and Android.
 
 I want to build a better mousetrap. I'm not a programmer, so Claude writes the code and I call the shots. I'd rather try an original idea and fail than to have no original ideas at all.
 
@@ -13,9 +15,7 @@ Claude (Anthropic's AI) writes the code in Claude Code. I run every test
 on my own two machines and decide what gets merged. No code is copied from
 other engines.
 
-Strength: about 3450 on the CCRL scale (1 CPU), measured against
-akimbo, Patricia, Bread and Prune at 10+0.1. The goal is the CCRL top 100
-(about 3455) by October 2027. Every prediction and result is logged in
+Every prediction and result is logged in
 [ESTIMATES.md](ESTIMATES.md), including the ones that went wrong.
 
 ## Building
@@ -27,9 +27,10 @@ cargo build --release
 or `make EXE=<name> [EVALFILE=<net>]`. The network in `nets/default.nnue`
 is built into the binary. `trinity bench` prints `<nodes> nodes <nps> nps`.
 
-UCI options: `Hash`, `Threads`, `Move Overhead`, `SyzygyPath`.
+UCI options: `Hash`, `Threads` (more than one thread is supported),
+`Move Overhead`, `SyzygyPath`.
 
-**How it was built:** [the story, with numbers](docs/how-trinity-was-built.md): written by Claude, directed and tested by a non-programmer; CCRL 40/15 rates 1.0.0 at 3522.
+**How it was built:** [the story, with numbers](docs/how-trinity-was-built.md): written by Claude, directed and tested by a non-programmer; CCRL 40/15 rates 1.0.0 at about 3520.
 
 ## What's inside
 
@@ -55,8 +56,9 @@ train networks and run SPRT tests. [GUIDE.md](GUIDE.md) explains them.
   [shakmaty-syzygy](https://github.com/niklasf/shakmaty-syzygy) by Niklas
   Fiekas.
 - Testing: [fastchess](https://github.com/Disservin/fastchess), Stefan
-  Pohl's UHO books, python-chess for perft checks, and the engines on the
-  [CCRL](https://computerchess.org.uk/ccrl/) list.
+  Pohl's UHO books, python-chess for perft checks, and the engines
+  Trinity is measured against: akimbo, Patricia, Bread, Prune and Hobbes;
+  and the [CCRL](https://computerchess.org.uk/ccrl/) testers, who rate it.
 - Ideas: the Chess Programming Wiki and the open engine community.
 
 ## Licence
