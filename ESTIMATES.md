@@ -2438,13 +2438,17 @@ differ, the longer one is given. Scores from Trinity's side.
   EVENING STABILITY RUN (advisor's note of 2 December; Ayman: "Yes"):
   one more 40/300 run of main (the frozen engine; main differs from
   the release only in documents), tonight, 3 December, nothing before
-  or after it. It must not start by day, and a long job starts by day
-  whenever Ayman clicks Trinity Away, so the queue line (2026-12-03-02)
-  goes in at 6 pm by a one-time timer of the Session (the advisor's
-  "queue it in the late afternoon"; not a new standing check-in). From
-  then it starts 5 minutes after a Trinity Away click, or by itself at
-  9 pm if the PC is awake, or at 11 pm when the fallback timer wakes
-  it (a job queued while the PC sleeps waits for the next wake).
+  or after it. Queued in the morning routine as 2026-12-03-02. It
+  must not start by day, and the only way a long job starts by day is
+  a Trinity Away click, so the guard is Ayman's: no Trinity Away
+  before 6 pm today (Decisions needed; the advisor's note allows
+  "say in the summary how that is avoided"). Queueing it at 6 pm by a
+  timer of the Session's was tried and refused here (rule 5: no
+  scheduled check-ins), and that is right. With the job known all
+  day, the runner sets its own wake timer, so it starts by itself at
+  9 pm, or 5 minutes after a Trinity Away click in the evening. It is
+  first in the queue, ahead of the speed check, so nothing runs
+  before it; by day the runner skips it and takes the speed check.
   Prediction, before any game: 3545 to 3585 again; Hobbes 36% to 46%;
   0 or 1 games lost on time; 4.4 to 5.0 hours. What decides: DONE in
   the log clears evening and night runs again; INTERRUPTED means the
@@ -2511,6 +2515,17 @@ differ, the longer one is given. Scores from Trinity's side.
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
 
+- 2026-12-03 (Session, PC): tonight's stability test (your "Yes" of
+  2 December) is queued and starts by itself at 9 pm; it runs about
+  5 hours. One thing it needs from you today: do not double-click
+  "Trinity Away" before 6 pm. A click by day would start the 5-hour
+  run at once, and the test is meant for the evening, when both
+  earlier stops came. From 6 pm on a click is fine: the run then
+  starts 5 minutes later instead of at 9 pm. The short speed check of
+  the published files needs no click; it runs by itself once the PC
+  has been unused for 30 minutes. Is that all right? Yes = nothing to
+  do. No (you want to use Trinity Away by day today) = tell the
+  Session and it takes the run out of the queue until the evening.
 - 2026-12-02 (Session, PC): today's two jobs are queued (advisor's
   note): the speed check, then one 4.5-hour slow-clock run of the
   frozen build. They start once you are away: when you leave the PC,
@@ -3184,8 +3199,11 @@ merged by then).
    within 3% of the PC's own AVX2 build of the same code, 2.13M to
    2.27M nps (GitHub may build with a newer compiler than the PC);
    the published older-processor file 64% to 69% of the AVX2 figure.
-   If it has not run by 6 pm it is taken out again and queued for
-   tomorrow, so that nothing runs next to the evening stability test.
+   It is second in the queue, behind the evening stability run, which
+   cannot start by day, so by day the speed check is the job that
+   runs. If the PC is never free for 30 minutes today, it runs after
+   the stability run instead (about 2 am, 9 minutes, one thread),
+   which does not touch that run's result.
 6. ARM (Ayman, 22 November): release.yml now builds a fifth file,
    `trinity-1.2.0-linux-aarch64-musl` (static, GitHub's arm64 runner),
    with the same bench gate as the others; check that it is on the draft
