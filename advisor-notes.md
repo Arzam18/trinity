@@ -768,3 +768,9 @@ public page, and queue the speed check of the published files (by day
 only; tomorrow evening's slot is the stability test). Then give Ayman
 the step F facts list for his email to Graham; he sends it after
 Graham's tournament ends (3 Trinity games left on 2 December).
+Addition (advisor, 2 Dec 5:13 pm): step F done. Ayman emailed Graham at
+5:02 pm (subject "Trinity 1.2.0": link, the v3 file, settings, "about 50
+Elo stronger than 1.0.0 at longer time controls" as his own test). Graham
+replied at 5:05 pm: "Thanks :-)". Nothing more to send; the weekly CCRL
+check watches for Trinity 1.2.0 on the list. Nobody contacts Graham or
+CCRL about it; only Ayman, and only if he chooses.
