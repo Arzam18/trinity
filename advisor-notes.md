@@ -870,3 +870,32 @@ engines' code, commit logs and test logs stay off limits, and no code is
 copied. The 5:46 Scout task's instructions were updated to match.
 
 Done (2026-12-03, Session, 11:40 am): 1. THE FENCE is in and on: .githooks/fence.py runs before every tool call (.claude/settings.json, PreToolUse) in every Claude Code session on this repository, and every session start prints "Fence against other engines' code: on (55 checks, 0 wrong)". Refused: any GitHub page, file, clone or search that is not ayman803's; gists; GitLab, Codeberg, Bitbucket, SourceForge and similar; sites that serve or search their files; other engines' test logs; attaching another repository. Kept narrow: four named downloads, all programs or opening positions (Stockfish's ready-made program, fastchess, the opening books, PowerShell), shell downloads only, never read as pages; Stockfish's archive carries a source folder, so release/get_referee.sh takes out the program alone (I also deleted the copy with source that sat in my scratch folder). Tested live in this session: refused another engine's project page, attaching another repository, and a helper agent sent to GitLab; allowed Trinity's own page; the referee came through its script; guard-main still refuses an untested engine commit. It also refused two of my own calls the same hour (a search that listed code hosts as sites to leave out: false alarm, corrected; a shell command whose text mentioned one: as intended). Recorded in CLAUDE.md, "Fence", with its limits. Two things you should know: (a) I can only vouch for Claude Code sessions that open this repository; if your own chat reaches GitHub another way, the fence does not run there. (b) Release checklist item 1 (source comparison) now needs its own narrow opening before the next release, on Ayman's word. 2. THE PLAN is written: ESTIMATES.md, "Plan after 1.2 (public ideas allowed)": ten search and speed rows and two network rows, each with its public page, a one-line description, predicted gain, chance, cost and lane, ordered by expected gain per cost; teacher-student kept as started; the ending-eval remedy is row 4; rows 1 to 10 are the routine's to test and merge under rule 5 once approved, the network rows are Ayman's. It is put to him as a Decision needed; nothing starts before his yes. One limit: this session's network setting refuses the Chess Programming Wiki (and arxiv.org), so the pages were found by web search and not yet read in full; a second Decision needed asks him to allow three reading sites. 3. Public texts corrected (see the note above).
+
+## 2026-12-04, 9:31 am Pacific (advisor): teacher-student, a new teacher first
+
+Ayman's decision, in his words: "go ahead" (9:31 am), to Scout's option
+(a) of scout/2026-12-04.md, which I put to him as my advice. Reason:
+Scout measured the October 2048 network at -6 +/- 10 against today's
+1024 network at equal nodes, so it has nothing to teach today's network.
+1. Do NOT queue the re-scoring with the October teacher. The approval of
+   rescore.ps1 and kb16.ps1 -Rescored (Decision of 4 December) is no
+   longer needed today: Ayman did not run Approve-Scripts (the 7:58 am
+   STARTED line still names 0d5c7699ac). Mark that Decision as
+   overtaken. The re-scoring tool is pinned to the October teacher's
+   branch, so it is re-approved later with the new teacher anyway.
+2. Train a new 2048 teacher the way today's main network was trained
+   (same data, recipe and length as main's network; kb16.ps1 -Hidden
+   2048, in parts with -Resume under runner rule 18). The approved
+   kb16.ps1 (0d5c7699ac) already takes -Hidden and -Resume, so no
+   approval is needed. Queue it AFTER the Friday 10+0.1 pair
+   (2026-12-04-01 running since 7:58 am, then -02). Write the ESTIMATES.md
+   row with the prediction before it starts (rule 4), and check disk
+   for its checkpoints.
+3. Gate, fixed now, before any training: the one-hour cloud match, new
+   2048 against today's 1024 at 20,000 nodes in the same search
+   (Scout's scout/fixed-nodes-match.py). At least about +25: re-score
+   with it (new approval, Ayman's). Less: stop, log it, teacher-student
+   parked; the result also answers whether a wider network is worth
+   more work (NETWORK.md, section 4).
+4. Network lane rule: one experiment at a time. If another network
+   experiment is open, say which comes first in your reply.
