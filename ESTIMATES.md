@@ -2789,6 +2789,13 @@ Added 3 December, afternoon:
   it: a short trial run, then the re-scoring (1 to 3 hours, about 117
   GB of the 216 GB free), then one training night. Yes = do both
   steps; No = teacher-student waits.
+  ANSWERED "Yes" by Ayman, 4 December 7:53 am Pacific. Still open
+  until the runner's log shows it (runner rule 10: a STARTED line with
+  an approved commit newer than 0d5c7699ac). At 7:51 am the Friday run
+  2026-12-04-01 started (Trinity Away) and was stopped after 1 minute
+  by keyboard or mouse use (DISTURBED, the first of three allowed), so
+  no Trinity job was running when he answered: he was told to do both
+  steps then, and to click Trinity Away afterwards.
 - 2026-12-03 (Session, plan): approve the plan after 1.2 (section
   "Plan after 1.2")? Ten search and speed ideas, each from a published
   description with its page named, none needing the PC. In order: lazy
