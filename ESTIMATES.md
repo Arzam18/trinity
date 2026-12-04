@@ -2783,7 +2783,7 @@ Added 3 December, afternoon:
   trial folder, twice, and its own unfinished output file) and one
   marked [MOVE] (the script renaming its own finished output file).
   It never touches the original training data. If the window shows
-  exactly that, type the word it asks for (YES) and press Enter; it
+  exactly that, type the letter it asks for (Y) and press Enter; it
   answers "Approved." If it shows anything else, send a screenshot
   and type nothing. Send a screenshot of the window either way. After
   it: a short trial run, then the re-scoring (1 to 3 hours, about 117
