@@ -2524,6 +2524,38 @@ Added 3 December, afternoon:
   GB, above the runner's 50 GB floor. Nothing has to be deleted. Still
   to come: the re-scoring script, dry-run in the cloud, then one
   approval.
+- Teacher-student, the re-scoring tool (Session, 4 December). Written
+  and tried in the cloud; nothing has run on the PC.
+  (1) The engine command `trinity rescore` on a new branch, net-rescore
+  (0484cb3): the 2048 network's branch of 15 October plus that one
+  command; main's engine is untouched. It reads the converted positions
+  and writes the same positions, in the same order, with each score
+  replaced by a blend of the old score and the 2048 network's own.
+  Unit tests, and a check on 116,038 sample positions made here: only
+  the score changes, blend 50 is exactly the midpoint, blend 0 copies
+  the file byte for byte, the output may not be the input file.
+  (2) tools/net/rescore.ps1 for the PC: big-1..4.data (read only) into
+  sprt\coder2\rescored\ in the runner's own folder, about 117 GB;
+  refuses to start unless 60 GB stay free afterwards; a finished part
+  is not redone, so a stopped job carries on with the next part;
+  -DryRun does the first 2 million positions and leaves nothing behind.
+  Run here on four small sample parts: full run, dry run, a restart
+  with one part missing and a stale unfinished file, all correct. The
+  branch it builds is pinned by commit, as for the training script.
+  (3) tools/net/kb16.ps1 -Rescored: train on the re-scored parts; it
+  refuses a missing part or one that is not the full size (tried).
+  The training itself cannot be tried in the cloud (no graphics card).
+  (4) The runner's list and the approval tool's limits have the new
+  script (4 hours). Estimated time on the PC: 1 to 3 hours for the
+  re-scoring (about 100,000 positions a second per processor thread
+  here; reading and writing 117 GB on one disk is the unknown), then
+  the usual 7.5 hours for 900 superbatches.
+  Planned jobs once Ayman has reinstalled and approved (Decisions
+  needed, 4 December): `tools/net/rescore.ps1 -DryRun`, then
+  `tools/net/rescore.ps1`, then `tools/net/kb16.ps1 -KingBuckets 8
+  -Seed 20261019 -Superbatches 900 -Tag ts900 -Wdl 0.25 -Rescored
+  -Resume`: main's own recipe (seed, length, result weight) with one
+  change, the scores. Blend 50 is a first choice, not a measured one.
 
 ## Planned, not started
 
@@ -2735,6 +2767,28 @@ Added 3 December, afternoon:
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
 
+- 2026-12-04 (Session, teacher-student): one reinstall and then one
+  approval, so the PC can re-score the training positions with the
+  2048 network (the first step of teacher-student, which you started
+  on 3 December)? When: at a time no Trinity job is running. Today
+  that is before you click Trinity Away, or after the two Friday runs
+  have finished (about 6 hours after they start); or tomorrow morning.
+  Step 1, reinstall: open C:\Trinity\runner, double-click
+  Install-Runner.bat, click Yes, type pc, press Enter to keep the key.
+  It ends with "INSTALLED on 'pc'". Step 2, approval: on the desktop
+  double-click "Trinity Approve-Scripts". You should see 2 changed
+  files (tools/net/rescore.ps1, which is new, and tools/net/kb16.ps1)
+  and "Risky changes found by this tool: 4 new line(s)", all four in
+  rescore.ps1: three marked [DELETE] (the script removing its own
+  trial folder, twice, and its own unfinished output file) and one
+  marked [MOVE] (the script renaming its own finished output file).
+  It never touches the original training data. If the window shows
+  exactly that, type the word it asks for (YES) and press Enter; it
+  answers "Approved." If it shows anything else, send a screenshot
+  and type nothing. Send a screenshot of the window either way. After
+  it: a short trial run, then the re-scoring (1 to 3 hours, about 117
+  GB of the 216 GB free), then one training night. Yes = do both
+  steps; No = teacher-student waits.
 - 2026-12-03 (Session, plan): approve the plan after 1.2 (section
   "Plan after 1.2")? Ten search and speed ideas, each from a published
   description with its page named, none needing the PC. In order: lazy

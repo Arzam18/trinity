@@ -43,6 +43,7 @@ param(
     [string]$From = "",               # start from the newest checkpoint of another run (its -Tag), e.g. control2
     [int]$Minutes = 0,
     [switch]$MoreData,                # also the second Leela file's parts (second-<n>.data), interleaved as in newdata.ps1 (Scout, 20 November)                # time this job has (the runner sets it for -Resume runs): train what fits, then pause (exit code 3)
+    [switch]$Rescored,                # teacher-student (3 December): train on sprt\coder2\rescored\big-<n>.data, the same positions re-scored by tools\net\rescore.ps1
     [switch]$DryRun                   # 1 superbatch, save, check the file loads in the engine; publishes nothing
 )
 
@@ -149,6 +150,21 @@ try {
         }
         $files = $mixed
         Write-Host "Data files in training order: $(($files | ForEach-Object { Split-Path $_ -Leaf }) -join ', ')"
+    }
+    if ($Rescored) {
+        # Teacher-student: the same four parts with the scores written by
+        # rescore.ps1. Each must be complete (the same size as its original).
+        if ($MoreData) { Stop-WithMessage "-Rescored and -MoreData cannot be used together." }
+        $rescoredDir = Join-Path $script:Out "rescored"
+        $rescoredFiles = @()
+        foreach ($f in $files) {
+            $r = Join-Path $rescoredDir (Split-Path $f -Leaf)
+            if (-not (Test-Path -LiteralPath $r)) { Stop-WithMessage "-Rescored: $r does not exist. Run tools\net\rescore.ps1 first." }
+            if ((Get-Item -LiteralPath $r).Length -ne (Get-Item -LiteralPath $f).Length) { Stop-WithMessage "-Rescored: $r is not the same size as $f (an unfinished re-scoring?)." }
+            $rescoredFiles += $r
+        }
+        $files = $rescoredFiles
+        Write-Host "Training on the re-scored positions (sprt\coder2\rescored)."
     }
     if ($DryRun) { $files = @($files[0]) }
     $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($script:Root))
@@ -344,6 +360,7 @@ try {
     # 4. Publish on a new branch on top of net-kb16 (whose engine loads both layouts).
     $netBranch = "net-$Tag-$stamp"
     $seedNote = if ($Seed) { ", weight seed $Seed" } else { "" }
+    if ($Rescored) { $seedNote += ", scores re-scored by the 2048 network (teacher-student)" }
     $howNote = if ($From) { "continued from run $From at superbatch $done to $target (plan $Superbatches, final rate past it)" } else { "from scratch, $Superbatches superbatches" }
     $commit = Publish-NetBranch $Branch $netBranch $final `
         "Network $netId ($Hidden neurons, $KingBuckets king buckets; $howNote on $positions billion Leela positions, LR $LearningRate cosine, WDL $Wdl$seedNote)"

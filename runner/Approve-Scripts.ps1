@@ -21,6 +21,9 @@ $Limits = [ordered]@{
     "scripts/sprt.ps1" = 2; "tools/net/kb16.ps1" = 9
     # 25 November: the release speed check (about 10 minutes plus three builds).
     "scripts/speedcheck.ps1" = 1
+    # 4 December: teacher-student re-scoring of the training positions
+    # (117 GB read and written; estimated 1 to 3 hours).
+    "tools/net/rescore.ps1" = 4
 }
 
 function Invoke-Git([string[]]$GitArgs) {
