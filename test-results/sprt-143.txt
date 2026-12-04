@@ -1,0 +1,11 @@
+SPRT test #143, finished 2026-12-04 01:24 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/47205613292 (run id 47205613292)
+SPRT RESULT: NOT DECIDED YET - run it again with 'Continue from run' to add games
+Where: GitHub Actions, 5 of 5 jobs finished
+Test: se-double (bench 930248) vs base-1203 (bench 948275), tc 8+0.08, bounds [0, 5]
+Games: 9000, Wins: 2019, Losses: 2077, Draws: 4904, Points: 4471.0 (49.68 %)
+Ptnml(0-2): [33, 1095, 2308, 1025, 39]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: -2.24 +/- 3.71, nElo: -4.33 +/- 7.18
+LLR: -2.55 (-2.94, 2.94) [0.00, 5.00]
