@@ -155,3 +155,5 @@
 2026-12-03-02 | pc | scripts/calibrate.ps1 | -Ref main -TC 40/300 -Rounds 16 -Hash 256
 2026-12-03-01 | pc | scripts/speedcheck.ps1 | -Release 1.2.0
 2026-12-03-03 | pc | runner/jobs/hello.ps1
+2026-12-04-01 | pc | scripts/calibrate.ps1 | -Ref main
+2026-12-04-02 | pc | scripts/calibrate.ps1 | -Ref release-1.0.0
