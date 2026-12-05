@@ -8,3 +8,6 @@
 /config.json
 /syzygy/
 /trinity-ob
+
+# Python caches (left when a script here is loaded as a module)
+__pycache__/
