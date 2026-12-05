@@ -391,6 +391,12 @@ on (55 checks, 0 wrong)".
   to leave out, and a shell command whose text mentioned one; the first
   was a false alarm and is corrected, the second is as intended: text
   that mentions such an address is written with the Edit tool.)
+  (5 December: it refused one command of the Session's that held both
+  a text edit with apostrophes in it and a call to Trinity's own
+  GitHub page: a false alarm of the way it reads long commands, not
+  yet corrected. Nothing ran; the same steps were sent as separate
+  commands and passed. Until it is corrected, edits and GitHub calls
+  go in separate commands.)
 
 ## Scout (daily idea task)
 
