@@ -157,3 +157,6 @@
 2026-12-03-03 | pc | runner/jobs/hello.ps1
 2026-12-04-01 | pc | scripts/calibrate.ps1 | -Ref main
 2026-12-04-02 | pc | scripts/calibrate.ps1 | -Ref release-1.0.0
+2026-12-04-03 | pc | runner/jobs/hello.ps1
+2026-12-04-04 | pc | tools/net/kb16.ps1 | -Hidden 2048 -KingBuckets 8 -Branch net-teacher2048 -Tag teacher2048 -DryRun
+2026-12-04-05 | pc | tools/net/kb16.ps1 | -Hidden 2048 -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Branch net-teacher2048 -Tag teacher2048 -Wdl 0.25 -Resume
