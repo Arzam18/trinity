@@ -139,7 +139,10 @@ def gh_words(command):
     try:
         return shlex.split(command, comments=False, posix=True)
     except ValueError:
-        return command.split()
+        # A long command whose quotes do not pair up (a text block with an
+        # apostrophe in it): split on spaces and drop the quotes around
+        # each word, so a quoted address is still compared as written.
+        return [w.strip("\"'") for w in command.split()]
 
 
 def scan_gh(command):
@@ -296,6 +299,8 @@ def self_test():
         (False, "Bash", {"command": "git -c user.name=ayman803 -c user.email=7761579+ayman803@users.noreply.github.com commit -q -m 'x' && git push origin main"}, "an ordinary commit and push"),
         (False, "Bash", {"command": "gh api \"repos/ayman803/trinity/actions/runs?per_page=5\" --jq '.workflow_runs[].id'"}, "gh on Trinity"),
         (False, "Bash", {"command": "gh api -X GET search/code -f q='Test-SleepNow repo:ayman803/trinity'"}, "a search inside Trinity"),
+        (False, "Bash", {"command": "python3 - <<'EOF'\ns = \'\'\'other engines' formulas\'\'\'\nEOF\ngh api \"repos/ayman803/trinity/actions/runs?per_page=2\" --jq '.workflow_runs[].id'"}, "gh on Trinity after a text block with a lone apostrophe"),
+        (True, "Bash", {"command": "python3 - <<'EOF'\ns = \'\'\'other engines' formulas\'\'\'\nEOF\ngh api \"repos/someone/engine/contents/src\" --jq .content"}, "gh on another project after such a text block"),
         (False, "Bash", {"command": "curl -sSL -o t https://github.com/ayman803/trinity/releases/download/v1.2.0/trinity-1.2.0-linux-x86-64-v3"}, "Trinity's own release file"),
         (False, "Bash", {"command": "cargo build --release && ./target/release/trinity bench | tail -1"}, "building Trinity"),
         (False, "Bash", {"command": "pip install chess==1.10.0"}, "a Python package"),

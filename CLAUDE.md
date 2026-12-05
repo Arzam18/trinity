@@ -339,7 +339,7 @@ break by accident. Code: `.githooks/fence.py`. Claude Code runs it before
 every tool call (`.claude/settings.json`, PreToolUse) in every session
 that opens this repository: the Session, Scout, the morning check-in, the
 advisor. Every session start prints "Fence against other engines' code:
-on (55 checks, 0 wrong)".
+on (57 checks, 0 wrong)" (55 until 5 December).
 - Refused: any page, file, download, clone or search on GitHub that is
   not ayman803's own; gists; GitLab, Codeberg, Bitbucket, SourceForge and
   similar code hosts; sites that serve or search their files; other
@@ -385,7 +385,7 @@ on (55 checks, 0 wrong)".
   project page (curl), attaching another repository, and a helper agent
   sent to GitLab; allowed Trinity's own page; the referee program came
   through its script with no source kept; the guard on main still
-  refuses an untested engine commit. The 55 built-in cases:
+  refuses an untested engine commit. The built-in cases (55 then, 57 now):
   `python3 .githooks/fence.py --self-test`. (Same day: it refused one
   of the Session's own web searches that named code hosts only as sites
   to leave out, and a shell command whose text mentioned one; the first
@@ -393,10 +393,11 @@ on (55 checks, 0 wrong)".
   that mentions such an address is written with the Edit tool.)
   (5 December: it refused one command of the Session's that held both
   a text edit with apostrophes in it and a call to Trinity's own
-  GitHub page: a false alarm of the way it reads long commands, not
-  yet corrected. Nothing ran; the same steps were sent as separate
-  commands and passed. Until it is corrected, edits and GitHub calls
-  go in separate commands.)
+  GitHub page: a false alarm of the way it read long commands whose
+  quotes do not pair up. Nothing ran; the same steps were sent as
+  separate commands and passed. Corrected the same morning, with two
+  new built-in cases: such a command is allowed for Trinity's own page
+  and still refused for anyone else's.)
 
 ## Scout (daily idea task)
 
