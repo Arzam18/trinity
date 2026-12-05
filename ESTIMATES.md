@@ -1283,12 +1283,13 @@ network, and the second week merged nothing):
   4:21 pm: two more candidates written and started the same day:
   cont4 (#147) and probcut (#148). Week so far: 6 written, 3 tested
   to an end, 2 running, 1 dropped by measurement, merged 0.
-  Final for the week of 30 November (5 December, 7:15 am): 6
-  candidates written; 5 tested to an end on GitHub (se-double -2.24,
-  cont-corr 0.00 and +1.22, ending-scale +1.70, cont4 -0.58, probcut
-  +2.08), 1 dropped by measurement (lazy-acc); merged 0. Friday pair:
-  main +109 +/- 8 over 1.0.0 at 10+0.1. New this morning: combo-1205
-  started (ending-scale and probcut together).
+  Updated 5 December, 7:25 am: week of 30 November so far: 8
+  candidates written (lazy-acc, se-double, cont-corr, ending-scale,
+  cont4, probcut, combo-1205, lmr-ttcap); 5 tested to an end on GitHub
+  (se-double -2.24, cont-corr 0.00 and +1.22, ending-scale +1.70,
+  cont4 -0.58, probcut +2.08), 1 dropped by measurement (lazy-acc),
+  2 running (combo-1205 #149, lmr-ttcap #150); merged 0. Friday pair:
+  main +109 +/- 8 over 1.0.0 at 10+0.1.
 
 ### Speed profile on game positions (28 October; owner with the advisor)
 
