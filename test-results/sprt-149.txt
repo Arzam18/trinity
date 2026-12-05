@@ -1,0 +1,11 @@
+SPRT test #149, finished 2026-12-05 19:19 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/47535243015 (run id 47535243015)
+SPRT RESULT: NOT DECIDED YET - run it again with 'Continue from run' to add games
+Where: GitHub Actions, 5 of 5 jobs finished
+Test: combo-1205 (bench 860685) vs base-1203 (bench 948275), tc 8+0.08, bounds [0, 5]
+Games: 9000, Wins: 2054, Losses: 2004, Draws: 4942, Points: 4525.0 (50.28 %)
+Ptnml(0-2): [31, 1068, 2254, 1114, 33]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 1.93 +/- 3.74, nElo: 3.71 +/- 7.18
+LLR: 0.45 (-2.94, 2.94) [0.00, 5.00]
