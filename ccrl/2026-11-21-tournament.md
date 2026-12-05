@@ -421,3 +421,10 @@ CeylonDemon 20.0, Ember 19.5. Winner: PZChessBot 8.0.
 Trinity: 28.5/60 (47.5%), tied 9th-10th of 16. Rounds 58-60 (games 459,
 468, 477) gave 2.0 of 3 (individual results not recorded). Complete PGN:
 Graham's zip on kirill-kryukov.com (file id 63994).
+Last three games (from Graham's complete PGN, pasted by Ayman 5 December):
+#459 Trinity - CeylonDemon WIN (adjudicated, move 47); #468 Trinity -
+Cinder draw (tablebase, move 58); #477 Trinity - Crownd draw (repetition,
+move 54). Whole event: 60 games, 5 wins, 47 draws, 8 losses. By opponent
+(4 games each): CeylonDemon 3; NGN, Valkand, Ember 2.5; Ayano, StockDory,
+clrsrc, Heimdall, NARC, Erebus 2; ZigQueen, Crownd 1.5; Hobbes,
+PZChessBot, Cinder 1. No crash, time loss or protocol fault.
