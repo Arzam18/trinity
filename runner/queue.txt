@@ -160,3 +160,13 @@
 2026-12-04-03 | pc | runner/jobs/hello.ps1
 2026-12-04-04 | pc | tools/net/kb16.ps1 | -Hidden 2048 -KingBuckets 8 -Branch net-teacher2048 -Tag teacher2048 -DryRun
 2026-12-04-05 | pc | tools/net/kb16.ps1 | -Hidden 2048 -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Branch net-teacher2048 -Tag teacher2048 -Wdl 0.25 -Resume
+2026-12-05-01 | pc | scripts/sprt.ps1 | -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205
+2026-12-05-02 | pc | scripts/sprt.ps1 | -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205
+2026-12-05-03 | pc | scripts/sprt.ps1 | -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205
+2026-12-05-04 | pc | scripts/sprt.ps1 | -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205
+2026-12-05-05 | pc | scripts/sprt.ps1 | -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205
+2026-12-05-06 | pc | scripts/sprt.ps1 | -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205
+2026-12-05-07 | pc | scripts/sprt.ps1 | -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205
+2026-12-05-08 | pc | scripts/sprt.ps1 | -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205
+2026-12-05-09 | pc | scripts/sprt.ps1 | -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205
+2026-12-05-10 | pc | scripts/sprt.ps1 | -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205
