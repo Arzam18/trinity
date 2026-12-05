@@ -52,7 +52,11 @@ param(
 # The approval covers this script, not the branch it builds, so the branch
 # is pinned here: a newer commit on it needs a new version of this script
 # (and Ayman's approval of it).
-$PinnedBranches = @{ "net-kb16-resume" = "6c4e8af396" }
+# net-teacher2048 (4 December): net-kb16-resume plus engine support for a
+# 2048-neuron network with 8 king buckets, for the teacher of
+# teacher-student (-Hidden 2048 -Branch net-teacher2048). A branch that is
+# not listed here is refused.
+$PinnedBranches = @{ "net-kb16-resume" = "6c4e8af396"; "net-teacher2048" = "238fccd5dc" }
 
 # Complete checkpoints of a run (its tag), oldest first: folders
 # trinity-<yyyyMMdd>-<HHmm>-<tag>-<N> whose optimiser state and network were
@@ -116,11 +120,18 @@ try {
         Stop-WithMessage "The NVIDIA CUDA Toolkit is not installed (or this window was opened before installing it)."
     }
     Invoke-Native git @("-C", $script:Root, "fetch", "--prune", "origin")
-    if ($PinnedBranches.ContainsKey($Branch)) {
-        $head = Get-BranchSha $Branch
-        if ($head.Substring(0, 10) -ne $PinnedBranches[$Branch]) {
-            Stop-WithMessage "Branch $Branch is at $head, but this script was approved for $($PinnedBranches[$Branch])."
-        }
+    if (-not $PinnedBranches.ContainsKey($Branch)) {
+        Stop-WithMessage "Branch $Branch is not one this script was approved for ($(($PinnedBranches.Keys | Sort-Object) -join ', '))."
+    }
+    $head = Get-BranchSha $Branch
+    if ($head.Substring(0, 10) -ne $PinnedBranches[$Branch]) {
+        Stop-WithMessage "Branch $Branch is at $head, but this script was approved for $($PinnedBranches[$Branch])."
+    }
+    # Only the engine of net-teacher2048 loads a network wider than 1024,
+    # and only 2048 neurons with 8 king buckets: refuse anything else now,
+    # not after the training.
+    if ($Hidden -gt 1024 -and ($Hidden -ne 2048 -or $KingBuckets -ne 8 -or $Branch -ne "net-teacher2048")) {
+        Stop-WithMessage "A network wider than 1024 needs -Hidden 2048 -KingBuckets 8 -Branch net-teacher2048 (the only engine that loads one)."
     }
     $target = if ($StopAt -gt 0) { $StopAt } else { $Superbatches }
     if ($target -lt 1 -or $Superbatches -lt 1) { Stop-WithMessage "-Superbatches and -StopAt must be at least 1." }
@@ -266,12 +277,18 @@ try {
         $paused = $false
         if ($Minutes -gt 0 -and $done -lt $target) {
             $per = if ($KingBuckets -eq 16) { 0.75 } else { 0.55 }
+            # 2048 neurons: 72 seconds per superbatch on this PC (the October
+            # run, NETWORK.md: 2.4 times the 1024 run), so 1.3 minutes here.
+            if ($Hidden -ge 2048) { $per = 1.3 }
             $fit = [int][Math]::Floor(($Minutes - 25) / $per)
             if ($fit -lt 10) { Write-Host "Only $Minutes minutes: too little to train now; pausing."; exit 3 }
             # Within 30 superbatches (about 16 minutes) of the end: finish
             # rather than pause (advisor, 17 November: wdl25-900 paused at
             # 881 of 900). The runner's -Minutes keeps 25 minutes in hand.
-            if ($done + $fit -lt $target - 30) {
+            # (About 16 minutes' worth at any speed: 30 superbatches at 0.55
+            # minute, 13 at 1.3.)
+            $slack = [int][Math]::Round(16.5 / $per)
+            if ($done + $fit -lt $target - $slack) {
                 $target = $done + $fit
                 $paused = $true
                 Write-Host "$Minutes minutes available: training to superbatch $target now, the rest at the next start."
@@ -282,7 +299,7 @@ try {
             Write-Host "Nothing to train: superbatch $done is done (this part ends at $target)."
             $finalDir = $startFrom
         } else {
-            Write-Step "Training $netId, superbatches $($done + 1) to $target of a $Superbatches-superbatch plan: $Hidden neurons, $KingBuckets king buckets, $positions billion positions (about 30 seconds per superbatch with 8 buckets)"
+            Write-Step "Training $netId, superbatches $($done + 1) to $target of a $Superbatches-superbatch plan: $Hidden neurons, $KingBuckets king buckets, $positions billion positions (about 30 seconds per superbatch with 1024 neurons and 8 buckets, 72 with 2048)"
             Write-Host "Trainer output is also saved in $log"
             if ($startFrom -eq "-" -and $target -eq $Superbatches) {
                 $trainArgs = @("scratch", "$Superbatches", $netId, $LearningRate, $Wdl) + $files

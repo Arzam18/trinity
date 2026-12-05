@@ -478,6 +478,8 @@ function Get-ExpectedMinutes($Job, [double]$LimitHours) {
         $todo = if ($stop -gt 0) { $stop } else { $sb }
         if ((Get-JobArg $Job "-From") -and $stop -gt $sb) { $todo = $stop - $sb }
         $per = if ((Get-JobArg $Job "-KingBuckets") -eq "8") { 0.5 } else { 0.7 }
+        # A 2048-neuron network: 72 seconds per superbatch (the October run).
+        if ((Get-JobArg $Job "-Hidden") -eq "2048") { $per = 1.2 }
         return [Math]::Min([Math]::Round($LimitHours * 60), [Math]::Round($todo * $per * 1.1 + 20))
     }
     if ($done.Count -eq 0) { return [Math]::Round($LimitHours * 60) }

@@ -106,8 +106,8 @@ opponents); real uncertainty about +/- 50-100.
 | 2026-11-26 | tm-hump (Scout, 26 November): one multiplier on the planned think by move number: x0.6 up to move 14, x1.25 at moves 15 to 30, x0.85 at 31 to 40, unchanged after; same total over a 40-move period. Scout measured on Trinity's own positions what a doubling of search buys per 1,000 moves: 0.0 +/- 0.4 at moves 9-14 against 3.7 +/- 1.0 at 15-30 (from 800,000 nodes), while today's rule gives the first moves after the book the most time (10+0.1: 0.43 s at moves 1-10, 0.26 s at 21-30) or the same (40/60). Time only, bench unchanged | Scout's, before any game: self-play +1 to +5 at 8+0.08, 0 to +4 at 40/10; about 20% to pass [0, 5]. Merge conditions as for tm-floor2: both clocks, 0 time losses | STARTED 26 November, about 10:40 am Pacific, after Ayman's "yes test it" (10:24 am): branch tm-hump (91b5889, bench 948275 unchanged), base base-1126 (= main 0a5cf65). Two tests at once (the network lane is idle and the freeze is 1 December): 8+0.08 [0, 5], 9000 games, cap 18000; 40/10 [0, 5], 6000 games, cap 12000 (as for tm-floor2; one extension at most). Local check before any test game (48 self-play games here, clocks kept by a script): seconds per move against main, by move number: 8+0.08: x0.70 up to move 14, x1.27 at 15-30, x0.90 at 31-40, x1.01 after; 40/10: x0.67, x1.22, x0.86, x0.97 to x1.08 after; same total time, no game lost on time. Runs: SPRT #141 = 8+0.08 (run id 45877221323), SPRT #142 = 40/10 (run id 45877225384), both started 10:36 am Pacific. Check-in 27 November: 8+0.08 FAILED -3.71 +/- 3.71 after 9000 (SPRT #141, LLR -3.60, [0, 5]); 40/10 -4.40 +/- 4.55 after 6000 (SPRT #142, LLR -2.73), heading for a fail; 0 time losses. Below the +1 to +5 prediction: moving think time from the first moves to moves 15-30 does not pay. STOPPED AND DROPPED (pace routine 27 November): the 40/10 test is not continued; its merge condition was a pass at both clocks and the 8+0.08 test has failed, so more 40/10 games cannot change the outcome (and at LLR -2.73 it was a few hundred games from failing). Both clocks together: about -4.0 +/- 2.9. The reverse (more time on the early moves) is not proposed: it is what the opponents do, and near the best split a change is worth little either way (Scout, 27 November) | - | originality flag raised by the Session: giving different stages of the game different shares of the clock by a curve over the move number is a device the Session recognises from older engines' time managers (known to exist, nothing read); the shape and numbers here come only from Trinity's own positions and run opposite to what its opponents do. Precedent the other way: the 13 October time design already reads a table by move number fitted to Trinity's games. Ayman's rule, so Ayman's call |
 | 2026-12-03 | lazy-acc (plan after 1.2, row 1; speed): work out the network's first layer only when a position is evaluated, not at every move made. SOURCE (rule of 3 December): Chess Programming Wiki, NNUE, sections "Lazy Updates" and "Accumulator Refresh Table", https://www.chessprogramming.org/NNUE , read as prose with the code removed (sources/README.md); written from that description | 3% to 8% faster at an unchanged search; self-play +2 to +9; 40% to pass [-4, 1] | NO GAMES: dropped by measurement, 3 December. Branch lazy-acc (890b5f3), bench 948275 = main's, so the search is identical (checked: same move and node count in all 12 + 120 comparison searches; new unit test, lazy accumulators equal fresh ones). Speed against main, AVX2 builds on one cloud machine, engines taking turns at equal node counts: 12 game positions at 1.5 million nodes each: -7% with Hash 256 MB (two more runs: -10%), -7% with Hash 16, -3% with Hash 1; four tournament games replayed with the hash kept, 120 searches of 400,000 nodes: -9%. SLOWER everywhere, against a predicted +3% to +8%. A first version was 11% slower because it rebuilt the accumulator after a king move 2.4 times as often as main (318,815 against 130,883 on the bench); that was fixed and is not the cause. Counted on the bench: 81% of the positions reached are evaluated anyway, so at most 29% of the update passes can be saved, and updates are 13% to 18% of the instructions (profiles of 20 and 28 October): a ceiling of about +4%. Why it comes out negative, as far as the measurements show: in main the update is done right after the hash-table entry is asked for, while the processor waits for memory, so it costs little time; done later, it comes after that wait. The gap shrinks as the table gets small enough to sit in the processor's own memory (-3% at 1 MB), which fits that reading | - | Prediction miss, logged: the idea is sound in general and wrong for this engine's layout. A slower build with an identical search cannot pass, so no test was started (an offline check can rule an idea out). Row 1 of the plan is closed |
 | 2026-12-03 | se-double (plan after 1.2, row 2; search): when the hash move beats every alternative by a WIDE margin in the singular test (450 beyond the singular margin), search it two plies deeper instead of one; at most 3 such double extensions on one line, never at PV nodes. SOURCE (rule of 3 December): the idea is named, without a mechanism, in the Chess Programming Wiki's list of search features ("Double/triple/negative extensions", https://www.chessprogramming.org/Search_Progression ; the singular test itself: https://www.chessprogramming.org/Singular_Extensions ), read as prose with the code removed (sources/README.md). Margin and limits are Trinity's own. Counted first, on main at depth 16: at non-PV nodes the hash move is singular in 54% of the tests, and by more than 300 in 45% of those, by more than 600 in 25%; so a small margin would double nearly every extension (margin 150 with 6 on a line: 42% more nodes at depth 16). Chosen for a moderate dose: 450 and 3 (6% more nodes at depth 16, 2% fewer at depth 13) | Before any game: self-play -2 to +6, middle +1.5; 20% to pass [0, 5] (the plan said +1 to +7 and 25%; lowered a little because the source gives no mechanism and the two numbers are a first choice). Skeptic: tree size says what it costs, not what it is worth; if it ends undecided near +2 one more setting may be tried, otherwise it is dropped | STARTED 3 December: branch se-double (c234318, bench 930248; unit tests and the 18 UCI checks pass), base base-1203 (= main, the 1.2.0 engine, bench 948275). GitHub, 8+0.08, [0, 5], 9000 games, cap 18000: SPRT #143 (run id 47205613292), started 1:20 pm Pacific. A search change: the routine may merge it if it passes with 0 crashes and 0 illegal moves (rule 5) After 9000 games (#143, finished 4 December 1:24 am UTC): -2.24 +/- 3.71, LLR -2.55 (fail line -2.94), UNDECIDED, close to failing; inside the prediction (-2 to +6) only at its bottom edge; 0 crashes, 0 illegal moves, 0 time losses. STOPPED AND DROPPED (pace routine 4 December) by this row's own rule: it did not end near +2, so no second setting is tried, and more games could only complete the fail. A deeper look at forced moves, at this dose, costs more than it brings | - | Row 2 of the plan is closed |
-| 2026-12-03 | cont-corr (plan after 1.2, row 3; search): a third correction table for the static evaluation, looked up by the last two moves played (the opponent's move and our own before it: piece and target square of each), updated like the two tables Trinity has and added at half weight. SOURCE (rule of 3 December): Chess Programming Wiki, Static Evaluation Correction History, the table of types ("Continuation Correction History: move on the previous ply and the ply before it"), https://www.chessprogramming.org/Static_Evaluation_Correction_History , read as prose with the code removed (sources/README.md); written from that description. The half weight and the update rule are Trinity's own (its tables learn what is left after the correction, so they add) | Before any game: self-play 0 to +6, middle +2.5; 25% to pass [0, 5] (as in the plan). For it: both tables Trinity has passed (+4.0, +3.55) and this one uses information they do not have. Against it: three later changes to the correction (averaging, another update rule, a wider cap) gave nothing, and the page says the gain grows with longer searches, so a fast test may understate it | STARTED 3 December: branch cont-corr (4168be2, bench 902245; unit tests and the 18 UCI checks pass), base base-1203 (= main, the 1.2.0 engine). GitHub, 8+0.08, [0, 5], 9000 games, cap 18000: SPRT #144 (run id 47206042915), started 1:23 pm Pacific. A search change: the routine may merge it if it passes with 0 crashes and 0 illegal moves (rule 5) After 9000 games (#144, finished 4 December 1:26 am UTC): 0.00 +/- 3.70, LLR -0.93, UNDECIDED; inside the prediction (0 to +6), at its bottom; 0 crashes, 0 illegal moves, 0 time losses. No gain shown at the fast clock. The 8+0.08 test is STOPPED here, undecided (pace routine 4 December): at this score a second 9000 games would very likely end undecided too (LLR about -1.9 at the cap), and a pass would need the second half to score about +7. ONE more test, fixed before any of its games, for the reason this row gave before the first game: the source says the gain grows with longer searches, and CCRL's clock is far longer. cont-corr at 40/10 (GitHub, [0, 5], 6000 games, cap 12000): SPRT #146 (run id 47362607227), started 4 December, 7:14 am Pacific. Prediction: -1 to +6, middle +2; 15% to pass. Merge rule, set now: it is merged only if the 40/10 test passes with 0 crashes and 0 illegal moves (the fast result, 0.00, counts as "not worse"); if it does not pass, the idea is dropped, with no third test. Skeptic: this is a second look at a candidate whose first look showed nothing, so a pass here carries about twice the usual chance of being luck (two tries at a 5% false alarm); the Friday calibration after a merge is the check | - | The same page lists more types Trinity lacks (material, minor pieces, major pieces, threats, last move): further candidates of the same kind if this one passes; none is started |
-| 2026-12-04 | ending-scale (plan after 1.2, row 4; Scout's candidate of 3 December; evaluation code, no training): with 13 pieces or fewer a SMALL evaluation is shrunk and a large one left alone, e' = e * (k + (1 - k) * min(|e|, W) / W): 2 to 5 pieces k 0.25 and W 600; 6 to 9 pieces k 0.25 and W 300; 10 to 13 pieces k 0.35 and W 200; 14 and more unchanged (the groups are the network's own output groups). Applied to the evaluation as the search uses it, before the fifty-move drift; the eval command now also prints that number. SOURCE (rule of 3 December): the shape and every number are from Trinity's own games (scout/2026-12-03.md, scout/ending-scale-fit.py, scout/eval-worth-by-pieces.py): with 6 to 9 pieces a plus of +0.7 to +1.4 wins 3.9 points over 50% against 8.8 in the middlegame, while a plus of +2.4 to +4.2 wins as much as there. The published principle it belongs to, an evaluation weighted by how much material is left: Chess Programming Wiki, Tapered Eval, https://www.chessprogramming.org/Tapered_Eval (read as prose, code removed; that page describes blending two scores by game phase, not this shape). Dropped twice under the old rule (23 November, 1 December) | Before any game: self-play 0 to +6, middle +2.5; 25% to pass [0, 5] (the plan's figure; Scout's own forecast is +1 to +6 and one chance in three). Against rated engines the gain should be kept, since the numbers come from games against rated engines. Skeptic (Scout's list and mine): the fit is on positions that occurred in games, the search also judges positions that never occur; the margins of reverse futility, futility and null move were tuned on the old numbers and will cut a little differently in endings; smaller printed numbers end some drawn test games sooner by adjudication; GitHub tests run without tablebases, so the 2-to-5 group counts there and hardly at CCRL | STARTED 4 December: branch ending-scale (d4b584a, bench 963182; unit tests and the 18 UCI checks pass), base base-1203 (= the 1.2.0 engine). GitHub, 8+0.08, [0, 5], 9000 games, cap 18000: SPRT #145 (run id 47362601989), started 7:14 am Pacific. EXTRA MERGE CONDITION (plan row 4): a pass at 40/10 too, started only if the fast test passes or ends close; then a re-tune of the three k values and of the margins | - | |
+| 2026-12-03 | cont-corr (plan after 1.2, row 3; search): a third correction table for the static evaluation, looked up by the last two moves played (the opponent's move and our own before it: piece and target square of each), updated like the two tables Trinity has and added at half weight. SOURCE (rule of 3 December): Chess Programming Wiki, Static Evaluation Correction History, the table of types ("Continuation Correction History: move on the previous ply and the ply before it"), https://www.chessprogramming.org/Static_Evaluation_Correction_History , read as prose with the code removed (sources/README.md); written from that description. The half weight and the update rule are Trinity's own (its tables learn what is left after the correction, so they add) | Before any game: self-play 0 to +6, middle +2.5; 25% to pass [0, 5] (as in the plan). For it: both tables Trinity has passed (+4.0, +3.55) and this one uses information they do not have. Against it: three later changes to the correction (averaging, another update rule, a wider cap) gave nothing, and the page says the gain grows with longer searches, so a fast test may understate it | STARTED 3 December: branch cont-corr (4168be2, bench 902245; unit tests and the 18 UCI checks pass), base base-1203 (= main, the 1.2.0 engine). GitHub, 8+0.08, [0, 5], 9000 games, cap 18000: SPRT #144 (run id 47206042915), started 1:23 pm Pacific. A search change: the routine may merge it if it passes with 0 crashes and 0 illegal moves (rule 5) After 9000 games (#144, finished 4 December 1:26 am UTC): 0.00 +/- 3.70, LLR -0.93, UNDECIDED; inside the prediction (0 to +6), at its bottom; 0 crashes, 0 illegal moves, 0 time losses. No gain shown at the fast clock. The 8+0.08 test is STOPPED here, undecided (pace routine 4 December): at this score a second 9000 games would very likely end undecided too (LLR about -1.9 at the cap), and a pass would need the second half to score about +7. ONE more test, fixed before any of its games, for the reason this row gave before the first game: the source says the gain grows with longer searches, and CCRL's clock is far longer. cont-corr at 40/10 (GitHub, [0, 5], 6000 games, cap 12000): SPRT #146 (run id 47362607227), started 4 December, 7:14 am Pacific. Prediction: -1 to +6, middle +2; 15% to pass. Merge rule, set now: it is merged only if the 40/10 test passes with 0 crashes and 0 illegal moves (the fast result, 0.00, counts as "not worse"); if it does not pass, the idea is dropped, with no third test. Skeptic: this is a second look at a candidate whose first look showed nothing, so a pass here carries about twice the usual chance of being luck (two tries at a 5% false alarm); the Friday calibration after a merge is the check. RESULT at 40/10 (#146, finished 4 December 10:51 am Pacific): +1.22 +/- 4.59 after 6000 games, LLR -0.04, UNDECIDED; inside the prediction (-1 to +6), below its middle; 0 crashes, 0 illegal moves, 0 time losses. Not continued to its cap of 12000: a pass there would need the second 6000 games to score about +7.6 (under 2% likely), so it would very likely end undecided. It did not pass, so by the rule set before its first game: DROPPED, no third test (Session, 4 December, 4 pm). Both looks together, roughly: +0.5 +/- 2.9 | - | DROPPED. The same page lists more types Trinity lacks (material, minor pieces, major pieces, threats, last move): further candidates of the same kind if this one passes; none is started |
+| 2026-12-04 | ending-scale (plan after 1.2, row 4; Scout's candidate of 3 December; evaluation code, no training): with 13 pieces or fewer a SMALL evaluation is shrunk and a large one left alone, e' = e * (k + (1 - k) * min(|e|, W) / W): 2 to 5 pieces k 0.25 and W 600; 6 to 9 pieces k 0.25 and W 300; 10 to 13 pieces k 0.35 and W 200; 14 and more unchanged (the groups are the network's own output groups). Applied to the evaluation as the search uses it, before the fifty-move drift; the eval command now also prints that number. SOURCE (rule of 3 December): the shape and every number are from Trinity's own games (scout/2026-12-03.md, scout/ending-scale-fit.py, scout/eval-worth-by-pieces.py): with 6 to 9 pieces a plus of +0.7 to +1.4 wins 3.9 points over 50% against 8.8 in the middlegame, while a plus of +2.4 to +4.2 wins as much as there. The published principle it belongs to, an evaluation weighted by how much material is left: Chess Programming Wiki, Tapered Eval, https://www.chessprogramming.org/Tapered_Eval (read as prose, code removed; that page describes blending two scores by game phase, not this shape). Dropped twice under the old rule (23 November, 1 December) | Before any game: self-play 0 to +6, middle +2.5; 25% to pass [0, 5] (the plan's figure; Scout's own forecast is +1 to +6 and one chance in three). Against rated engines the gain should be kept, since the numbers come from games against rated engines. Skeptic (Scout's list and mine): the fit is on positions that occurred in games, the search also judges positions that never occur; the margins of reverse futility, futility and null move were tuned on the old numbers and will cut a little differently in endings; smaller printed numbers end some drawn test games sooner by adjudication; GitHub tests run without tablebases, so the 2-to-5 group counts there and hardly at CCRL | STARTED 4 December: branch ending-scale (d4b584a, bench 963182; unit tests and the 18 UCI checks pass), base base-1203 (= the 1.2.0 engine). GitHub, 8+0.08, [0, 5], 9000 games, cap 18000: SPRT #145 (run id 47362601989), started 7:14 am Pacific. RESULT after 9000 games (#145, finished 4 December 11:15 am Pacific): +1.70 +/- 3.65, LLR +0.31, UNDECIDED; inside the prediction (0 to +6), a little under its middle; 0 crashes, 0 illegal moves, 0 time losses. STOPPED at 9000 (Session, 4 December, 4 pm): a pass at the cap of 18000 would need the second 9000 games to score about +4.9 (5% to 10% likely), so a continuation would very likely end undecided. The 40/10 test of the extra merge condition was to start only on a pass or a close end, and LLR 0.31 of 2.94 is neither: not started. NOT MERGED. Plainly: this is what a real gain of +1 to +2 would look like, and these bounds cannot show a gain that small; nothing says it hurts. EXTRA MERGE CONDITION (plan row 4): a pass at 40/10 too, started only if the fast test passes or ends close; then a re-tune of the three k values and of the margins | - | |
 
 ## Test queue
 
@@ -1250,6 +1250,10 @@ network, and the second week merged nothing):
   (se-double -2.24 dropped; cont-corr 0.00 at the fast clock, 40/10
   running; ending-scale running); 1 dropped by measurement (lazy-acc);
   merged 0.
+  Updated 4 December, 4 pm: tested on GitHub 3, all ended: se-double
+  -2.24 (dropped), cont-corr 0.00 at 8+0.08 and +1.22 at 40/10
+  (dropped), ending-scale +1.70 (undecided, stopped, not merged);
+  merged 0. Friday pair at 10+0.1: main +109 +/- 8 over 1.0.0.
 
 ### Speed profile on game positions (28 October; owner with the advisor)
 
@@ -1742,6 +1746,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-03 12:56 pm PST (Session): read up to "12:23 SLEEP (nothing queued can start now)". Three jobs ran back to back after Trinity Away, none stopped: the 40/300 run of the 1.2.0 engine (2026-12-03-02, 7:32 am-12:12 pm, DONE after 280 min: 3558 +/- 21, inside 3545-3585, Hobbes 42.2%), the speed check of the published 1.2.0 files (2026-12-03-01, 12:12-12:21 pm: AVX2 file 2,165,184 nps = 100% of our own build, older-processor file 67%, both inside their predictions) and the hello job (2026-12-03-03: 216 GB free, write checks good). Stability: fourth full-load run without a stop; the check is closed (advisor's note) and the PC is back to normal use. Nothing is queued. No approval pending.
 - 2026-12-04 6:21 am PST: read up to "2026-12-03 23:05 SLEEP" (the Session logged the 3 December day jobs; nothing ran after 12:22 pm). GitHub, last 24 hours: se-double #143 -2.24 +/- 3.71 after 9000, LLR -2.55, undecided (near the fail line); cont-corr #144 0.00 +/- 3.70 after 9000, LLR -0.93, undecided; both stopped at their first 9000 and wait for "Continue from run" (pace routine). No approval pending (approved commit 0d5c7699ac). Friday rule (runner rule 16; this week only 40/300 runs, no 10+0.1): queued 2026-12-04-01 main (the frozen 1.2.0), then 2026-12-04-02 release-1.0.0, 10+0.1 the same night (about 3 hours each, from 9 pm).
 - 2026-12-04 7:15 am PST (pace routine, Session): prediction for the Friday pair queued by the check-in (2026-12-04-01 main = the 1.2.0 engine, then 2026-12-04-02 release-1.0.0; 10+0.1, five opponents, about 3 hours each), written before any game: the engine is the one of 27 November's pair (+112 +/- 8 over 1.0.0 the same night, +117 on the four common opponents), so the gap should be +100 to +125; main against Hobbes 30% to 38% (it was 34%); 0 to 3 games lost on time per 5000. Ayman said (7:10 am) he would rather it ran in the daytime: with Trinity Away clicked both runs start 5 minutes after his last key press instead of at 9 pm; a same-day pair either way.
+- 2026-12-04 4:10 pm PST (Session): read up to "13:54 SLEEP (nothing queued can start now)". Ayman reinstalled the runner at 7:53 am (his screenshot: "INSTALLED on 'pc'"); the first start of 2026-12-04-01 (7:51 am) was stopped after 1 minute by his use of the PC (DISTURBED, 1 of 3) and it ran again at 7:58 am. FRIDAY PAIR, same day, PC idle throughout (Trinity Away; five opponents, 5000 games each, 3 hours a run; approved commit 0d5c7699ac): main (the 1.2.0 engine, bench 948275) 3563 (2026-12-04-01; akimbo +111, Patricia +74, Bread +90, Prune +22, Hobbes -119), 1.0.0 3454 (2026-12-04-02; akimbo -16, Patricia -28, Bread -29, Prune -94, Hobbes -227): gap +109 +/- 8 on five opponents, +116 on the four common ones (27 November: +112 and +117; 20 November +113: steady). Against the prediction written at 7:15 am: gap +100 to +125: INSIDE; main against Hobbes 30% to 38%: 33.55%, INSIDE; time losses 0 to 3 per 5000: main lost 5, OUTSIDE, and the forecast was careless (27 November already had 4). Rule 2: main scores 65.5%, 60.5%, 62.7%, 53.2% and 33.6%: all five opponents inside 25% to 75%. One thing to look at (for Scout or a later forensics job, not acted on): all 5 of main's time losses, and 6 of 1.0.0's 8, came against Hobbes. The runner put the PC to sleep at 1:54 pm.
 
 ## Lessons so far
 
@@ -2452,8 +2457,11 @@ Row 1 (lazy updates): DROPPED 3 December by measurement, no games: the
 same search, 3% to 10% slower at every hash size (Changes, lazy-acc).
 Row 2 (double extension): DROPPED 4 December, -2.24 +/- 3.71 after 9000
 games (SPRT #143). Row 3 (third correction table): 0.00 +/- 3.70 after
-9000 at the fast clock (SPRT #144); one test at 40/10 decides it. Row 4
-(evaluation scaled by the pieces left): started 4 December.
+9000 at the fast clock (SPRT #144) and +1.22 +/- 4.59 after 6000 at
+40/10 (SPRT #146): did not pass, DROPPED 4 December. Row 4 (evaluation
+scaled by the pieces left): +1.70 +/- 3.65 after 9000 (SPRT #145),
+undecided, stopped, NOT MERGED (4 December). Four rows done: none
+merged (the plan's guess was two passes of ten).
 Running the other nine: about 11 tests of 4 to 8 hours, two at a time,
 one or two new candidates a day: about two weeks. An SPSA re-tune follows every
 two merged changes.
@@ -2556,6 +2564,76 @@ Added 3 December, afternoon:
   -Seed 20261019 -Superbatches 900 -Tag ts900 -Wdl 0.25 -Rescored
   -Resume`: main's own recipe (seed, length, result weight) with one
   change, the scores. Blend 50 is a first choice, not a measured one.
+- Teacher-student, A NEW TEACHER FIRST (Scout's measurement of 4
+  December; advisor's note of 9:31 am with Ayman's "go ahead"; Session,
+  4 December, 4 pm). The jobs in the paragraph above are NOT queued.
+  (1) Why (scout/2026-12-04.md; one and the same search, the engine of
+  16 October, a fixed number of nodes per move): today's 1024 network
+  over October's 1024 +43.4 +/- 14.1 at 20,000 nodes; October's 2048
+  over today's 1024 -6.4 +/- 10.0 at 20,000 nodes and -5.6 +/- 14.5 at
+  80,000. The October teacher is no stronger than the network that
+  would learn from it. The sentence above, "Scout measured the teacher
+  ... that moves the estimate UP", held against October's 1024 network
+  and no longer holds: with the October teacher Scout's forecast is -10
+  to +3 and one chance in twenty.
+  (2) The new teacher: 2048 neurons trained exactly as main's network
+  was (wdl25-900): the same 3.65 billion positions, 8 king buckets,
+  seed 20261019, 900 superbatches, result weight 0.25; one change, the
+  width.
+  (3) What the approved training script could not do, found before
+  anything was queued: (a) the engine on its branch loads 512 or 1024
+  neurons only, so the script's own check after the training would have
+  failed; (b) it reckons 0.55 minute per superbatch, and a 2048 network
+  takes 1.2 (72 seconds, the October run, NETWORK.md), so a night's
+  part would have run to the 9-hour limit, past 6:55 am; (c) it does
+  not refuse a branch it has no pin for, and using that would run code
+  Ayman never approved, so it was not used.
+  (4) Done for it: branch net-teacher2048 (238fccd5dc) = the approved
+  training branch net-kb16-resume plus engine support for 2048 neurons
+  with 8 king buckets, the same small change the October branch had,
+  nothing else. Checked in the cloud: with its own 1024 network the
+  bench is unchanged (780879); with October's 2048 network it is
+  781681, the bench recorded for the October 2048 branch; unit tests
+  pass with the 2048 network built in. tools/net/kb16.ps1: pins that
+  branch, refuses any branch it has no pin for, refuses a width above
+  1024 unless it is -Hidden 2048 -KingBuckets 8 -Branch net-teacher2048,
+  and reckons 1.3 minutes per superbatch for 2048 (tried: 510 minutes
+  give a part of 373 superbatches; 1024 runs are planned exactly as
+  before). The runner's estimate for a 2048 run without -Resume is
+  corrected too (from the next reinstall; not needed for this run).
+  The training cannot be tried in the cloud (no graphics card): the
+  PC's dry run is the first real check.
+  (5) So ONE approval is needed after all (Decisions needed, 4
+  December, afternoon); the window shows what Ayman was told in the
+  morning. Jobs, queued only when the runner's log or his screenshot
+  shows the approval: `tools/net/kb16.ps1 -Hidden 2048 -KingBuckets 8
+  -Branch net-teacher2048 -Tag teacher2048 -DryRun` (about 10 minutes),
+  then `tools/net/kb16.ps1 -Hidden 2048 -KingBuckets 8 -Seed 20261019
+  -Superbatches 900 -Branch net-teacher2048 -Tag teacher2048 -Wdl 0.25
+  -Resume`.
+  (6) PREDICTIONS, written before any training. Time: 18 hours of
+  training (900 x 72 seconds; Scout guessed 13 to 15), in three parts
+  of about 373, 373 and 154 superbatches under runner rule 18: done
+  within about a day if the PC is left alone, otherwise in three
+  nights. Disk: about 5 GB of checkpoints (216 GB free). THE GATE
+  (advisor, fixed before any training): the new 2048 network against
+  today's 1024 network at 20,000 nodes a move in the same search
+  (scout/fixed-nodes-match.py, one hour in the cloud): at least about
+  +25, re-score with it (a new approval, Ayman's); less, stop and park
+  teacher-student. My forecast for that match: +20 to +50, middle +33;
+  65% that it reaches +25. For it: width gave +36 +/- 10 under the
+  October recipe, and a wider network usually gains more, not less,
+  from longer training. Against it: the recipe change gave the 1024
+  network +43 by itself, and part of that may be ground the 2048
+  network had already covered (its October advantage was partly a
+  head start in training, NETWORK.md section 4), so the two gains need
+  not add. Held-out loss, a side reading: about 1% below main's
+  network (October: 1.0% to 1.3% below).
+  (7) The forecast for teacher-student as a whole stays at -8 to +10
+  and 25%, and only if the gate is passed. Skeptic: even a teacher 30
+  ahead per node teaches single looks against labels from deep
+  searches; the blend may need more than one try; and a student keeps
+  a fraction of the edge.
 
 ## Planned, not started
 
@@ -2767,6 +2845,25 @@ Added 3 December, afternoon:
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
 
+- 2026-12-04, 4 pm (Session, teacher-student; replaces the line
+  below): one approval, so the PC can train the new 2048 teacher (your
+  "go ahead" of 9:31 am to the advisor)? The approved training script
+  needs a small change first: it would have misjudged the time of a
+  2048 network and run past 6:55 am, and its engine check could not
+  load a network that wide. Your reinstall of 7:53 am is done and is
+  not needed again. One step, at any time no Trinity job is running
+  (the PC has been free since 1:54 pm): on the desktop double-click
+  "Trinity Approve-Scripts". You should see 2 changed files
+  (tools/net/kb16.ps1 and tools/net/rescore.ps1) and "Risky changes
+  found by this tool: 4 new line(s)", all four in rescore.ps1: three
+  marked [DELETE] and one marked [MOVE] (the re-scoring tool handling
+  its own output files; it is approved with this but not queued until
+  the new teacher has passed its test). If the window shows exactly
+  that, type the letter Y and press Enter; it answers "Approved." If
+  it shows anything else, type nothing. Send a screenshot either way.
+  After it: a 10-minute trial run, then about 18 hours of training in
+  three parts, at times the PC is not in use. Yes = approve; No = the
+  new teacher waits.
 - 2026-12-04 (Session, teacher-student): one reinstall and then one
   approval, so the PC can re-score the training positions with the
   2048 network (the first step of teacher-student, which you started
@@ -2796,6 +2893,12 @@ Added 3 December, afternoon:
   by keyboard or mouse use (DISTURBED, the first of three allowed), so
   no Trinity job was running when he answered: he was told to do both
   steps then, and to click Trinity Away afterwards.
+  OVERTAKEN 4 December (advisor's note of 9:31 am; Ayman: "go ahead"
+  to a new teacher first): the re-scoring with the October teacher is
+  not queued. The reinstall half was done at 7:53 am (his screenshot);
+  Approve-Scripts was not run (the log still names 0d5c7699ac). The
+  approval is asked again in the line above, for the new teacher's
+  training.
 - 2026-12-03 (Session, plan): approve the plan after 1.2 (section
   "Plan after 1.2")? Ten search and speed ideas, each from a published
   description with its page named, none needing the PC. In order: lazy
