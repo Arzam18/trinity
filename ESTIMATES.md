@@ -2887,6 +2887,10 @@ Added 3 December, afternoon:
   advisor) and queued 2026-12-04-03 (hello, to show the approved
   commit in the log), -04 (the trial run) and -05 (the training).
   Closed once a STARTED line names 4f5cc6678f (runner rule 10).
+  CLOSED 4 December 6:10 pm: the log's line "18:10 STARTED
+  2026-12-04-03: runner/jobs/hello.ps1 (approved commit 4f5cc6678f)"
+  shows the approval. Ayman clicked Trinity Away at about 6:09 pm, so
+  the trial run and the training start 5 minutes after his last use.
 - 2026-12-04 (Session, teacher-student): one reinstall and then one
   approval, so the PC can re-score the training positions with the
   2048 network (the first step of teacher-student, which you started
