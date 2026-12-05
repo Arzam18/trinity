@@ -412,3 +412,12 @@ Rounds 55-57 (games 434, 441, 450): three draws, so 26.5/57; this agrees
 with the round-54 table (25.0 + 1.5). Still missing: rounds 58-60
 (games 459, 468, 477) and Graham's final table after round 60 (the
 thread has 12 posts; the paste ends with the round-54 post).
+
+## FINAL (Graham's post of 3 December, pasted by Ayman 5 December)
+PZChessBot 40.5, Crownd 39.0, ZigQueen 39.0, Cinder 38.0, Hobbes 35.5,
+Heimdall 33.0, Ayano 32.0, NGN 30.5, clrsrc 28.5, **Trinity 1.0.0 28.5**,
+Erebus 27.5, StockDory 26.0, Valkand 21.5, NARC Genesys 21.0,
+CeylonDemon 20.0, Ember 19.5. Winner: PZChessBot 8.0.
+Trinity: 28.5/60 (47.5%), tied 9th-10th of 16. Rounds 58-60 (games 459,
+468, 477) gave 2.0 of 3 (individual results not recorded). Complete PGN:
+Graham's zip on kirill-kryukov.com (file id 63994).
