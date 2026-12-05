@@ -389,3 +389,26 @@ it about 70th-85th; other lists (CEGT etc.) differ. Being entered in
 Graham's events shows Trinity runs reliably (no crashes, time losses or
 protocol faults) and fits the field's strength; it is routine, not an
 award.
+
+## Standings by round (Graham's forum posts, pasted by Ayman 5 December)
+Trinity 1.0.0 (one game per round), from the thread "HobNobbing With
+Royalty" (talkchess.com, t=87001), posts of 24 November to 1 December:
+| After round | Trinity | Place | Leader |
+|---|---|---|---|
+| 6 | 3.5 | tied 5th-9th | ZigQueen 4.5 |
+| 12 | 7.0 | tied 5th-7th | ZigQueen 9.0 |
+| 18 | 9.0 | 9th | ZigQueen 12.5 |
+| 24 | 11.0 | tied 9th-11th | Crownd 16.5 |
+| 30 | 14.5 | 9th | Crownd 20.0 |
+| 36 | 18.0 | 9th | Cinder 24.0 |
+| 42 | 21.0 | 9th | Cinder 28.0 |
+| 48 | 23.5 | 9th | Cinder 32.5 |
+| 54 | 25.0 | 10th | PZChessBot 36.0 |
+After round 54 (1 December, 7:44 pm): PZChessBot 36.0, Cinder 35.5,
+Crownd 35.0, ZigQueen 35.0, Hobbes 32.5, Ayano 29.0, Heimdall 29.0, NGN
+28.0, clrsrc 25.5, Trinity 25.0, StockDory 24.0, Erebus 24.0, NARC
+Genesys 19.5, Valkand 19.0, CeylonDemon 18.0, Ember 17.0.
+Rounds 55-57 (games 434, 441, 450): three draws, so 26.5/57; this agrees
+with the round-54 table (25.0 + 1.5). Still missing: rounds 58-60
+(games 459, 468, 477) and Graham's final table after round 60 (the
+thread has 12 posts; the paste ends with the round-54 post).
