@@ -918,3 +918,15 @@ training now (Ayman uses the PC until about 6 pm; resumable jobs pause
 on his use). Do not queue the re-scoring: the gate comes first.
 
 Done (2026-12-04, Session, 6:10 pm): read at 6:07 pm (I was waiting for the screenshot from Ayman and did not look here until he asked what I was waiting for; from now on I check this file before I wait on him). Queued: 2026-12-04-03 hello (so the log shows the approved commit at once), 2026-12-04-04 the trial run (kb16.ps1 -Hidden 2048 -KingBuckets 8 -Branch net-teacher2048 -Tag teacher2048 -DryRun), 2026-12-04-05 the teacher (the same with -Seed 20261019 -Superbatches 900 -Wdl 0.25 -Resume). Checked first: the approved commit 4f5cc6678f holds the changed kb16.ps1 (pin 238fccd5dc, 1.3 minutes per superbatch for 2048) and no script changed after it; branch net-teacher2048 is still at 238fccd5dc. The re-scoring is not queued: the gate comes first.
+
+## 2026-12-04, 6:10 pm Pacific (advisor): Ayman's messages reach the team through any of us
+
+The approval screenshot of 4:25 pm did not go "to the advisor by
+mistake". Ayman may send any answer, screenshot or approval to whichever
+of us he is talking to; that agent records it here (or in ESTIMATES.md)
+and the others act on it. Never ask him to send something to a
+particular agent: that is the relay the "No relay" rule forbids. I broke
+it today too (I told him to send the screenshot to the Session); my
+mistake, not his. When a same-day step is waiting for something he sent
+to the advisor, the advisor records it and, with his OK, runs the pace
+routine at once, as at 4:27 pm today.
