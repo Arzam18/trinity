@@ -1,0 +1,11 @@
+SPRT test #150, finished 2026-12-05 19:25 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/47535805946 (run id 47535805946)
+SPRT RESULT: NOT DECIDED YET - run it again with 'Continue from run' to add games
+Where: GitHub Actions, 5 of 5 jobs finished
+Test: lmr-ttcap (bench 917993) vs base-1203 (bench 948275), tc 8+0.08, bounds [0, 5]
+Games: 9000, Wins: 2025, Losses: 2030, Draws: 4945, Points: 4497.5 (49.97 %)
+Ptnml(0-2): [40, 1071, 2270, 1092, 27]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: -0.19 +/- 3.73, nElo: -0.37 +/- 7.18
+LLR: -1.07 (-2.94, 2.94) [0.00, 5.00]
