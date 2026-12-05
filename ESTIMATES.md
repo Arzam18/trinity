@@ -1528,6 +1528,28 @@ small: it ends with KB16-Seed2 unless Seed2 passes against main.
 
 ## Calibrations
 
+CCRL, weekly check of 5 December (ccrl/2026-12-05.md; list of 4
+December): "Trinity 1.0.0 64-bit" 3513 +/- 20 after 480 games (45 wins,
+60 losses, 375 draws, 48.4%), rank 82 on the best-versions list (a week
+ago 3517 +/- 20, 438 games, rank 79; the 42 new games were 2 wins, 8
+losses, 32 draws). A move of 4; three weekly lists within 9 of each
+other (3522, 3517, 3513), slipping a little each week. Trinity 1.2.0 is
+NOT on the list yet (published 2 December). Rank 50: 3577 (Minke 7.0.0,
+one core, tied with Velvet 8.1.1 4CPU; last week 3574); rank 45: 3582;
+rank 55: 3569; 16 of the 22 entries at ranks 40-60 are 4CPU entries.
+1.0.0 is 64 below rank 50 (57 last week). Calibration opponents on this
+list: akimbo 3473, Patricia 3489, Bread 3519, Prune 3543, Hobbes 3609
+(the script has 3474, 3488, 3522, 3543, 3612: differences of 0 to 3,
+left as they are).
+GOAL TRACKING (rule 1, an estimate): 1.2.0 = 1.0.0's CCRL rating plus
+its gap over 1.0.0 at the slowest clock measured here (40/300: +49 +/-
+16): 3513 + 49 = about 3562, which is 15 below rank 50 (a week ago 3566
+against 3574, 8 below; by the direct reading of the four 40/300 runs,
+3563 +/- 10, it is 14 below). The line rose by 3 and the anchor fell by
+4. In words: within the noise (about +/- 16 to 25 on this gap) still
+near rank 50, but now more likely a little below it than level; not
+shown above it. The first real reading comes when CCRL lists 1.2.0.
+Next check: Saturday 12 December.
 CCRL, weekly check of 28 November (ccrl/2026-11-28.md; list of 27
 November): "Trinity 1.0.0 64-bit" 3517 +/- 20 after 438 games (43 wins,
 52 losses, 343 draws, 49.0%), rank 79 on the best-versions list (a week
