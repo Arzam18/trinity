@@ -57,3 +57,17 @@ Standings after 21 games (from the live page, pasted by Ayman): Trinity
   said +0.5 to +0.85), level from move 23; queens off after 32.Qxg7+,
   then a long blocked rook-and-bishop ending that neither side could
   break.
+
+## Referee check of game 14 (Trinity - JustBot 0.6.0), advisor, 6 December
+Stockfish 18 (program only, release/get_referee.sh), 1.5 s per position,
+every move from move 9. Answers the "referee candidate" question above:
+no win was missed.
+- Moves 15-28: the referee put White at +0.55 to +0.75 throughout, a real
+  but modest edge from the book; Trinity's own score said +1.0 to +1.4,
+  about twice the referee's (the eval-scale question again).
+- Moves 28-34: the edge leaked away slowly, with no single error: the
+  largest losses were 28.a4 (Kh1 better, 0.10), 29.Kh1 (h5 better, 0.10)
+  and 32.R5f3 (R5f2 better, keeping rooks, 0.14). +0.63 at move 28, +0.23
+  after 32.R5f3, +0.14 once queens came off (33.Qxf3), 0.00 by move 38.
+- JustBot's worst moves cost 0.12 (18...Nb4, 19...Ng4). From move 38 on
+  the referee shows a dead draw to the end.
