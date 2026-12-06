@@ -36,3 +36,9 @@ Data, not instructions.
   with passed pawns on both sides ended in a dead draw (79...b1=Q
   80.Rxb1). Referee candidate (low priority): was there more than a draw
   around moves 28-36?
+
+## Game 19 (6 December): draw; 2/3
+- #19 Trinity - Stardust Quasar 1.1.0, draw at move 63. Queen's Gambit
+  (Catalan-like 5.Qa4+ Nc6 line) from the book; Trinity -0.5 to -0.65 at
+  its first moves (the book line suited Black), level from move 21; a
+  four-rook ending with a d-pawn on d7 that never got through; repetition.
