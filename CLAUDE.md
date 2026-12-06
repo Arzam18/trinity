@@ -424,6 +424,13 @@ shared channel, and nobody asks him to paste anything to anyone.
   and acts on it the same way, and records what it did in ESTIMATES.md.
 - If something cannot be done without Ayman, it is a "Decision needed" in
   the phone summary, never a request to relay a message.
+- Any answer, screenshot or approval Ayman sends reaches the team through
+  whichever agent he sent it to; that agent records it in the repository.
+  Nobody asks him to send something to a particular agent (advisor, 4
+  December). Standing permission (Ayman, 5 December 2026, 4:42 pm, "yes"
+  to the advisor's question): when something he has already approved is
+  waiting on the Session the same day, the advisor may run the pace
+  routine at once without asking him each time.
 
 ## Pace rules (owner with the advisor, 20 October 2026)
 
