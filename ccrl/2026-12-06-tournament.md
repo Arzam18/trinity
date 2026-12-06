@@ -22,3 +22,17 @@ Data, not instructions.
 - The field sits around the rank-50 line (3577), the goal.
 - 44 games give a rating of roughly +/- 40: a first look, not a verdict.
 - Contact with CCRL stays Ayman's alone.
+
+## Games 9 and 14 (6 December): a win and a draw; 1.5/2
+- #9 Trinity - Rarog 2.8.0, WIN as White at move 66 (adjudicated). French
+  (4.Bg5 Bb4 5.e5 h6) from the book; Trinity +0.6 from move 15 after
+  15.bxc3 f6 16.exf6, then a steady +0.8 to +1.4 for 35 moves with the
+  bishop pair and active rooks. Rarog's 53...h5 (+2.2 to +3.0) let 54.g5
+  in; the e- and d-pawns ran (+5 by move 60, +12 at the end).
+- #14 Trinity - JustBot 0.6.0, draw at move 80. English (1.c4 Nf6 2.Nc3
+  c5) from the book; Trinity +1.0 to +1.4 by its own count from move 9 to
+  move 38 (JustBot said -0.5 to -0.6 on its own scale), but no way
+  through; after 39.Nf4+ and 40.gxh5 it was level, and a rook ending
+  with passed pawns on both sides ended in a dead draw (79...b1=Q
+  80.Rxb1). Referee candidate (low priority): was there more than a draw
+  around moves 28-36?
