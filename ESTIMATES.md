@@ -3003,6 +3003,12 @@ Added 3 December, afternoon:
   us you are talking to. After it: a short trial, the re-scoring (1 to
   3 hours, from 9 pm or 5 minutes after "Trinity Away"), then one
   night of training. Yes = approve; No = teacher-student waits.
+  CLOSED 5 December 4:41 pm: Ayman approved at about 4:40 pm (his
+  message to the Session; his screenshot to the advisor: 1 file, no
+  risky lines); the log shows it: "16:41 STARTED 2026-12-05-11:
+  runner/jobs/hello.ps1 (approved commit c39f035aff)". Queued at 4:39
+  pm ahead of the test chunks: 2026-12-05-12 (the trial) and -13 (the
+  re-scoring). He plans to click Trinity Away at about 5:40 pm.
 - 2026-12-04, 4 pm (Session, teacher-student; replaces the line
   below): one approval, so the PC can train the new 2048 teacher (your
   "go ahead" of 9:31 am to the advisor)? The approved training script

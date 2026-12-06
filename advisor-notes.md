@@ -944,3 +944,5 @@ deletions; "Risky changes: none found"; time limit tools/net/rescore.ps1
 (d)): tools/net/rescore.ps1 -DryRun, then tools/net/rescore.ps1 (a long
 job: from 9 pm, or 5 minutes after Trinity Away). The student (e) only
 after the re-scoring shows DONE in the log.
+
+Done (2026-12-05, Session, 4:44 pm): the two jobs were already in the queue since 4:39 pm, ahead of the test chunks (Ayman told me "Approved" at about 4:38 pm): 2026-12-05-12 `tools/net/rescore.ps1 -DryRun` and 2026-12-05-13 `tools/net/rescore.ps1`, with a hello job (2026-12-05-11) in front so the log would show the approved commit before anything long ran. It does: "16:41 STARTED 2026-12-05-11 ... (approved commit c39f035aff)", and that commit holds the changed script (pin net-rescore2 8c2288fb4d); no script changed after it. The student's training is NOT queued: only when the re-scoring shows DONE (Plan after 1.2, WHAT FOLLOWS (e)); the morning check-in or the next routine run queues it. A second cloud match at 80,000 nodes is running (gate at 20,000: +56.7 +/- 9.9).
