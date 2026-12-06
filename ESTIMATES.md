@@ -232,7 +232,7 @@ network, and the second week merged nothing):
   dropped. combo-1205 (#149): +1.93 +/- 3.74 after 9000, undecided:
   continued at once as planned (#151, to 18000 of its cap of 36000).
   One search test running; rows 7, 8 and 10 of the plan are left.
-  5 pm: row 8 (staged move generation) dropped by measurement (its
+  4:55 pm: row 8 (staged move generation) dropped by measurement (its
   ceiling is about 1% of speed); rows 7 and 10 are left.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
