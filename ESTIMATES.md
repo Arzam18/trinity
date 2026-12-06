@@ -2716,6 +2716,23 @@ Added 3 December, afternoon:
   head start in training, NETWORK.md section 4), so the two gains need
   not add. Held-out loss, a side reading: about 1% below main's
   network (October: 1.0% to 1.3% below).
+  RESULT of the training (5 December): DONE at 4:03 pm Pacific (job
+  2026-12-04-05, four parts: 373, 256 and 45 superbatches overnight,
+  the last 226 from 11:37 am to 4:03 pm; every part ended in time and
+  none was lost). Time: 68 to 72 seconds a superbatch (predicted 72),
+  about 17.5 hours of training in all (predicted 18). The network:
+  trinity-results nets/net-teacher2048-20261204-1819.nnue (25,235,520
+  bytes, the right size); bench on the PC 725267, and the same file
+  built into the branch's engine here gives 725267 too. Running
+  training loss at the end 0.009163.
+  THE GATE, started 5 December 4:06 pm in the cloud (Session): engine A
+  = branch net-teacher2048 (238fccd, October's search) with the new
+  2048 network; engine B = the same engine with today's 1024 network
+  as a file (checked as Scout asked: its eval command gives main's raw
+  numbers, 35, 46, 20 and 62 on four positions; bench 873804). 20,000
+  nodes a move each, 1200 openings played twice (2400 games), seed 11,
+  scout/fixed-nodes-match.py. Forecasts written before it: Session +20
+  to +50 and 65% to reach +25; Scout +15 to +45 and six in ten.
   (7) The forecast for teacher-student as a whole stays at -8 to +10
   and 25%, and only if the gate is passed. Skeptic: even a teacher 30
   ahead per node teaches single looks against labels from deep
