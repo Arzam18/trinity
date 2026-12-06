@@ -50,3 +50,10 @@ Data, not instructions.
   after 42...Rxd4 43.Rxb7 and Trinity drew by perpetual check (Qf7+/Qf8+).
 Standings after 21 games (from the live page, pasted by Ayman): Trinity
 2.5/4, Igel 2.5/4, Pacer-Zero 2/3, JustBot, Heimdall, Arasan 2/4.
+
+## Game 26 (6 December): draw as Black vs Arasan; 3/5
+- #26 Arasan 26.1 - Trinity, draw at move 61. French (4.Bg5 dxe4) from
+  the book; Trinity about -0.3 to -0.45 for the first 18 moves (Arasan
+  said +0.5 to +0.85), level from move 23; queens off after 32.Qxg7+,
+  then a long blocked rook-and-bishop ending that neither side could
+  break.
