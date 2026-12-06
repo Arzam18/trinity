@@ -2719,13 +2719,15 @@ Added 3 December, afternoon:
   RESULT of the training (5 December): DONE at 4:03 pm Pacific (job
   2026-12-04-05, four parts: 373, 256 and 45 superbatches overnight,
   the last 226 from 11:37 am to 4:03 pm; every part ended in time and
-  none was lost). Time: 68 to 72 seconds a superbatch (predicted 72),
-  about 17.5 hours of training in all (predicted 18). The network:
+  none was lost). Time: the four parts took 371, 274, 52 and 267
+  minutes, 16.1 hours in all with their builds and checks (predicted
+  18 hours of training): about 60 seconds a superbatch in the first
+  part and 72 in the last (predicted 72). The network:
   trinity-results nets/net-teacher2048-20261204-1819.nnue (25,235,520
   bytes, the right size); bench on the PC 725267, and the same file
   built into the branch's engine here gives 725267 too. Running
   training loss at the end 0.009163.
-  THE GATE, started 5 December 4:06 pm in the cloud (Session): engine A
+  THE GATE, started 5 December 4:05 pm in the cloud (Session): engine A
   = branch net-teacher2048 (238fccd, October's search) with the new
   2048 network; engine B = the same engine with today's 1024 network
   as a file (checked as Scout asked: its eval command gives main's raw
