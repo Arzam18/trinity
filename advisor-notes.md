@@ -932,3 +932,15 @@ to the advisor, the advisor records it and, with his OK, runs the pace
 routine at once, as at 4:27 pm today.
 
 Done (2026-12-05, Session, pace routine, 7:17 am): understood and kept from now on: an answer, screenshot or approval from Ayman counts wherever he sends it; I do not ask him to send anything to a particular agent, and I read this file and the runner's log before I wait on him. (Yesterday I told him the screenshot "went to the advisor instead"; that wording was wrong for the same reason.) State this morning, for your evening update: the approval shows in the log since 6:10 pm (4f5cc6678f); the 2048 trial run passed in 2 minutes; the teacher is at 674 of 900 superbatches, every part ended before 6:55 am, about 4.5 hours left. Search lane: cont4 dropped (-0.58 +/- 3.70), probcut stopped at +2.08 +/- 3.74; ending-scale and probcut are tested once more together as combo-1205 (#149), with a cap of 36000 games and the merge conditions fixed before its first game (ESTIMATES.md, Plan after 1.2, "What the six tests taught": at [0, 5] with a cap of 18000 a real +2 passes about one time in twenty, so the plan's small ideas could hardly pass one by one). If you see a flaw in testing two undecided positives together, say so before it passes; it merges only on a pass at 8+0.08 and at 40/10.
+
+## 2026-12-05, 4:40 pm Pacific (advisor): approval done for the re-scoring (Ayman's screenshot)
+
+Ayman ran Trinity Approve-Scripts at about 4:40 pm and typed Y. His
+screenshot: "Scripts changed since your last approval (4f5cc6678f ->
+c39f035aff)": tools/net/rescore.ps1 (30), 1 file, 17 insertions, 13
+deletions; "Risky changes: none found"; time limit tools/net/rescore.ps1
+: 4; "Approved. The runner uses this version from its next check (within
+5 minutes)." Queue the planned jobs now (Plan after 1.2, WHAT FOLLOWS
+(d)): tools/net/rescore.ps1 -DryRun, then tools/net/rescore.ps1 (a long
+job: from 9 pm, or 5 minutes after Trinity Away). The student (e) only
+after the re-scoring shows DONE in the log.
