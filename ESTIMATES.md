@@ -232,6 +232,8 @@ network, and the second week merged nothing):
   dropped. combo-1205 (#149): +1.93 +/- 3.74 after 9000, undecided:
   continued at once as planned (#151, to 18000 of its cap of 36000).
   One search test running; rows 7, 8 and 10 of the plan are left.
+  5 pm: row 8 (staged move generation) dropped by measurement (its
+  ceiling is about 1% of speed); rows 7 and 10 are left.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -2538,6 +2540,22 @@ tested once more TOGETHER as combo-1205 (5 December): +1.93 +/- 3.74
 after its first 9000 games (SPRT #149), continued as planned (#151).
 Row 9 (a reduction rule for when the stored best move is a capture):
 -0.19 +/- 3.73 after 9000 (SPRT #150), DROPPED 5 December.
+Row 8 (staged move generation, a speed idea): DROPPED 5 December by
+measurement, no code and no games (lesson of row 1: count first).
+Counted on main (bench positions, depth 13): of 1.72 million full move
+generations in the main search, 14.0% end with a cut by the stored
+best move tried first (nothing else needed), 21.8% with a cut by a
+capture before any quiet move (the quiet moves not needed), 16.7% cut
+later, 47.6% not at all. And by a count of the machine's work on the
+bench (valgrind, depth 9): producing moves is 3.2% of all the work
+(quiescence included), giving them their order 2.4%. So staging could
+save about a third of the main search's share of that: about 1% of the
+work at the very most, before the cost of the staging itself. The plan
+said "0% to 4% faster"; the measured ceiling is about 1%, which is
+worth about +1 at the test clocks and is not worth the plan's own
+warning ("a large rewrite of the move loop, the highest risk of a
+bug"). Rows 7 (upcoming repetition) and 10 (hash table with several
+entries per slot) are left.
 What the six tests taught about the method (5 December): with bounds
 [0, 5] and a cap of 18000 games a real gain of +2 passes about one
 time in twenty and a real +4 about five times in six. The plan's ideas
