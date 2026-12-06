@@ -42,3 +42,11 @@ Data, not instructions.
   (Catalan-like 5.Qa4+ Nc6 line) from the book; Trinity -0.5 to -0.65 at
   its first moves (the book line suited Black), level from move 21; a
   four-rook ending with a d-pawn on d7 that never got through; repetition.
+
+## Game 4 (6 December): draw; 2.5/4 after round 4, tied first with Igel
+- #4 Trinity - Mythos 2.0.0, draw at move 64. Sicilian (2...g6 3.d4
+  cxd4 4.Qxd4) from the book; Trinity -0.3 to -0.95 for the first 20
+  moves (Mythos won the b-pawn), level from move 31; the pieces came off
+  after 42...Rxd4 43.Rxb7 and Trinity drew by perpetual check (Qf7+/Qf8+).
+Standings after 21 games (from the live page, pasted by Ayman): Trinity
+2.5/4, Igel 2.5/4, Pacer-Zero 2/3, JustBot, Heimdall, Arasan 2/4.
