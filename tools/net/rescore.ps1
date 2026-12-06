@@ -2,10 +2,12 @@
 # teacher-student"; ESTIMATES.md, "Plan after 1.2", table B): re-score the
 # 3.65 billion training positions with the 2048-neuron network.
 #
-# The 2048 network judges positions better than main's 1024 one (+36 Elo
-# at equal node counts, Scout, 29 November) but is too slow to play with.
-# This script lets it grade the training positions; the next step trains a
-# 1024 network on those grades (kb16.ps1 -Rescored).
+# The teacher is the 2048 network trained on 4 and 5 December the way
+# main's network was (advisor's note of 4 December). It judges positions
+# better than main's 1024 network: +56.7 +/- 9.9 Elo at equal node counts
+# (the gate match of 5 December; the bar was +25) but is too slow to play
+# with. This script lets it grade the training positions; the next step
+# trains a 1024 network on those grades (kb16.ps1 -Rescored).
 #
 # Reads sprt\coder2\data\big-1.data .. big-4.data and never changes them.
 # Writes new files sprt\coder2\rescored\big-1.data .. big-4.data: the same
@@ -19,11 +21,12 @@
 # redoing that part, and with -DryRun its own folder sprt\coder2\dry-rescore.
 # Renames its own finished part from big-<n>.data.part to big-<n>.data.
 #
-# The engine command `trinity rescore` lives on the branch net-rescore (the
-# 2048 network of 15 October plus that one command).
+# The engine command `trinity rescore` lives on the branch net-rescore2:
+# the October 2048 engine plus that one command (branch net-rescore), with
+# the teacher of 5 December as its network.
 
 param(
-    [string]$Branch = "net-rescore",        # engine with the 2048 network and the rescore command
+    [string]$Branch = "net-rescore2",       # engine with the 2048 teacher and the rescore command
     [ValidateRange(0, 100)][int]$Blend = 50, # hundredths of the 2048 network's score in the new score
     [switch]$DryRun,                         # the first 2 million positions of big-1.data only; leaves nothing behind
     [ValidateRange(0, 1000)][int]$SpareGB = 60 # free space that must remain when all parts are written (the runner starts no job under 50 GB free)
@@ -33,7 +36,7 @@ param(
 
 # The commit of each branch this script was approved for (an approval of
 # this file covers the code it builds).
-$PinnedBranches = @{ "net-rescore" = "0484cb369e" }
+$PinnedBranches = @{ "net-rescore2" = "8c2288fb4d" }
 $DryPositions = 2000000
 
 $keepAwake = $null
@@ -41,11 +44,12 @@ try {
     Assert-Tools
     Show-DiskSpace
     Invoke-Native git @("-C", $script:Root, "fetch", "--prune", "origin")
-    if ($PinnedBranches.ContainsKey($Branch)) {
-        $head = Get-BranchSha $Branch
-        if ($head.Substring(0, 10) -ne $PinnedBranches[$Branch]) {
-            Stop-WithMessage "Branch $Branch is at $head, but this script was approved for $($PinnedBranches[$Branch])."
-        }
+    if (-not $PinnedBranches.ContainsKey($Branch)) {
+        Stop-WithMessage "Branch $Branch is not one this script was approved for ($(($PinnedBranches.Keys | Sort-Object) -join ', '))."
+    }
+    $head = Get-BranchSha $Branch
+    if ($head.Substring(0, 10) -ne $PinnedBranches[$Branch]) {
+        Stop-WithMessage "Branch $Branch is at $head, but this script was approved for $($PinnedBranches[$Branch])."
     }
 
     $dataDir = Get-OutDir "data"

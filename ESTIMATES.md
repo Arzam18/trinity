@@ -1815,6 +1815,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-04 6:10 pm PST (Session): no new log line since "13:54 SLEEP". Queued after the advisor's note that Ayman approved 4f5cc6678f at 4:25 pm: 2026-12-04-03 hello (its STARTED line shows the approved commit), 2026-12-04-04 kb16.ps1 -Hidden 2048 -KingBuckets 8 -Branch net-teacher2048 -Tag teacher2048 -DryRun (about 10 minutes; the first time a 2048 network is trained, saved and loaded on the PC with this script), 2026-12-04-05 the new teacher: kb16.ps1 -Hidden 2048 -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Branch net-teacher2048 -Tag teacher2048 -Wdl 0.25 -Resume (runner rule 18: parts of up to 373 superbatches, any idle slot of 85 minutes or more). Predictions are in "Plan after 1.2", A NEW TEACHER FIRST (6). No script changed between the approved commit and main.
 - 2026-12-05 6:21 am PST: read up to "2026-12-05 06:04 SLEEP" (the Session logged the Friday pair, +109 +/- 8, and the queueing of 4 December). Overnight: hello 6:10 pm and the 2048 dry run 6:16-6:18 pm DONE (approved commit 4f5cc6678f); the new 2048 teacher (2026-12-04-05) trained in three parts under runner rule 18, each PAUSED at the deadline as planned: 0 to 373 (6:19 pm-12:29 am), 373 to 629 (12:30-5:04 am), 629 to 674 (5:05-5:56 am). 674 of 900 superbatches done, 68.4 seconds each (predicted 72; running loss 0.0093); about 226 left, about 4.5 hours, so one more part in the next idle slot of that length (the prediction said three parts of 373, 373 and 154; the last two were cut short by the 6:55 am deadline). Each part's checkpoint note is in trinity-results nets/. The 5:56 am part ended with a harmless git message ("unable to get credential storage lock") after its note was saved. GitHub, last 24 hours: cont4 #147 -0.58 +/- 3.70 after 9000, undecided; probcut #148 +2.08 +/- 3.74 after 9000, undecided (both inside their predictions; continuing is the pace routine's call). No approval pending (4f5cc6678f; no script changed since). Nothing new queued: the teacher's job stays in the queue and continues by itself.
 - 2026-12-05 7:18 am PST (pace routine, Session): no log line after "06:04 SLEEP ... wake timer set for 07:30". The teacher's time against the prediction of 4 December: 72 seconds a superbatch predicted, about 60 to 68 measured (373 superbatches in 371 minutes, builds included); every part ended before 6:55 am, as the changed script planned (parts of 373, 256 and 45; the forecast of "373, 373, 154" did not allow for the 6:55 deadline). The trial run took 2 minutes and passed: a 2048 network trains, saves at the right size and loads in the branch's engine on the PC. Left: about 226 superbatches, about 4.5 hours, in the PC's next idle time after 7:30 am; queued behind it (routine step 5): ten PC chunks of the combined candidate, 2026-12-05-01 to -10 (scripts/sprt.ps1 -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205; 2000 games and about an hour each at 8+0.08, the same clock as GitHub's), for the PC's idle time after the teacher is done. Scout's file of 5 December, for the record: the 17 games lost on time in the three Friday runs are explained (games against Hobbes are never stopped early because Hobbes prints small numbers, so both sides live on the increment for dozens of moves; 15 of the 17 were already lost; cost to main under 0.1 Elo; no Friday number needs correcting); its low-clock cap is an optional safety change, not started; ending-scale's build does what its numbers intended; for the teacher's gate the opponent is today's 1024 network as a file inside the same October engine (Scout runs the match if the network is on GitHub and the match has not been run when its next run starts).
+- 2026-12-05 4:25 pm PST (Session): read up to "16:05 DISTURBED 2026-12-05-01". The teacher's last part ran 11:37 am to 4:03 pm: DONE, network and summary in trinity-results nets/ (bench 725267). Ayman asked at about 3:59 pm to stop "at a point of least damage"; he was told to leave the PC alone until the training's last minutes were over, and did. The first test chunk (2026-12-05-01) then started at 4:04 pm and was stopped by his use of the PC at 4:05 pm (DISTURBED, 1 of 3; it runs again later). Gate match in the cloud: PASSED, +56.7 +/- 9.9 (Plan after 1.2, GATE RESULT). GitHub: lmr-ttcap #150 -0.19 +/- 3.73 (dropped); combo-1205 #149 +1.93 +/- 3.74 after 9000, continued as #151. Decision needed: one approval for the re-scoring with the new teacher (Decisions needed, 5 December). Planned, to be queued by whoever first sees the re-scoring DONE in the log: the student's training (the exact line is in Plan after 1.2, WHAT FOLLOWS (e)).
 
 ## Lessons so far
 
@@ -2735,6 +2736,44 @@ Added 3 December, afternoon:
   nodes a move each, 1200 openings played twice (2400 games), seed 11,
   scout/fixed-nodes-match.py. Forecasts written before it: Session +20
   to +50 and 65% to reach +25; Scout +15 to +45 and six in ten.
+  GATE RESULT (5 December, 4:21 pm): the new 2048 network over today's
+  1024 network +56.7 +/- 9.9 at 20,000 nodes (2400 games, 58.08%;
+  pairs 37, 197, 444, 385, 137). PASSED (the bar was +25). Above both
+  forecasts (+20 to +50; +15 to +45): the gains of width and of the
+  new recipe did more than add (width gave +36 under the October
+  recipe). The wider-network bar of NETWORK.md, section 4 (+50 per
+  node for 2048) is reached too, just (the margin runs from 47 to 67);
+  whether to test this network as a PLAYING network is Ayman's call by
+  that section and is not started. A second match at 80,000 nodes
+  (1200 games) is running in the cloud to see how the lead holds in
+  deeper searches (October: +36 at 20,000, +28 at 80,000).
+  WHAT FOLLOWS (Session, 5 December, 4:25 pm): teacher-student goes on
+  with this teacher. (a) Branch net-rescore2 (8c2288fb4d) = net-rescore
+  (the October 2048 engine plus the rescore command) with this network
+  as its own; its bench is 725267, the same as the teacher's on the PC.
+  (b) tools/net/rescore.ps1 now pins that branch only and refuses any
+  other; tried in the cloud on the four sample parts (trial run, full
+  run, refusal of the old branch): on them the teacher's score differs
+  from the old one by 116 on average, correlation 0.95. (c) It needs
+  ONE approval (Decisions needed, 5 December); the window will show 1
+  changed file and no risky line. (d) Jobs after the approval shows:
+  `tools/net/rescore.ps1 -DryRun`, then `tools/net/rescore.ps1` (a long
+  job: from 9 pm, or 5 minutes after Trinity Away). (e) ONLY when the
+  log shows the re-scoring DONE, queue the student: `tools/net/kb16.ps1
+  -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Tag ts900 -Wdl 0.25
+  -Rescored -Resume` (queued earlier it would start in a slot the long
+  job cannot use, find no re-scored files and fail). This is planned
+  and approved work: the morning check-in or the pace routine queues
+  it, whichever first sees the DONE line.
+  FORECAST for the student (ts900 against main), written before any
+  re-scoring: self-play -6 to +12, middle +3; 30% to pass [0, 5]
+  (before the gate: -8 to +10 and 25%; raised a little because the
+  teacher is 57 ahead per node, not the 30 assumed). Skeptic: the old
+  scores come from a far stronger judge than this teacher (the data is
+  Leela's); half of each new score is a single look by a 2048 network.
+  What may still help is that such scores are closer to what a network
+  of this kind can learn. Blend 50 is a first choice; a second blend
+  is tried only if the first student ends near zero, not if it fails.
   (7) The forecast for teacher-student as a whole stays at -8 to +10
   and 25%, and only if the gate is passed. Skeptic: even a teacher 30
   ahead per node teaches single looks against labels from deep
@@ -2951,6 +2990,19 @@ Added 3 December, afternoon:
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
 
+- 2026-12-05, 4:25 pm (Session, teacher-student): one approval, so
+  the PC can re-score the training positions with the new teacher? The
+  teacher passed its test (+56.7 +/- 9.9 against a bar of +25). The
+  re-scoring script was approved yesterday for October's teacher; it
+  now names the new one, which needs your approval. One step, at any
+  time: on the desktop double-click "Trinity Approve-Scripts". You
+  should see 1 changed file, tools/net/rescore.ps1, and the green line
+  "Risky changes: none found". If the window shows exactly that, type
+  the letter Y and press Enter; it answers "Approved." If it shows
+  anything else, type nothing. Either way a screenshot to whichever of
+  us you are talking to. After it: a short trial, the re-scoring (1 to
+  3 hours, from 9 pm or 5 minutes after "Trinity Away"), then one
+  night of training. Yes = approve; No = teacher-student waits.
 - 2026-12-04, 4 pm (Session, teacher-student; replaces the line
   below): one approval, so the PC can train the new 2048 teacher (your
   "go ahead" of 9:31 am to the advisor)? The approved training script
