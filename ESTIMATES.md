@@ -2745,8 +2745,18 @@ Added 3 December, afternoon:
   node for 2048) is reached too, just (the margin runs from 47 to 67);
   whether to test this network as a PLAYING network is Ayman's call by
   that section and is not started. A second match at 80,000 nodes
-  (1200 games) is running in the cloud to see how the lead holds in
-  deeper searches (October: +36 at 20,000, +28 at 80,000).
+  (1200 games, seed 13, finished 4:54 pm): +37.8 +/- 11.4 (55.42%;
+  pairs 4, 100, 292, 170, 34). The lead shrinks as the search deepens
+  (20,000 nodes +57, 80,000 nodes +38; October's pair: +36 and +28).
+  No forecast was written for this second match. What it says about
+  the wide network as a PLAYING network: it runs about 30% slower,
+  which costs about 0.56 of a doubling (about 55 at the test clocks),
+  and games are played at far more than 80,000 nodes a move, where the
+  lead is under 38 and still falling. So on these numbers it would
+  again lose at the test clocks and be about level at best near
+  CCRL's; the Session sees no case to put that question to Ayman now.
+  As a TEACHER the 20,000-node figure is the one that counts (it
+  grades single positions).
   WHAT FOLLOWS (Session, 5 December, 4:25 pm): teacher-student goes on
   with this teacher. (a) Branch net-rescore2 (8c2288fb4d) = net-rescore
   (the October 2048 engine plus the rescore command) with this network
