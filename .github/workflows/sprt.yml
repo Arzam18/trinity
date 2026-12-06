@@ -9,6 +9,12 @@
 # time on its 4 vCPUs, leaving room so that games are not lost on time. The
 # last job adds up all results (and those of an earlier run, if given) and
 # writes one SPRT result to the run's summary page.
+#
+# With a cap (a total number of games, for example 36000) the test continues
+# by itself: after each run, while the result is undecided and one more run
+# still fits under the cap, it starts its own next run (6 December 2026).
+# It stops on a pass, a fail, the cap, an illegal move or crash, or a run
+# that played less than half its games. Without a cap nothing changes.
 
 name: SPRT test
 
@@ -36,6 +42,9 @@ on:
         default: "0 5"
       continue_from:
         description: "Continue from run (optional): the number at the end of an earlier run's web address"
+        default: ""
+      cap:
+        description: "Continue by itself (optional): a total number of games, for example 36000. While the result is undecided and another run still fits under this total, the test starts its own next run"
         default: ""
 
 permissions:
@@ -139,11 +148,13 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      actions: read
+      actions: write   # to start its own next run when a cap is given
     env:
       DEV: ${{ inputs.branch }}
       BASE: ${{ inputs.base }}
       PREVIOUS: ${{ inputs.continue_from }}
+      CAP: ${{ inputs.cap }}
+      GAMES: ${{ inputs.games }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -177,6 +188,37 @@ jobs:
           name: sprt-total
           path: total.txt
           retention-days: 90
+      # With a cap: decide whether this test starts its own next run. It
+      # does only while the result is undecided, nothing went wrong (no
+      # crash, no illegal move, and this run played at least half its
+      # games), and one more run still fits under the cap. So it always
+      # ends: by a pass, a fail, the cap, or the first run that goes wrong.
+      - name: Decide whether to continue by itself
+        id: next
+        if: inputs.cap != ''
+        run: |
+          [[ "$CAP" =~ ^[0-9]+$ ]] && (( CAP >= 100 && CAP <= 100000 )) || { echo "The cap must be a number of games from 100 to 100000."; exit 1; }
+          total=$(sed -n 's/^Games: \([0-9]*\),.*/\1/p' result.txt | head -1)
+          run_size=$(( JOBS * GAMES ))
+          played=0
+          for f in results/games-*/job-*.txt; do
+            [ -f "$f" ] || continue
+            n=$(sed -n 's/^Games: \([0-9]*\),.*/\1/p' "$f" | tail -1)
+            played=$(( played + ${n:-0} ))
+          done
+          why=""
+          grep -q "^SPRT RESULT: NOT DECIDED YET" result.txt || why="the test is decided"
+          [ -z "$why" ] && ! grep -q "^Illegal moves: 0; crashes or hangs: 0" result.txt && why="an illegal move, a crash or a hang needs a look first"
+          [ -z "$why" ] && (( played * 2 < run_size )) && why="this run played only $played of its $run_size games"
+          [ -z "$why" ] && (( total + run_size > CAP )) && why="one more run of $run_size games would pass the cap of $CAP (played so far: $total)"
+          if [ -z "$why" ]; then
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+            echo "Continues by itself: the next run starts now (cap $CAP games; played so far $total)." | tee -a note.txt
+          else
+            echo "go=no" >> "$GITHUB_OUTPUT"
+            echo "Does not continue by itself: $why." | tee -a note.txt
+          fi
+          cat note.txt >> "$GITHUB_STEP_SUMMARY"
       # A plain-text copy in the repository (test-results/sprt-<number>.txt),
       # readable without signing in to GitHub.
       - name: Save the result in the repository
@@ -190,6 +232,7 @@ jobs:
             echo "Run: $RUN_URL (run id ${{ github.run_id }})"
             [ -n "$PREVIOUS" ] && echo "Continues run id $PREVIOUS; the totals below include it."
             cat result.txt
+            if [ -f note.txt ]; then cat note.txt; fi
           } > "/tmp/sprt.txt"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -202,3 +245,14 @@ jobs:
             sleep $((attempt * 5))
           done
           cat "$out"
+      - name: Start the next run
+        if: steps.next.outputs.go == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SELF: ${{ github.run_id }}
+          INPUT_GAMES: ${{ inputs.games }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/sprt.yml/dispatches" \
+            -f ref=main -f "inputs[branch]=$DEV" -f "inputs[base]=$BASE" -f "inputs[games]=$INPUT_GAMES" \
+            -f "inputs[tc]=$TC" -f "inputs[bounds]=$BOUNDS" -f "inputs[continue_from]=$SELF" -f "inputs[cap]=$CAP"
+          echo "Started the next run, continuing from $SELF."
