@@ -173,4 +173,3 @@
 2026-12-05-08 | pc | scripts/sprt.ps1 | -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205
 2026-12-05-09 | pc | scripts/sprt.ps1 | -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205
 2026-12-06-01 | pc | tools/net/kb16.ps1 | -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Tag ts900 -Wdl 0.25 -Rescored -Resume
-2026-12-05-10 | pc | scripts/sprt.ps1 | -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205
