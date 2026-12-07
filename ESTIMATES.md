@@ -1350,6 +1350,12 @@ network, and the second week merged nothing):
   dropped by measurement, merged 0. Network lane: the student ts900
   finished training 6 December, 7:54 pm. Week of 7 December so far:
   nothing written or tested yet.
+  Updated 7 December, 7:12 am (pace routine): week of 7 December so
+  far: search lane 0 written, 0 tested, merged 0 (no idea above what
+  the bounds can show; see Search lane status). Network lane: the
+  first student's test started (ts900 against main, GitHub #158 with
+  twelve PC chunks queued); the second student's training queued for
+  the PC's spare time.
 
 ### Speed profile on game positions (28 October; owner with the advisor)
 
