@@ -173,3 +173,16 @@
 2026-12-05-08 | pc | scripts/sprt.ps1 | -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205
 2026-12-05-09 | pc | scripts/sprt.ps1 | -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205
 2026-12-06-01 | pc | tools/net/kb16.ps1 | -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Tag ts900 -Wdl 0.25 -Rescored -Resume
+2026-12-07-01 | pc | scripts/sprt.ps1 | -Dev net-ts900-main -Base base-1203 -Rounds 1000 -TestId ts900
+2026-12-07-02 | pc | scripts/sprt.ps1 | -Dev net-ts900-main -Base base-1203 -Rounds 1000 -TestId ts900
+2026-12-07-03 | pc | scripts/sprt.ps1 | -Dev net-ts900-main -Base base-1203 -Rounds 1000 -TestId ts900
+2026-12-07-04 | pc | scripts/sprt.ps1 | -Dev net-ts900-main -Base base-1203 -Rounds 1000 -TestId ts900
+2026-12-07-05 | pc | scripts/sprt.ps1 | -Dev net-ts900-main -Base base-1203 -Rounds 1000 -TestId ts900
+2026-12-07-06 | pc | scripts/sprt.ps1 | -Dev net-ts900-main -Base base-1203 -Rounds 1000 -TestId ts900
+2026-12-07-07 | pc | scripts/sprt.ps1 | -Dev net-ts900-main -Base base-1203 -Rounds 1000 -TestId ts900
+2026-12-07-08 | pc | scripts/sprt.ps1 | -Dev net-ts900-main -Base base-1203 -Rounds 1000 -TestId ts900
+2026-12-07-09 | pc | scripts/sprt.ps1 | -Dev net-ts900-main -Base base-1203 -Rounds 1000 -TestId ts900
+2026-12-07-10 | pc | scripts/sprt.ps1 | -Dev net-ts900-main -Base base-1203 -Rounds 1000 -TestId ts900
+2026-12-07-11 | pc | scripts/sprt.ps1 | -Dev net-ts900-main -Base base-1203 -Rounds 1000 -TestId ts900
+2026-12-07-12 | pc | scripts/sprt.ps1 | -Dev net-ts900-main -Base base-1203 -Rounds 1000 -TestId ts900
+2026-12-07-13 | pc | tools/net/kb16.ps1 | -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Tag tsw14 -Wdl 0.14 -Rescored -Resume
