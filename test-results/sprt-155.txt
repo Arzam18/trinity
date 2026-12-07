@@ -1,0 +1,13 @@
+SPRT test #155, finished 2026-12-07 00:23 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/47697020579 (run id 47697020579)
+Continues run id 47671900529; the totals below include it.
+SPRT RESULT: NOT DECIDED YET - run it again with 'Continue from run' to add games
+Where: GitHub Actions, 5 of 5 jobs finished (plus an earlier run)
+Test: second-depth (bench 918768) vs base-1203 (bench 948275), tc 8+0.08, bounds [0, 5]
+Games: 18000, Wins: 4117, Losses: 4104, Draws: 9779, Points: 9006.5 (50.04 %)
+Ptnml(0-2): [58, 2173, 4530, 2176, 63]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 0.25 +/- 2.63, nElo: 0.48 +/- 5.08
+LLR: -1.50 (-2.94, 2.94) [0.00, 5.00]
+Continues by itself: the next run starts now (cap 36000 games; played so far 18000).
