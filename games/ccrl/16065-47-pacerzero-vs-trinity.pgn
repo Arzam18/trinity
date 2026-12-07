@@ -1,0 +1,103 @@
+[Site "Heimdall And The Rarog"]
+[Date "2026.12.07"]
+[White "Pacer-Zero v1 64-bit"]
+[Black "Trinity 1.2.0"]
+[Result "1/2-1/2"]
+
+1. e4 {(Book)} c5 {(Book)} 2. Nf3 {(Book)} d6 {(Book)}3. d4 {(Book)} cxd4
+{(Book)} 4. Nxd4 {(Book)} Nf6 {(Book)} 5. Nc3 {(Book)} a6 {(Book)}6. Bg5
+{(Book)} e6 {(Book)} 7. f4 {(Book)} Qb6 {(Book)} 8. a3 {(Book)} Nbd7 {(Book)}9.
+Bh4 {() -0.06/43 187} e5 {(e5) -0.01/25 32}10. fxe5 {(fxe5 dxe5 Nb3 Nc5 Bxf6
+Qxf6 Bc4 Nxe4 Bxf7+ Qxf7 Nxe4 Qf4 Qh5+ g6 Qe2 Bf5 Nf6+ Kf7 Nd5 Qh4+ g3 Qe4 Qxe4
+Bxe4 O-O+) -0.02/41 17} dxe5 {(dxe5) 0.83/26 27}11. Nb3 {(Nb3 Nc5 Bxf6 Qxf6 Bc4
+Nxe4 Bxf7+ Qxf7 Nxe4 Qf4 Qh5+ g6 Qe2 Bf5 Nf6+ Kf7 Nd5 Qh4+ g3 Qe4 Qxe4 Bxe4 O-O+
+Kg7 Nc7) -0.09/44 26} Nc5 {(Nc5) 0.51/27 19}12. Bxf6 {(Bxf6 Qxf6 Bc4 Nxe4 Bxf7+
+Qxf7 Nxe4 Qf4 Qh5+ g6 Qe2 Bf5 Nf6+ Kf7 Nd5 Qh4+ g3 Qe4 Qxe4 Bxe4 O-O+ Kg7 Nc7
+Rc8 Ne6+) 0.00/50 25} Qxf6 {(Qxf6 Bc4 Nxe4 Bxf7+ Qxf7 Nxe4 Qf4 Qh5+ g6 Qe2 Bf5
+Nf6+ Kf7 Nd5 Qe4 Qxe4 Bxe4 O-O+ Kg7 Nc7 Rc8 Ne6+ Kh6 Rxf8 Rhxf8) -0.01/26 17}13.
+Bc4 {(Bc4 Nxe4 Bxf7+ Qxf7 Nxe4 Qf4 Qh5+ g6 Qe2 Bf5 Nf6+ Kf7 Nd5 Qh4+ g3 Qe4 Qxe4
+Bxe4 O-O+ Kg7 Nc7 Rc8 Ne6+ Kh6 Rxf8) -0.01/44 26} Nxe4 {(Nxe4) 0.20/28 33}14.
+Bxf7+ {(Bxf7+ Qxf7 Nxe4 Qf4 Qh5+ g6 Qe2 Bf5 Nf6+ Kf7 Nd5 Qh4+ g3 Qe4 Qxe4 Bxe4
+O-O+ Kg7 Nc7 Rc8 Ne6+ Kh6 Rxf8 Rhxf8 Nxf8) -0.01/46 24} Qxf7 {(Qxf7) 0.07/27 17}
+15. Nxe4 {(Nxe4 Qf4 Qh5+ g6 Qe2 Be7 Rf1 Qg4 Nf6+ Bxf6 Rxf6 Qg5 Rf2 Rf8 Nc5 Bg4
+Ne4 Qh4 Qc4 Rc8 Qb3 Qe7 Qg3 Rf4 Rxf4) 0.00/37 27} Qf4 {(Qf4) 0.36/28 16}16. Qh5+
+{(Qh5+ g6 Qe2 Bf5 Nf6+ Kf7 Nd5 Qh4+ g3 Qg4 Qxe5 Bb4+ Kf2 Rhe8 h3 Qg5 Qc7+ Be7
+Rae1 Rac8 h4 Rxc7 hxg5 Rxc2+ Kf3) 0.00/49 24} g6 {(g6) 0.01/28 22}17. Qe2 {(Qe2
+Bf5 Nf6+ Kf7 Nd5 Qh4+ g3 Qe4 Qxe4 Bxe4 O-O+ Kg7 Nc7 Rc8 Ne6+ Kh6 Rxf8 Rhxf8 Nxf8
+Rxf8 Nc5 Bf5 Nxb7 Rb8 Nd6) -0.01/44 23} Bf5 {(Bf5) 0.36/29 25}18. Nf6+ {(Nf6+
+Kf7 Nd5 Qh4+ g3 Qg4 Qxe5 Bb4+ Kf2 Rhe8 h3 Qg5 Qc7+ Be7 Rae1 Rac8 h4 Rxc7 hxg5
+Rxc2+ Kf3 Bxg5 Rxh7+ Kg8 Rxe8+) 0.00/53 24} Kf7 {(Kf7 Nd5 Qe4 Qxe4 Bxe4 O-O+ Kg7
+Nc7 Rc8 Ne6+ Kh6 Rxf8 Rhxf8 Nxf8 Rxc2 Re1 Bd5 Nc1 Rxg2+ Kf1 Rc2 Kg1 Bf3 Nd3 e4)
+0.29/26 12}19. Nd5 {(Nd5 Qh4+ g3 Qg4 Qxe5 Bb4+ Kf2 Rhe8 h3 Qg5 Qc7+ Be7 Rae1
+Rac8 h4 Rxc7 hxg5 Rxc2+ Kf3 Bxg5 Rxh7+ Kg8 Rxe8+ Kxh7 Re5) 0.00/51 25} Qh4+
+{(Qh4+) -0.01/26 16}20. g3 {(g3 Qg4 Qxe5 Bb4+ Kf2 Rhe8 h3 Qg5 Qc7+ Be7 Rae1 Rac8
+h4 Rxc7 hxg5 Rxc2+ Kf3 Bxg5 Rxh7+ Kg8 Rxe8+ Kxh7 Re5 Rxb2 Nd4) 0.00/50 28} Qg4
+{(Qg4 Qxe5 Bb4+ Kf2 Rhe8 Qc7+ Kf8 axb4 Re2+ Kg1 Qf3 Qc5+ Kf7 Qc7+ Kf8) 0.01/26
+17}21. Qxe5 {(Qxe5 Bb4+ Kf2 Rhe8 h3 Qg5 Qc7+ Be7 Rae1 Rac8 h4 Rxc7 hxg5 Rxc2+
+Kf3 Bxg5 Rxh7+ Kg8 Rxe8+ Kxh7 Re5 Rxb2 Nd4 Kh6 Nxf5+) 0.00/47 23} Bb4+ {(Bb4+)
+0.01/27 19}22. Kf2 {(Kf2 Rhe8 h3 Qg5 Qc7+ Be7 Rae1 Rac8 h4 Rxc7 hxg5 Rxc2+ Kf3
+Bxg5 Rxh7+ Kg8 Rxe8+ Kxh7 Re5 Kh6 Nd4 Rxb2 Nxf5+ gxf5 Rxf5) 0.00/50 23} Rhe8
+{(Rhe8) -0.01/29 27}23. h3 {(h3 Qg5 Qc7+ Be7 Rae1 Rac8 h4 Rxc7 hxg5 Rxc2+ Kf3
+Bxg5 Rxh7+ Kg8 Rxe8+ Kxh7 Re5 Rxb2 Nd4 Kh6 Nxf5+ gxf5 Rxf5 Rb3+ Kg4) 0.00/41 24}
+Qg5 {(Qg5 Qc7+ Be7 Rae1 Rac8 h4 Rxc7 hxg5 Rxc2+ Kf3 Bxg5 Rxh7+ Kg8 Rxe8+ Kxh7
+Re5 Rxb2 Nd4 Bc1 g4 Rd2 Nxf5 gxf5 Rxf5 Bxa3) 0.15/26 21}24. Qc7+ {(Qc7+ Be7 Rae1
+Rac8 h4 Rxc7 hxg5 Rxc2+ Kf3 Bxg5 Rxh7+ Kg8 Rxe8+ Kxh7 Re5 Rxb2 Nd4 Kh6 Nxf5+
+gxf5 Rxf5 Bc1 Kg4 Rd2 a4) 0.00/46 23} Be7 {(Be7 Rae1 Rac8 h4 Rxc7 hxg5 Rxc2+ Kf3
+Bxg5 Rxh7+ Kg8 Rxe8+ Kxh7 Re5 Rxb2 Nd4 Bc1 g4 Rd2 Nxf5 gxf5 a4 fxg4+ Kxg4 Rd4+)
+0.18/21 24}25. Rae1 {(Rae1 Rac8 h4 Rxc7 hxg5 Rxc2+ Kf3 Bxg5 Rxh7+ Kg8 Rxe8+ Kxh7
+Re5 Kh6 Nd4 Rxb2 Nxf5+ gxf5 Rxf5 Rb3+ Kg4 Rxa3 Rxg5 Rxg3+ Kxg3) 0.00/55 27} Rac8
+{(Rac8) 0.01/24 14}26. h4 {(h4 Rxc7 hxg5 Rxc2+ Kf3 Bxg5 Rxh7+ Kg8 Rxe8+ Kxh7 Re5
+Rxb2 Nd4 Kh6 Nxf5+ gxf5 Rxf5 Bc1 Kg4 Rb3 a4 Kg7 Rf1 Ba3 Kf5) 0.00/62 21} Rxc7
+{(Rxc7) 0.01/26 16}27. hxg5 {(hxg5 Rxc2+ Kf3 Bxg5 Rxh7+ Kg8 Rxe8+ Kxh7 Re5 Rxb2
+Nd4 Ra2 Nxf5 gxf5 Rxf5 Kh6 Kg4 Rxa3 Rxg5 Rxg3+ Kxg3 Kxg5) 0.00/64 21} Rxc2+
+{(Rxc2+) 0.00/25 15}28. Kf3 {(Kf3 Bxg5 Rxh7+ Kg8 Rxe8+ Kxh7 Re5 Rxb2 Nd4 Kh6
+Nxf5+ gxf5 Rxf5 Rb3+ Kg4 Rxa3 Re5 Rd3 Re6+ Kg7 Rd6 Bc1 Rd7+ Kf8 Kf5) 0.00/59 24}
+Bxg5 {(Bxg5) 0.01/28 18}29. Rxh7+ {(Rxh7+ Kg8 Rxe8+ Kxh7 Re5 Rxb2 Nd4 Ra2 Nxf5
+gxf5 Rxf5 Kh6 Kg4 Rxa3 Rxg5 Rxg3+ Kxg3 Kxg5) 0.00/67 24} Kg8 {(Kg8) 0.01/27 14}
+30. Rxe8+ {(Rxe8+ Kxh7 Re5 Rxb2 Nd4 Kh6 Nxf5+ gxf5 Rxf5 Rb3+ Kg4 Rxa3 Re5 Ra4+
+Kf5 Ra5 g4 Rb5 Re6+ Kg7 Rd6 Be7 Rd7 Kh6 Kf4) 0.00/61 23} Kxh7 {(Kxh7) 0.01/29
+18}31. Re5 {(Re5 Rxb2 Nd4 Ra2 Nxf5 gxf5 Rxf5 Rxa3+ Kg4 Kh6 Rxg5 Rxg3+ Kxg3 Kxg5)
+0.00/65 21} Rxb2 {(Rxb2) 0.01/28 14}32. Nd4 {(Nd4 Kh6 Nxf5+ gxf5 Rxf5 Rb3+ Kg4
+Rxa3 Rxg5 Rxg3+ Kxg3 Kxg5) 0.00/63 19} Bc1 {(Bc1) 0.00/28 22}33. g4 {(g4 Rd2
+Nxf5 gxf5 gxf5 Bxa3 Nf6+ Kg7 Ne4 Rb2 Rd5 Rb5 Rxb5 axb5 Ke2 b4 Kd3 b3 Kc4 b2 Nc3
+Bd6 Kb3 Be5 Kxb2) 0.00/74 20} Rd2 {(Rd2) 0.00/26 13}34. Nxf5 {(Nxf5 gxf5 gxf5
+Bxa3 Nf6+ Kg7 Ne4 Rb2 Rd5 Rb3+ Kg4 Kf8 Rd7 Rb4 Kf3 Rb6 f6 Ke8 Rh7 Bb2 f7+ Ke7
+Nc5 Rf6+ Ke4) 0.00/62 21} gxf5 {(gxf5) 0.01/28 15}35. gxf5 {(gxf5 Bxa3 Nf4 Kg7
+Re6 a5 Re3 Bb2 Rb3 a4 Rxb7+ Kf6 Rb5 a3 Ra5 Be5 Rxa3 Kxf5 Nd3 Rxd3+) 0.00/47 13}
+Bxa3 {(Bxa3 Nf6+ Kg7 Ne4 Rd4 Ra5 Rd3+ Ke2 Rh3 Ra4 Kh6 Ra5 Kh5 Rd5 Rb3 Rd1 Bb2
+Rf1 Bd4 Kd2 a5 f6 Kg6 Kc2 a4) 0.32/21 15}36. Nc7 {(Nf6+ Kg7 Ne4 Rb2 Rd5 Rb5 Rxb5
+axb5 Ke3 b4 Kd3 b3 Kc4 b2 Nc3 b5+ Kxb5 b1=Q+ Nxb1) 0.00/54 14} Kg7 {(Kg7)
+0.18/24 35}37. Nxa6 {(Nxa6 Kf6 Re6+ Kxf5 Rb6 bxa6 Rxa6) 0.00/93 14} bxa6 {(bxa6)
+0.01/27 29}38. Ra5 {(Ra5 Kf7 Kg4 Kf6 Rxa6+ Rd6 Rxa3) 0.00/119 14} Bf8 {(Bf8)
+0.01/33 18} 39. Rxa6 {(Rxa6 Ba3 Rxa3) 0.00/128 13} Rd4 {(Rd4) 0.01/32 12}40.
+Rg6+ {(Ra2 Kf6 Ra6+ Kxf5) 0.00/120 13} Kf7 {(Kf7 Ra6 Bc5 Ra5 Rc4 Ra6 Rc3+ Ke4
+Re3+ Kf4 Re1 f6 Rf1+ Ke4 Rd1 Ra8 Bf8 Ra5 Re1+ Kf5 Rf1+ Ke4 Rb1 Kf4 Bh6+) 0.01/29
+10}41. Re6 {(Re6 Ba3 Ra6 Bc1 Ra7+ Kf6 Rh7 Kxf5) 0.00/120 12} Be7 {(Be7) 0.01/29
+16} 42. Rh6 {(Rh6 Rd6 Rxd6) 0.00/121 14} Bf6 {(Bf6) 0.01/27 16}43. Ke3 {(Ke3 Rh4
+Rxh4) 0.00/117 14} Rb4 {(Rb4) 0.01/29 19}44. Rg6 {(Rg6 Be7 Rc6 Rb5 Kf4 Rb3 Ra6
+Bd6+ Rxd6) 0.00/117 12} Rb1 {(Rb1 Rg2 Rb3+ Ke4 Rb4+ Kf3 Rb6 Ra2 Rb7 Ke4 Rd7 Kf3
+Rd3+ Ke4 Rd7) 0.01/28 18}45. Ke4 {(Kf4 Be7 Ra6 Rb4+ Kf3 Rb5 Kg4 Rb2 f6 Bxf6)
+0.00/126 13} Re1+ {(Re1+) 0.01/31 14}46. Kd3 {(Kd3 Re5 Rg2 Rxf5) 0.00/130 13}
+Ke7 {(Ke7) 0.01/31 19}47. Rh6 {(Rh6 Re5 Rh7+ Bg7 Rxg7+) 0.00/130 13} Ra1 {(Ra1)
+0.01/31 16} 48. Ke4 {(Ke4 Bg7 f6+ Bxf6) 0.00/122 13} Ra4+ {(Ra4+) 0.01/30 14}49.
+Kd3 {(Kd3 Ra1 Kc2 Rf1 Kb3 Rxf5) 0.00/115 11} Rb4 {(Rb4 Rh2 Kf7 Ke3 Kf8 Kf3 Rb3+
+Ke4 Kg8 Rg2+ Kf8 Ra2 Kg7 Ra7+ Kh6 Ra8 Kg7 Ra7+) 0.01/28 14}50. Rh7+ {(Rg6 Rf4
+Ke2 Rxf5) 0.00/131 11} Kd6 {(Kd6) 0.01/28 12}51. Rh5 {(Rh5 Rf4 Rh7 Rxf5)
+0.00/120 11} Ke5 {(Ke5 Rh1 Kd5 Ke3 Kd6 Kd3 Rb3+ Ke4 Ke7 Rh7+ Kf8 Kd5 Kg8 Rh2 Kg7
+Ke4 Kf7 Ra2 Rh3 Ra7+ Kg8 Ra6 Kg7 Ra2 Kg8) 0.01/23 14}52. Kc2 {(Kc2 Rf4 Rh6 Rxf5)
+0.00/128 10} Ke4 {(Ke4 Rh6 Rb6 Rg6 Rc6+ Kb3 Kd5 Rh6 Rc3+ Kb4 Be5 f6 Rc8 f7 Bd6+
+Kb5 Rb8+ Ka5 Kc6 Ka4 Ra8+ Kb3 Rf8 Kc4 Kd7) 0.26/19 14}53. Rh1 {(Rh1 Kxf5)
+0.00/131 11} Rb2+ {(Rb2+) 0.60/22 25}54. Kc1 {(Kc1 Rh2 Rxh2) 0.00/119 10} Rf2
+{(Rf2) 0.28/24 13}55. Rd1 {(Rd1 Rf3 Kc2 Rxf5) 0.00/119 9} Rh2 {(Rh2 Kb1 Rb2+ Kc1
+Rf2 Rg1 Rh2 Rg4+ Kd3 Rg3+ Kc4 Kd1 Rb2 Rg4+ Kd3 Rg3+ Kd4 Rg6 Ke5 Rg4 Ra2 Rg6 Rf2
+Kc1 Rf4) 0.20/21 11}56. Kb1 {(Kb1 Bd4 f6 Bxf6) 0.00/100 9} Rb2+ {(Rb2+) 0.12/25
+41} 57. Kc1 {(Kc1 Bd4 f6 Bxf6) 0.00/137 11} Rf2 {(Rf2) 0.12/25 18}58. Rh1 {(Rh1
+Kxf5) 0.00/145 9} Rg2 {(Rg2 Rh3 Ra2 Rg3 Kf4 Rg6 Ke5 Kd1 Rf2 Rg4 Kd5 Ke1 Rb2 Rg6
+Ke5 Kf1 Rc2 Rg4 Ra2 Rg6 Rb2 Ke1 Rb1+ Ke2) 0.02/23 21}59. Rf1 {(Rf1 Ra2 Rd1 Kxf5)
+0.00/120 8} Rh2 {(Rh2) 0.02/24 36}60. Rd1 {(Rd1 Bg5+ Kb1 Kxf5) 0.00/135 10} Ra2
+{(Ra2) 0.01/24 9}61. Kb1 {(Kb1 Rh2 Rg1 Rf2 Rg6 Rxf5) 0.00/109 8} Ra1+ {(Ra1+ Kc2
+Ra8 Kb3 Rc8 Re1+ Kd5 Rd1+ Ke5 Re1+ Kf4 Rd1 Rc7 Re1 Kg4 Rf1 Kg3 Re1 Kf4 Rd1 Ke4
+Re1+ Kd3 Rd1+ Ke3) 0.01/24 9}62. Kc2 {(Kc2 Rxd1) 0.00/73 3} Ra8 {(Ra8) 0.01/27
+17}63. Rf1 {(Rf1 Ra1 Rxa1) 0.00/127 10} Kd5 {(Kd5 Rd1+ Kc4 Kd2 Re8 Rc1+ Kd5 Rh1
+Rc8 Ke3 Kd6 Kf3 Ke7 Rh7+ Kf8 Ra7 Rc3+ Ke4 Kg8 Ra8+ Kh7 Ra7+ Kh6 Ra2 Kg7) 0.01/24
+9} 64. Rf4 {(Rf4 Ra2+ Kd3 Rf2 Rxf2) 0.00/125 9} Ke5 {(Ke5) 0.00/23 16} 1/2-1/2

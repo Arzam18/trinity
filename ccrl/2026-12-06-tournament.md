@@ -71,3 +71,29 @@ no win was missed.
   after 32.R5f3, +0.14 once queens came off (33.Qxf3), 0.00 by move 38.
 - JustBot's worst moves cost 0.12 (18...Nb4, 19...Ng4). From move 38 on
   the referee shows a dead draw to the end.
+
+## Games 33 to 65 (6-7 December): four draws and two losses; 5/11
+- #33 Lucerna - Trinity, draw at move 42 (Polish 1.b4 from the book;
+  level throughout, perpetual check).
+- #40 GOOB 3 - Trinity, draw at move 61 (Trinity +0.2 to +0.8 by its own
+  count for 50 moves, a locked position nobody could open).
+- #47 Pacer-Zero - Trinity, draw at move 64 (Najdorf 6.Bg5 forced line;
+  Pacer-Zero printed 0.00 from move 9, a known drawing line).
+- #54 Igel 3.9.0 - Trinity, LOSS as Black at move 37 (adjudicated). Book
+  gave White about +0.5 (referee); Trinity's king on g7 faced an h-file
+  attack after opposite castling. Referee (Stockfish 18, 1.5 s a
+  position): no blunder, a run of medium errors: 21...Nc5 (b4 better,
+  0.34), 25...Rh8 (Bh5, 0.33), 29...Rbc8 (Qb5, 0.43), 30...Rc3 (Qe8,
+  0.41): +0.5 to +1.4 by move 31, then the attack broke through.
+- #60 Trinity - Heimdall 1.5.2, LOSS as White at move 104. Queen's Gambit
+  with 8.O-O-O from the book, slightly worse for White (referee -0.3).
+  Referee: three middlegame errors, 19.Ne4 (Qe4 better, 0.60), 24.Qxc5
+  (Qd3, 0.43), 29.b3 (Rhc1, 0.67), to about -1; then 50 moves of defence
+  in a queen ending, 74.Kd4 Qxh5 lost the h-pawn, -2 by move 80, lost at
+  104. Heimdall also erred late (94...Qb1+ 1.06, 99...Bd8 0.73) but the
+  position stayed lost.
+- #65 Trinity - Luminex 6.7.0, draw at move 66 (Najdorf; Trinity +0.5 to
+  +1.4 by its own count to move 24, level from move 44).
+Pattern in both losses: worse from the book, then several 0.3-0.7
+errors in sharp middlegames (opposite-side castling), no single blunder.
+Trinity's own score read about twice the referee's (as in game 14).
