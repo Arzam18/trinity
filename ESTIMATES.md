@@ -262,6 +262,14 @@ network, and the second week merged nothing):
   on Trinity itself (second searches after reductions take 26.7% of
   all nodes): second-depth, started as one test at 8+0.08 with a cap
   of 36000 games that it reaches by itself.
+  2026-12-07, 7:10 am (pace routine): second-depth ended at its cap,
+  +1.37 +/- 1.86 after 36000 games, undecided: dropped by its rule
+  (ten candidates in a row have now ended between -2.2 and +2.1, none
+  above the +2.5 these bounds can show). No search test runs or starts
+  this morning: plan rows 7 and 10 and the low-clock cap are forecast
+  smaller still ("Deciding small gains"), and Scout's file of today
+  has no search idea. GitHub's time goes to the network lane: the
+  first student's test (ts900) starts now.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -1860,6 +1868,7 @@ was read in trinity-results (last runner log line covered), what was queued.
 - 2026-12-04 6:10 pm PST (Session): no new log line since "13:54 SLEEP". Queued after the advisor's note that Ayman approved 4f5cc6678f at 4:25 pm: 2026-12-04-03 hello (its STARTED line shows the approved commit), 2026-12-04-04 kb16.ps1 -Hidden 2048 -KingBuckets 8 -Branch net-teacher2048 -Tag teacher2048 -DryRun (about 10 minutes; the first time a 2048 network is trained, saved and loaded on the PC with this script), 2026-12-04-05 the new teacher: kb16.ps1 -Hidden 2048 -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Branch net-teacher2048 -Tag teacher2048 -Wdl 0.25 -Resume (runner rule 18: parts of up to 373 superbatches, any idle slot of 85 minutes or more). Predictions are in "Plan after 1.2", A NEW TEACHER FIRST (6). No script changed between the approved commit and main.
 - 2026-12-05 6:21 am PST: read up to "2026-12-05 06:04 SLEEP" (the Session logged the Friday pair, +109 +/- 8, and the queueing of 4 December). Overnight: hello 6:10 pm and the 2048 dry run 6:16-6:18 pm DONE (approved commit 4f5cc6678f); the new 2048 teacher (2026-12-04-05) trained in three parts under runner rule 18, each PAUSED at the deadline as planned: 0 to 373 (6:19 pm-12:29 am), 373 to 629 (12:30-5:04 am), 629 to 674 (5:05-5:56 am). 674 of 900 superbatches done, 68.4 seconds each (predicted 72; running loss 0.0093); about 226 left, about 4.5 hours, so one more part in the next idle slot of that length (the prediction said three parts of 373, 373 and 154; the last two were cut short by the 6:55 am deadline). Each part's checkpoint note is in trinity-results nets/. The 5:56 am part ended with a harmless git message ("unable to get credential storage lock") after its note was saved. GitHub, last 24 hours: cont4 #147 -0.58 +/- 3.70 after 9000, undecided; probcut #148 +2.08 +/- 3.74 after 9000, undecided (both inside their predictions; continuing is the pace routine's call). No approval pending (4f5cc6678f; no script changed since). Nothing new queued: the teacher's job stays in the queue and continues by itself.
 - 2026-12-05 7:18 am PST (pace routine, Session): no log line after "06:04 SLEEP ... wake timer set for 07:30". The teacher's time against the prediction of 4 December: 72 seconds a superbatch predicted, about 60 to 68 measured (373 superbatches in 371 minutes, builds included); every part ended before 6:55 am, as the changed script planned (parts of 373, 256 and 45; the forecast of "373, 373, 154" did not allow for the 6:55 deadline). The trial run took 2 minutes and passed: a 2048 network trains, saves at the right size and loads in the branch's engine on the PC. Left: about 226 superbatches, about 4.5 hours, in the PC's next idle time after 7:30 am; queued behind it (routine step 5): ten PC chunks of the combined candidate, 2026-12-05-01 to -10 (scripts/sprt.ps1 -Dev combo-1205 -Base base-1203 -Rounds 1000 -TestId combo-1205; 2000 games and about an hour each at 8+0.08, the same clock as GitHub's), for the PC's idle time after the teacher is done. Scout's file of 5 December, for the record: the 17 games lost on time in the three Friday runs are explained (games against Hobbes are never stopped early because Hobbes prints small numbers, so both sides live on the increment for dozens of moves; 15 of the 17 were already lost; cost to main under 0.1 Elo; no Friday number needs correcting); its low-clock cap is an optional safety change, not started; ending-scale's build does what its numbers intended; for the teacher's gate the opponent is today's 1024 network as a file inside the same October engine (Scout runs the match if the network is on GitHub and the match has not been run when its next run starts).
+- 2026-12-07 7:10 am PST (Session, with the pace routine; Ayman at 7:05 am: "pc is free today .. plan something"): read up to "2026-12-06 19:54 SLEEP (nothing queued can start now)" (the check-in's line of 6:21 am covers the night). PLAN FOR THE PC TODAY, queued now: (1) twelve test chunks of the first student, 2026-12-07-01 to -12 (scripts/sprt.ps1 -Dev net-ts900-main -Base base-1203 -Rounds 1000 -TestId ts900; about an hour and 2000 games each), which with GitHub's games give the student's verdict by tonight or tomorrow morning; (2) behind them, 2026-12-07-13, the second student's training (tsw14, result weight 0.14; about 7.6 hours in parts), tested only if the first ends near zero or passes. Both use approved scripts with parameters the approved versions accept (approved commit c39f035aff; no script changed since). second-depth is closed (the check-in logged it: +1.37 +/- 1.86 after 36000, undecided at its cap, dropped). Scout's file of 7 December: the scale check is done (1.093, EVAL_SCALE 110), acted on in the student's test build.
 - 2026-12-06 7:25 am PST (Session): the GitHub test can now continue by itself (.github/workflows/sprt.yml, new optional field "cap", a total number of games). After each run, while the result is undecided and one more run still fits under the cap, it starts its own next run; it stops on a pass, a fail, the cap, an illegal move or crash, or a run that played less than half its games. Without a cap nothing changes. Tried live with the test base against itself, 100 games a run, cap 200: run #152 ended undecided and started #153 by itself ("Continues by itself: the next run starts now"); #153 added its games to #152's and stopped ("one more run of 100 games would pass the cap of 200"). The decision step was also tried on eight made-up cases here. The two trial result files (sprt-152.txt, sprt-153.txt) are taken out of test-results again so that no list shows them as tests; the next real test is #154. From now on a test whose row names a cap is started with that cap and needs no morning continuation; the routine must not continue such a test by hand as well. Also new: cloud/eval_scale.py, the one-minute scale check Scout asked for (tried: today's network against itself 1.000; the 2048 teacher against main 1.010).
 - 2026-12-06 7:15 am PST (pace routine, Session): read up to "06:04 SLEEP ... wake timer set for 07:30" (the check-in's line of 6:21 am covers the night). ts900's first part: 334 superbatches in 162 minutes, as the script planned for its 209 minutes (forecast 334). combo-1205's final pooled figure is in its row. Scout's file of 6 December, acted on: (1) before ts900's screen, the one-minute scale check Scout asks for (mean size of the raw eval number, student against main, on the held-out positions; Scout expects 1.05 to 1.10 because the re-scoring blended in the teacher's raw number, which runs larger than the old scores); if the ratio is near 1.08 the student's test build gets EVAL_SCALE 120 divided by the ratio, fixed before its first game; (2) a second student is tried only if the first ends near zero, and then with -Wdl 0.14 at blend 50 (Scout's reasoning: the teacher's half already carries game results), not another blend; (3) the wide network as a playing network: no case, agreed. Advisor's file ccrl/2026-12-06-tournament.md: Trinity 1.2.0 has 2.5 of 4 in its first CCRL tournament (too few games to read). Nothing new is queued for the PC: the student continues by itself, and its test chunks can only be queued once its network exists.
 - 2026-12-06 2:50 am PST (Session, on Ayman's "Status"): read up to "02:02 STARTED 2026-12-05-09". Since 4:25 pm: hello 4:41 pm (approved commit c39f035aff); re-scoring trial 5:28 pm DONE; re-scoring 5:29 to 6:14 pm DONE (46 minutes); test chunks 2026-12-05-01 to -08 DONE, 58 minutes each, the ninth running. Queued at 2:48 am, ahead of what is left: 2026-12-06-01, the student's training (ts900). The tenth chunk is taken out (the test's cap is reached with the ninth). GitHub: #151 finished 8:02 pm (combo-1205, 18000 games: +0.25 +/- 2.64). CCRL (advisor's file ccrl/2026-12-06-tournament.md): Trinity 1.2.0 plays its first CCRL games in a 12-engine tournament, 44 games.
@@ -2858,6 +2867,43 @@ Added 3 December, afternoon:
   Then the usual network path: held-out loss and the 400-game screen
   in the cloud, the test against main, and only on a pass the v2
   check, calibration, a re-tune and Ayman's OK.
+  THE STUDENT IS TRAINED (6 December, 7:54 pm; job 2026-12-06-01 in
+  three parts, 7.6 hours, forecast 7.5): trinity-results
+  nets/net-ts900-20261206-0300.nnue; final running loss 0.0075.
+  SCALE (Scout, 7 December, with cloud/eval_scale.py on all 150,000
+  held-out positions): the student prints numbers 1.093 times main's
+  (1.10 by a second way, from game results); Scout had forecast 1.05
+  to 1.10. So its build gets EVAL_SCALE 110 instead of 120, fixed
+  before the first game, not chosen between two tries.
+  THE STUDENT'S TEST, set before any game (Session, 7 December, 7:10
+  am): branch net-ts900-main (be6f20b) = main's engine with the student
+  network and EVAL_SCALE 110; bench 869842 (958222 at 120; both as in
+  Scout's builds; unit tests and the 18 UCI checks pass). Against
+  base-1203 (main's engine with main's network). GitHub, 8+0.08, [0,
+  5], 9000 games a run, continuing by itself to 36000. PC chunks at
+  the same clock (2000 games each, test id ts900) are pooled with them
+  under the pooling rule, up to 60000 pooled games in all (the cap of
+  this test); the verdict is read from the pooled games. The 400-game
+  screen is folded into the first run: a clearly losing network fails
+  this test by itself within it. A pass is NOT merged by the routine:
+  v2 check, a same-night calibration with main and 1.0.0, a re-tune
+  (the scale among its values), then Ayman's OK. A fail closes this
+  recipe. Undecided at the cap counts as "near zero" and brings the
+  second student to its test.
+  THE SECOND STUDENT (tsw14), trained on the PC's spare time of 7
+  December (Ayman: "pc is free today .. plan something"), behind the
+  first student's test chunks: the same re-scored positions and recipe
+  with ONE change, result weight 0.14 instead of 0.25 (Scout, 6
+  December: half of each new score already carries the teacher's own
+  0.25 share of game results, so the student's total share is about
+  0.34 at 0.25 and about 0.25 at 0.14; November's weight curve peaked
+  near 0.22). `tools/net/kb16.ps1 -KingBuckets 8 -Seed 20261019
+  -Superbatches 900 -Tag tsw14 -Wdl 0.14 -Rescored -Resume`. It is the
+  second arm of the same experiment, not a new one: it is TESTED only
+  if the first student ends near zero or passes, after its own scale
+  check; if the first fails outright it is not tested. Forecast,
+  before training: against the first student -2 to +4 (Scout);
+  against main -5 to +12, middle +3.5, 30% to pass.
   FORECAST for the student (ts900 against main), written before any
   re-scoring: self-play -6 to +12, middle +3; 30% to pass [0, 5]
   (before the gate: -8 to +10 and 25%; raised a little because the
