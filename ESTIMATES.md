@@ -2880,7 +2880,8 @@ Added 3 December, afternoon:
   network and EVAL_SCALE 110; bench 869842 (958222 at 120; both as in
   Scout's builds; unit tests and the 18 UCI checks pass). Against
   base-1203 (main's engine with main's network). GitHub, 8+0.08, [0,
-  5], 9000 games a run, continuing by itself to 36000. PC chunks at
+  5], 9000 games a run, continuing by itself to 36000: SPRT #158 (run
+  id 47850787238), started 7 December 7:10 am Pacific. PC chunks at
   the same clock (2000 games each, test id ts900) are pooled with them
   under the pooling rule, up to 60000 pooled games in all (the cap of
   this test); the verdict is read from the pooled games. The 400-game
