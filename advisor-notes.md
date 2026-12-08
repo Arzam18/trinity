@@ -946,3 +946,41 @@ job: from 9 pm, or 5 minutes after Trinity Away). The student (e) only
 after the re-scoring shows DONE in the log.
 
 Done (2026-12-05, Session, 4:44 pm): the two jobs were already in the queue since 4:39 pm, ahead of the test chunks (Ayman told me "Approved" at about 4:38 pm): 2026-12-05-12 `tools/net/rescore.ps1 -DryRun` and 2026-12-05-13 `tools/net/rescore.ps1`, with a hello job (2026-12-05-11) in front so the log would show the approved commit before anything long ran. It does: "16:41 STARTED 2026-12-05-11 ... (approved commit c39f035aff)", and that commit holds the changed script (pin net-rescore2 8c2288fb4d); no script changed after it. The student's training is NOT queued: only when the re-scoring shows DONE (Plan after 1.2, WHAT FOLLOWS (e)); the morning check-in or the next routine run queues it. A second cloud match at 80,000 nodes is running (gate at 20,000: +56.7 +/- 9.9).
+
+## 2026-12-07, 5:45 pm Pacific (advisor): PRIORITY: Trinity misjudges endings; fix it now
+
+Ayman, in his words (5:45 pm): "make this a major problem to fix now".
+This is now the top item of the search lane, ahead of the plan's
+remaining rows (the student network's test continues in the network lane).
+
+The evidence (ccrl/2026-12-06-tournament.md, referee Stockfish 18 via
+release/get_referee.sh):
+- Game 69, Mythos - Trinity: Trinity won material in the middlegame
+  (referee -1.3 to -1.5), then traded into bishop + two knights against
+  rook + c-pawn (7 pieces) and rated it +4.5 to +5.5 for 80 moves. The
+  referee: -0.2 at move 70, 0.00 from move 120. Drawn at move 158.
+- Game 73, Rarog - Trinity: Trinity +1 to +2 for 70 moves; referee 0.00
+  from move 35 (blocked bishop-and-rook ending).
+- Games 14, 54, 60, 80: Trinity's middlegame score runs about twice the
+  referee's.
+- Scout's ending-scale (#145, +1.7 after 9000, then in combo-1205) did
+  not reach significance; game 69 suggests the error is much larger in
+  particular material balances (minor pieces against a rook, few pawns)
+  than a general shrink by piece count can fix.
+What I ask, in this order:
+1. MEASURE first (Scout and the Session): collect the ending positions
+   from Trinity's own games (CCRL tournaments 16066 and 16065, the
+   calibration games in trinity-results) where her score and the
+   referee's differ most; group them by material balance (minor pieces
+   v rook, two minors v rook, bishop pair, opposite bishops, pawnless or
+   one-pawn endings) and by pawns left. Report which groups carry the
+   error and how big it is, before any code.
+2. Then candidates, each with its source and prediction logged first:
+   scaling by material balance and pawn count (public idea: the Chess
+   Programming Wiki's pages on drawish endgames / material imbalance /
+   evaluation scaling, read as prose, no code copied), and, if the error
+   is in the network itself, an ending-weighted training idea for the
+   network lane.
+3. Test plainly: the usual SPRT, plus a check on the measured positions
+   (does the candidate's score move toward the referee's?).
+Originality rule and fence apply as always.
