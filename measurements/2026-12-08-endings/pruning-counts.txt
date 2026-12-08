@@ -1,0 +1,24 @@
+Did ending-pawns change how often the search prunes? (advisor's note of 8 December, 3:15 pm, approach 1: "check first")
+Main and ending-pawns, each built in a scratch copy with counters on every score-keyed pruning rule
+(pruning-count-patch.py; nothing committed to the engine), the same held-out positions searched to depth 14
+(pruning-count-run.py, every 30th position of the group). 8 December 2026, 3:40 pm.
+
+                                                     6 to 9 pieces (764)      10 to 13 pieces (738)    18 to 25 pieces (200)
+                                                     main     ending-pawns    main     ending-pawns    main     ending-pawns
+nodes for the same depth (millions)                  156.2    131.8 (-16%)    153.8    152.7 (-1%)     50.1     48.6 (-3%)
+reverse futility: cut-offs per node where it applies 52.3%    51.6%           56.8%    55.4%           58.6%    58.6%
+null move: tried per node where it applies           12.2%    11.9%           12.2%    12.2%           11.0%    11.1%
+null move: cut-offs per try                          58.5%    59.0%           55.0%    56.6%           55.4%    55.5%
+late move pruning: per quiet move asked              10.5%    10.8%            9.6%     9.9%            9.0%     9.0%
+futility: per quiet move asked                        2.10%    1.94%           3.14%    2.98%           4.14%    4.11%
+singular searches per 1000 nodes                      5.3      5.1             6.1      5.6             5.2      5.2
+singular: extensions per search                      54.0%    51.1%           56.4%    54.8%           51.8%    51.4%
+aspiration re-searches per position                  14.4     10.1            17.9     15.3            22.0     21.7
+quiescence calls per node                            24.6%    25.3%           24.6%    25.9%           37.8%    37.3%
+
+Reading: every pruning rule fires at nearly the same rate with the table as without it (the largest change:
+futility 2.10% to 1.94% of quiet moves at 6 to 9 pieces). The search is not shallower: it needs 16% fewer nodes
+for the same depth at 6 to 9 pieces, with 30% fewer aspiration re-searches, because the shrunk scores are
+coarser (depth-check.txt). So the pruning margins are not where ending-pawns lost; what changed is the
+judgement itself: which endings she steers to, and the small differences inside an ending that the shrinking
+wipes out. (How many Elo each of those two cost cannot be read from counts.)

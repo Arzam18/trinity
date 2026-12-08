@@ -329,8 +329,11 @@ code, commit logs, test logs or forum posts; first principles and
 science from outside computer chess only.)
 This section overrides any older wording of the rule in a scheduled
 task's stored instructions (for example the daily Scout run's "ABSOLUTE
-RULE — NO COPYING", which still has the 13 October text and can only be
-edited from its own conversation).
+RULE — NO COPYING", which had the 13 October text until 8 December 2026:
+Ayman asked Scout in its own conversation, and Scout replaced that
+paragraph with the rule of 3 December at 3:17 pm; scout/2026-12-08-2.md.
+Its stored text still names the old top-100 goal, which rule 1 here
+overrides).
 
 ## Fence against other engines' code (owner, 3 December 2026: "build the fences first")
 
