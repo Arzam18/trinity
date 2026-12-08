@@ -1,0 +1,13 @@
+SPRT test #160, finished 2026-12-08 03:16 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/47942333195 (run id 47942333195)
+Continues run id 47899604939; the totals below include it.
+SPRT RESULT: FAILED - 'net-ts900-main' is not stronger than 'base-1203'
+Where: GitHub Actions, 5 of 5 jobs finished (plus an earlier run)
+Test: net-ts900-main (bench 869842) vs base-1203 (bench 948275), tc 8+0.08, bounds [0, 5]
+Games: 27000, Wins: 6351, Losses: 6364, Draws: 14285, Points: 13493.5 (49.98 %)
+Ptnml(0-2): [123, 3287, 6706, 3248, 136]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: -0.17 +/- 2.19, nElo: -0.32 +/- 4.14
+LLR: -3.15 (-2.94, 2.94) [0.00, 5.00]
+Does not continue by itself: the test is decided.
