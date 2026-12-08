@@ -139,3 +139,15 @@ Trinity's score runs far above what the position is worth.
   then a rook ending with White's pawn on a7, a known draw (0.00 from
   move 78). A chance thrown away in one move, and again her own score
   far above the referee's.
+
+## Game 105 (8 December, live page; file 106): LOSS as White to GOOB 3; 8/18
+- #105 Trinity - GOOB 3, LOSS at move 54. Richter-Veresov (2.Bg5) book,
+  Trinity about -0.4 (referee) after the book and level by move 33.
+  34.Qb1 (Qc1 better, 0.55) let 34...Rd2 and 35...Nxd4 in; even so the
+  referee had it level again at move 44 (queen and two passed pawns
+  against rook, bishop and a passed a-pawn on a2). Then her king walked
+  the wrong way: 45.c6 (Kd4, 0.60), 46.Ke3 (Kd4, 1.34), 49.Kb6 (d6,
+  1.56): from 0.00 to -2.9 in five moves, lost at 54. GOOB also erred
+  (45...Bf5+, 1.31) but she gave it back at once. A sharp race ending,
+  misjudged move by move: another ending, though not the over-optimism
+  kind; her score said -1.1 to -2.0 here, close to the referee's.
