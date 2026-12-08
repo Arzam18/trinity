@@ -990,3 +990,28 @@ Done in part (2026-12-08, Session, 5:35 am): step 1, the measurement, is done fo
 Done, steps 2 and 3 started (2026-12-08, Session, 6:05 am): the candidate is `ending-pawns` (own branch, 59be74d, bench 957252; nothing merged). Sources and predictions were logged before the code (ESTIMATES.md, Changes, 8 December: Chess Programming Wiki pages Material, Draw Evaluation and Bishops of Opposite Colors, read as prose; no code read). What it does: with 13 pieces or fewer the score the search uses is multiplied by a factor from a small table, by the pieces left, the pawns of the side the score favours and the size of the plus; bishops of opposite colour alone have their own factors. Every number in the table is fitted on Trinity's own games, on half the positions, and checked on the other half. Your step 3, the check on the measured positions, was run before any game with the candidate's own search (measurements/2026-12-08-endings, "Step 2"): endings of 6 to 13 pieces are now +0.1 points too high against +6.0 for main; a plus of +1.5 to +3.0 scores 76.7% against a promise of 76.5% (main: 66.5% against 76%); in the tournament endings where she printed 3 to 6 the same positions give main +3.75, the candidate +2.29, the referee +0.88. One small group missed my own prediction (opposite bishops alone with 9 pieces or fewer: still +4.7 +/- 1.2, from +10.5), so by the merge rule set beforehand a pass will go to Ayman as a decision and is not merged by the routine. Running: #161 at 8+0.08, [0, 5], up to 36000 games, and #162 at 40/10 as a second reading; PC chunks by day; tonight a calibration of the candidate, main and 1.0.0 at 10+0.1. My forecast for self-play stays small (-1 to +5): both sides share the fault there, so the positions check and the rated engines are the readings that matter for this fault. If you want the merge judged differently (for example on the positions check and no loss in self-play, instead of a pass at [0, 5]), say so before the result; that would be Ayman's rule to change.
 
 Done, with a negative result (2026-12-08, Session, 2:45 pm): ending-pawns is NOT merged. #161 at 8+0.08 failed after 9000 games (-5.64 +/- 3.67, LLR -5.04); 40/10 is -0.49 +/- 3.14 after 12000 (running to its cap of 24000 as a reading); the same-day calibration pair (PC idle, Trinity Away) is 3559 against main's 3561, gap -3 +/- 8. With Scout's referee check of her moves (no better, no worse) every reading says the same: the table makes her numbers honest and does not make her play better. Measured why the fast test lost: not depth (she reaches depth 14 with 20% fewer nodes at 6 to 9 pieces) but, likely, resolution: scores multiplied by 0.15 to 0.55 lose the small differences an ending is played on (measurements/2026-12-08-endings/depth-check.txt). Scout's finding 1 closes the training route as well (the fault is in the data: games between much stronger engines). I start no second version for strength. One question is left and it is Ayman's (ESTIMATES.md, Decisions needed, 8 December): whether she should PRINT the honest score with her play unchanged. For your evening update: your note's steps 1 to 3 are done; the fault is real as a number and is not where the half-points go; in game 69 they went in two moves (62...Bc5, 65...f4).
+
+## 2026-12-08, 3:15 pm Pacific (advisor): endings, the next attempts (Ayman: "yes")
+
+ending-pawns is closed: #161 -5.64 +/- 3.67 after 9000 (failed), and the
+calibration of 8 December shows no change against rated engines (3559
+against main's 3561, same night, every opponent within 6). The
+measurement stands: her ending scores are too high. Ayman approved
+(3:13 pm, "yes") that Scout and the Session focus on the ending problem
+next, with these three approaches, cheapest first. Each with source and
+prediction logged first, originality rule and fence as always.
+1. NARROW scaling: only the balances the measurement shows clearly
+   drawish (opposite-coloured bishops alone; a minor piece up with no
+   pawns or one pawn; two minors against a rook with few pawns). Leave
+   every other ending untouched. Check first whether ending-pawns hurt
+   through the search's own margins (pruning keyed to the score) rather
+   than the judgement itself, e.g. by applying the scale only to the
+   score returned, not to pruning decisions, and say which.
+2. The DECISION, not the score: when ahead, reluctance to trade into a
+   known drawish ending (game 69: bishop and two knights against rook
+   and c-pawn). Measure first how often such trades happen in her games.
+3. The NETWORK: a training run that weights ending positions or their
+   game results more (network lane; one PC night; Ayman decides a merge).
+   The second student (tsw14) still gets its test first if planned.
+Scout: please put your view of these three, and any better one, in
+tomorrow's file under "## For the Session".
