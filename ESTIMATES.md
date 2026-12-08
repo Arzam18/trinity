@@ -287,6 +287,18 @@ network, and the second week merged nothing):
   prediction, so by its merge rule a pass is Ayman's decision, not
   the routine's. PC: six chunks by day (TestId endpawns), and
   tonight the calibration of ending-pawns, main and 1.0.0.
+  2026-12-08, 7:15 am (pace routine): ending-pawns is the lane's one
+  test: #161 (8+0.08) and #162 (40/10) are both in their first run
+  since 6:03 am (about four hours a run), no result file yet; they
+  continue by themselves. Nothing else is started: the next endings
+  candidate waits for this one's reading, and the two tests use the
+  GitHub time. Read: Scout's second file of 7 December (plan row 10,
+  the hash table: its figure corrected in the plan; about +1 at CCRL
+  that no test of ours can show unless its cost per node comes under
+  1%; not started). Scout's file of today was not in at 7:11 am. No
+  new advisor note; the priority note of 7 December is marked.
+  The second student (tsw14) stays untested by its rule, so Scout's
+  forecast for its scale (1.00 to 1.03) is not measured.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -1373,6 +1385,12 @@ network, and the second week merged nothing):
   first student's test started (ts900 against main, GitHub #158 with
   twelve PC chunks queued); the second student's training queued for
   the PC's spare time.
+  Updated 8 December, 7:15 am (pace routine): week of 7 December so
+  far: 1 candidate written (ending-pawns, the endings fault; tests
+  #161 and #162 running since 6:03 am), 0 tested to an end, merged
+  0. Network lane: the first student FAILED (ts900: pooled -0.62 +/-
+  1.62 after 51000 games); the second (tsw14) is trained and, by its
+  rule, not tested; teacher-student in this form is closed.
 
 ### Speed profile on game positions (28 October; owner with the advisor)
 
@@ -2606,7 +2624,7 @@ game. Cost is GitHub time; none needs the PC.
 | 7 | Upcoming repetition | search | Wiki, Repetitions: https://www.chessprogramming.org/Repetitions ; M. van Kervinck, "A fast software-based method for upcoming cycle detection in search trees", 2013 | See one move earlier that a repetition can be forced, and score it as a draw at once. | 0 to +4 | 15% | 1 test [0, 5]; about a day of code |
 | 8 | Staged move generation | speed | Wiki, Move Generation: https://www.chessprogramming.org/Move_Generation | Produce the stored best move, then the captures, then the quiet moves in turn, so a cut-off saves producing the rest. | 0% to 4% faster; 0 to +4 | 20% | 1 test [-4, 1]; a large rewrite of the move loop, so the highest risk of a bug |
 | 9 | Reduce more when the stored best move is a capture | search | Wiki, Late Move Reductions ("heuristic reductions"): https://www.chessprogramming.org/Late_Move_Reductions | Search the other moves a little less deep when the stored best move is a capture. | -2 to +4 | 15% | 1 test [0, 5]; a small change to a settled rule |
-| 10 | Hash table with several entries per slot | search | Wiki, Transposition Table (buckets, replacement schemes): https://www.chessprogramming.org/Transposition_Table | Keep three or four positions per slot and replace the least useful one. | -2 to +4 | 10% | 2 tests (8+0.08 and 40/10). A two-slot trial in October was a wash, and at CCRL's settings one search fills only 12 to 14% of the table (Scout, 2 December). |
+| 10 | Hash table with several entries per slot | search | Wiki, Transposition Table (buckets, replacement schemes): https://www.chessprogramming.org/Transposition_Table | Keep three or four positions per slot and replace the least useful one. | -2 to +4 | 10% | 2 tests (8+0.08 and 40/10). A two-slot trial in October was a wash, and at CCRL's settings one search fills only 12 to 14% of the table (Scout, 2 December). CORRECTED by Scout, 7 December (scout/2026-12-07-2.md): that figure was for half the real search; at CCRL's real size (about 20 million nodes a move, 256 MB) one search rewrites 25% of the table. Counted there: the full table costs Trinity 4.4% of its nodes, this row would save 2.7%, and a plain version costs about 1.5% in speed: about +1 at CCRL and about -1 in the fast test. Scout: worth its tests only if the cost per node comes under 1% (speed checked on replayed games before any game); if tested, Hash 2 for both engines at 8+0.08 has CCRL's table pressure (Scout's forecast there 0 to +5, middle +2, one chance in four). Not started (pace routine, 8 December): the endings fault comes first |
 
 Row 1 (lazy updates): DROPPED 3 December by measurement, no games: the
 same search, 3% to 10% slower at every hash size (Changes, lazy-acc).
