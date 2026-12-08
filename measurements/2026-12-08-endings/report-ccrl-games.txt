@@ -1,0 +1,29 @@
+positions with both scores: 1412 (endings of 2 to 13 pieces: 1412, middlegame reference 0)
+
+Endings (13 pieces or fewer), all balances together
+Trinity's plus        n    Trinity    referee  scored referee says +0.5 or less
++0.5 to +1.5        190      +0.82      +0.15     50%                    89%
++1.5 to +3.0        149      +2.44      +0.57     57%                    52%
++3.0 to +6.0        183      +4.19      +0.88     65%                    42%
++6.0 to +more        50     +10.27      +3.12    100%                     0%
+
+By balance of pieces, where Trinity shows +1.5 or more (sorted by the share the referee calls +0.5 or less)
+balance of pieces (pawns aside)                           n   Trinity   referee  scored referee<=0.5  too high
+other: BNN v R                                           82     +4.14     +0.20     50%         100%     +nan
+rooks and equal minors                                   32     +1.88     +0.39     50%          84%     +nan
+rook v rook                                              65     +6.97     +1.83     67%          66%     +nan
+other: QB v QN                                           30     +3.96     +1.35    100%           0%     +nan
+other: QN v RBN                                          31     +4.16     +1.98    100%           0%     +nan
+queen v queen                                            69     +2.59     +0.92     50%           0%     +nan
+('too high': what a plus of that size scored in the middlegame, minus what it scored here, in points of a hundred)
+
+The same by pawns left on the favoured side (Trinity +1.5 or more)
+balance of pieces                                    pawns       n   Trinity   referee  scored referee<=0.5  too high
+other: BNN v R                                       0          82     +4.14     +0.20     50%         100%     +nan
+other: QB v QN                                       3+         30     +3.96     +1.35    100%           0%     +nan
+queen v queen                                        2          57     +2.51     +0.95     50%           0%     +nan
+rook v rook                                          3+         55     +5.51     +1.12     61%          78%     +nan
+
+Exact piece sets with the largest share of 'Trinity +3.0 or more, referee +0.5 or less' (at least 15 such positions)
+pieces (favoured v other), pawns          n   referee<=0.5   scored
+BNN v R, pawns 0 v 1                     76       76 (100%)      50%

@@ -3,7 +3,7 @@
 and from the games' results, by balance of pieces and by pawns left
 (advisor's note of 7 December 2026).
 
-  python3 -I cloud/endings_report.py <positions.jsonl> <trinity.jsonl> <referee.jsonl>
+  python3 -I cloud/endings_report.py <positions.jsonl> <trinity.jsonl> <referee.jsonl> [--min-pieces 6]
 
 positions.jsonl: fen, and either "res_white" (the game's result for White)
 or "res_trinity" with Trinity to move; trinity.jsonl and referee.jsonl:
@@ -62,9 +62,12 @@ def main():
         rows.append({"fen": fen, "pieces": sum(ch.isalpha() for ch in parts[0]), "t": abs(t), "r": ref[fen] if fav_stm else -ref[fen],
                      "res": res_stm if fav_stm else 1.0 - res_stm, "klass": klass(fav, oth, ocb), "fp": fp, "op": op,
                      "sig": "%s v %s" % (fav, oth), "half": int(parts[4])})
+    # --min-pieces N leaves out the smallest endings: with 5 pieces or fewer
+    # the tablebases give Trinity the exact answer in real games.
+    min_pieces = int(sys.argv[sys.argv.index("--min-pieces") + 1]) if "--min-pieces" in sys.argv else 2
     mid = [r for r in rows if 18 <= r["pieces"] <= 25]
-    end = [r for r in rows if r["pieces"] <= 13]
-    print("positions with both scores: %d (endings %d, middlegame reference %d)" % (len(rows), len(end), len(mid)))
+    end = [r for r in rows if min_pieces <= r["pieces"] <= 13]
+    print("positions with both scores: %d (endings of %d to 13 pieces: %d, middlegame reference %d)" % (len(rows), min_pieces, len(end), len(mid)))
 
     # What a plus of each size scored in the middlegame: Trinity's "promise".
     refbins = collections.defaultdict(lambda: [0, 0.0])

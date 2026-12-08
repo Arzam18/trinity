@@ -270,6 +270,12 @@ network, and the second week merged nothing):
   smaller still ("Deciding small gains"), and Scout's file of today
   has no search idea. GitHub's time goes to the network lane: the
   first student's test (ts900) starts now.
+  2026-12-08, 5:35 am (Session): no search test is running. The lane's
+  top item since the advisor's note of 7 December, 5:45 pm, is the
+  endings fault; its step 1, the measurement, is done this morning
+  (section "Endings" below the plan; measurements/2026-12-08-endings).
+  A candidate follows only after that note's order: measured first,
+  then source and prediction, then code.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -2987,6 +2993,42 @@ no decision is asked today):
   on our estimate). The network lane is where a gain of that size can
   come from. Advice: decide between (A) and (B) after the student's
   result is in, not before.
+
+## Endings: Trinity's score is too optimistic (advisor's priority note of 7 December; measurement of 8 December)
+
+Step 1 of the note, measured before any code. Full report, data and
+tools: measurements/2026-12-08-endings/README.md.
+- What: all 45,026 ending positions of 6 to 13 pieces from Trinity's
+  own calibration games (the held-out file, with each game's result),
+  scored by today's main (20,000 nodes) and by the referee (100,000
+  nodes), grouped by balance of pieces and by pawns; and the 1,412
+  ending positions of the 78 CCRL tournament games with the score she
+  printed.
+- Result. A plus of +1.5 to +3.0 scored 67% in these endings against
+  76% for the same plus in the middlegame; the referee calls half of
+  those positions +0.5 or less. The error grows as the favoured side's
+  pawns go: at +1.5 to +3.0 it is 19 points with no pawn, 13 with one,
+  10 with two, 8 with three, 7 with four or more; at +3.0 to +6.0 it is
+  19, 9, 6, 2, 2. Bishops of opposite colour alone: 20 and 13. The
+  balances the advisor named are too high too (two minors against a
+  rook 9 to 11, queen against rook with or without a minor 7 to 14, a
+  minor piece up with one pawn or none 10 to 16) but most of the error
+  is in the common endings, because there are so many of them.
+- Tournament games: at +3.0 to +6.0 Trinity printed +4.19 on average
+  where the referee has +0.88, and 42% of those positions the referee
+  calls +0.5 or less. Bishop and two knights against rook (the Mythos
+  game): +4.14 against +0.20.
+- Reading: one general fault with a clear shape, plus two special
+  cases (opposite bishops; a piece advantage with almost no pawns). It
+  is the shape Scout's ending-scale had, which was worth about +1 in
+  self-play; new here are the stronger side's pawns and the opposite
+  bishops, and the point that self-play may hide the gain because both
+  sides share the fault.
+- Next (step 2, nothing coded yet): a scaling by the stronger side's
+  pawns and for opposite bishops, fitted on half of these positions and
+  checked on the other half and on the tournament positions; tested by
+  the usual self-play test AND against the rated engines, with the
+  prediction and the published source logged first.
 
 ## Planned, not started
 
