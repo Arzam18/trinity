@@ -66,6 +66,19 @@ def main():
     end = [r for r in rows if r["pieces"] <= 13]
     print("positions with both scores: %d (endings %d, middlegame reference %d)" % (len(rows), len(end), len(mid)))
 
+    # What a plus of each size scored in the middlegame: Trinity's "promise".
+    refbins = collections.defaultdict(lambda: [0, 0.0])
+    for r in mid:
+        b = refbins[min(r["t"], 1199) // 50]
+        b[0] += 1
+        b[1] += r["res"]
+
+    def promised(plus):
+        k = min(plus, 1199) // 50
+        while k > 0 and refbins[k][0] < 25:
+            k -= 1
+        return refbins[k][1] / refbins[k][0] if refbins[k][0] else float("nan")
+
     def line(sel):
         n = len(sel)
         mt = sum(min(r["t"], 1500) for r in sel) / n
@@ -73,6 +86,12 @@ def main():
         real = sum(r["res"] for r in sel) / n
         phantom = sum(1 for r in sel if r["r"] <= 50) / n
         return n, mt / 100, mr / 100, 100 * real, 100 * phantom
+
+    def gap(sel):
+        """Promised minus real score, in points of a hundred (needs the reference)."""
+        if not mid:
+            return float("nan")
+        return 100 * (sum(promised(r["t"]) for r in sel) - sum(r["res"] for r in sel)) / len(sel)
 
     if mid:
         print()
@@ -92,7 +111,7 @@ def main():
 
     print()
     print("By balance of pieces, where Trinity shows +1.5 or more (sorted by the share the referee calls +0.5 or less)")
-    print("%-52s %6s %9s %9s %7s %12s" % ("balance of pieces (pawns aside)", "n", "Trinity", "referee", "scored", "referee<=0.5"))
+    print("%-52s %6s %9s %9s %7s %12s %9s" % ("balance of pieces (pawns aside)", "n", "Trinity", "referee", "scored", "referee<=0.5", "too high"))
     groups = collections.defaultdict(list)
     for r in end:
         if r["t"] >= 150:
@@ -100,19 +119,20 @@ def main():
     table = []
     for name, sel in groups.items():
         if len(sel) >= 25:
-            table.append((name,) + line(sel))
-    for name, n, mt, mr, real, ph in sorted(table, key=lambda x: -x[5]):
-        print("%-52s %6d %+9.2f %+9.2f %6.0f%% %11.0f%%" % (name[:52], n, mt, mr, real, ph))
+            table.append((name,) + line(sel) + (gap(sel),))
+    for name, n, mt, mr, real, ph, g in sorted(table, key=lambda x: -x[5]):
+        print("%-52s %6d %+9.2f %+9.2f %6.0f%% %11.0f%% %+8.0f" % (name[:52], n, mt, mr, real, ph, g))
+    print("('too high': what a plus of that size scored in the middlegame, minus what it scored here, in points of a hundred)")
 
     print()
     print("The same by pawns left on the favoured side (Trinity +1.5 or more)")
-    print("%-52s %-6s %6s %9s %9s %7s %12s" % ("balance of pieces", "pawns", "n", "Trinity", "referee", "scored", "referee<=0.5"))
+    print("%-52s %-6s %6s %9s %9s %7s %12s %9s" % ("balance of pieces", "pawns", "n", "Trinity", "referee", "scored", "referee<=0.5", "too high"))
     for name in sorted(groups):
         for label, test in (("0", lambda p: p == 0), ("1", lambda p: p == 1), ("2", lambda p: p == 2), ("3+", lambda p: p >= 3)):
             sel = [r for r in groups[name] if test(r["fp"])]
             if len(sel) >= 25:
                 n, mt, mr, real, ph = line(sel)
-                print("%-52s %-6s %6d %+9.2f %+9.2f %6.0f%% %11.0f%%" % (name[:52], label, n, mt, mr, real, ph))
+                print("%-52s %-6s %6d %+9.2f %+9.2f %6.0f%% %11.0f%% %+8.0f" % (name[:52], label, n, mt, mr, real, ph, gap(sel)))
 
     print()
     print("Exact piece sets with the largest share of 'Trinity +3.0 or more, referee +0.5 or less' (at least 15 such positions)")
