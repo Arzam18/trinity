@@ -151,3 +151,10 @@ Trinity's score runs far above what the position is worth.
   (45...Bf5+, 1.31) but she gave it back at once. A sharp race ending,
   misjudged move by move: another ending, though not the over-optimism
   kind; her score said -1.1 to -2.0 here, close to the referee's.
+
+## Game 112 (8 December, live page; file 113): LOSS as White to Pacer-Zero; 8/19
+- #112 Trinity - Pacer-Zero, LOSS at move 57. Najdorf 6.Bg5 (7.f4 Qb6
+  8.a3) book; referee -0.3 to -0.6 for White from move 13 to 31, no
+  error above 0.18; 32.Bxd7 (Na1 better, 0.39) and 35.Ka2 (Ka1, 0.21)
+  let Black's rooks in (-1.5 by move 37), lost the rook ending. A slow
+  squeeze by the joint leader, not a blunder.
