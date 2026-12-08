@@ -126,3 +126,16 @@ and the files saved as 16065-69 and 16065-73 are live games 69 and 73.
   35 (rook and opposite... same-colour bishop ending, blocked pawns).
 Both draws show the same thing as Scout's ending-scale work: in endings
 Trinity's score runs far above what the position is worth.
+
+## Games 84, 91, 98 (8 December, live-page numbers): a win and two draws; 8/17
+- #84 Stardust Quasar - Trinity, WIN as Black at move 63. Queen's Gambit
+  (5.Qa4+) book, level to move 27; Trinity's bishops took over (+1 at
+  move 29, +2 by move 34), the b-pawn and bishop pair decided it.
+- #91 Trinity - Arasan 26.1, draw at move 83. French (4.Bg5 dxe4) book,
+  Trinity +0.3 to +0.5, a knight ending with nothing in it.
+- #98 Trinity - Lucerna 2.0, draw at move 128. Referee (Stockfish 18,
+  4 s): White about +1.0 to +1.2 from move 60 to move 71 (Trinity said
+  +2 to +3.5). 71.Kh5 and 72.Bd2 allowed 72...Nf6+ 73.exf6 Rxd2: +0.25,
+  then a rook ending with White's pawn on a7, a known draw (0.00 from
+  move 78). A chance thrown away in one move, and again her own score
+  far above the referee's.
