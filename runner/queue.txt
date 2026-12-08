@@ -186,3 +186,12 @@
 2026-12-07-11 | pc | scripts/sprt.ps1 | -Dev net-ts900-main -Base base-1203 -Rounds 1000 -TestId ts900
 2026-12-07-12 | pc | scripts/sprt.ps1 | -Dev net-ts900-main -Base base-1203 -Rounds 1000 -TestId ts900
 2026-12-07-13 | pc | tools/net/kb16.ps1 | -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Tag tsw14 -Wdl 0.14 -Rescored -Resume
+2026-12-08-01 | pc | scripts/calibrate.ps1 | -Ref ending-pawns
+2026-12-08-02 | pc | scripts/calibrate.ps1 | -Ref main
+2026-12-08-03 | pc | scripts/calibrate.ps1 | -Ref release-1.0.0
+2026-12-08-04 | pc | scripts/sprt.ps1 | -Dev ending-pawns -Base base-1203 -Rounds 1000 -TestId endpawns
+2026-12-08-05 | pc | scripts/sprt.ps1 | -Dev ending-pawns -Base base-1203 -Rounds 1000 -TestId endpawns
+2026-12-08-06 | pc | scripts/sprt.ps1 | -Dev ending-pawns -Base base-1203 -Rounds 1000 -TestId endpawns
+2026-12-08-07 | pc | scripts/sprt.ps1 | -Dev ending-pawns -Base base-1203 -Rounds 1000 -TestId endpawns
+2026-12-08-08 | pc | scripts/sprt.ps1 | -Dev ending-pawns -Base base-1203 -Rounds 1000 -TestId endpawns
+2026-12-08-09 | pc | scripts/sprt.ps1 | -Dev ending-pawns -Base base-1203 -Rounds 1000 -TestId endpawns
