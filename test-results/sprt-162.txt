@@ -1,0 +1,12 @@
+SPRT test #162, finished 2026-12-08 17:46 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/48076924663 (run id 48076924663)
+SPRT RESULT: NOT DECIDED YET - run it again with 'Continue from run' to add games
+Where: GitHub Actions, 5 of 5 jobs finished
+Test: ending-pawns (bench 957252) vs base-1203 (bench 948275), tc 40/10, bounds [0, 5]
+Games: 6000, Wins: 1336, Losses: 1405, Draws: 3259, Points: 2965.5 (49.43 %)
+Ptnml(0-2): [13, 721, 1614, 626, 26]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: -4.00 +/- 4.40, nElo: -7.99 +/- 8.79
+LLR: -2.61 (-2.94, 2.94) [0.00, 5.00]
+Continues by itself: the next run starts now (cap 24000 games; played so far 6000).
