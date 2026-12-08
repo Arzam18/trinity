@@ -108,3 +108,21 @@ Trinity's own score read about twice the referee's (as in game 14).
   So the book line simply favours White by about half a pawn, and
   JustBot converted where Trinity, in game 14, did not.
 (Game 69 GOOB - Igel, draw: not Trinity's, not saved.)
+
+## Games 69 and 73 (7 December): two draws; 6/14 (live-page numbers)
+Note: from about game 62 the file numbers run one above the live page
+(probably a replayed game); this log uses the live-page numbers from here,
+and the files saved as 16065-69 and 16065-73 are live games 69 and 73.
+- #69 Mythos 2.0.0 - Trinity, draw at move 158. Trinity outplayed
+  Mythos in the middlegame (referee about -1.3 to -1.5 for White, moves
+  27-33) and won material, reaching bishop and two knights against rook
+  and c-pawn by move 70. Trinity's own score: +4.5 to +5.5 for 80 moves.
+  Referee (Stockfish 18, 4 s): -1.1 at move 54, but only -0.2 at move 70
+  and 0.00 from move 120: the ending she steered into was close to a
+  dead draw. Her evaluation of that material balance was badly
+  over-optimistic, and she simplified into it instead of keeping pawns.
+- #73 Rarog 2.8.0 - Trinity, draw at move 92. Trinity +1 to +2 by her own
+  count for 70 moves; referee -0.4 to -0.5 (moves 18-22), 0.00 from move
+  35 (rook and opposite... same-colour bishop ending, blocked pawns).
+Both draws show the same thing as Scout's ending-scale work: in endings
+Trinity's score runs far above what the position is worth.
