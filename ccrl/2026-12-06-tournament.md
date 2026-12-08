@@ -97,3 +97,14 @@ no win was missed.
 Pattern in both losses: worse from the book, then several 0.3-0.7
 errors in sharp middlegames (opposite-side castling), no single blunder.
 Trinity's own score read about twice the referee's (as in game 14).
+
+## Game 80 (8 December): loss as Black to JustBot 0.6.0; 5/12
+- #80 JustBot - Trinity, LOSS at move 43. The same English book line as
+  game 14 with colours reversed: in game 14 Trinity (White) had about
+  +0.6; here JustBot (White) got about +0.6 from the book and grew it to
+  +0.9 by move 21 with no clear Trinity error (referee: every move to 21
+  within 0.1). 22...Kh8 (Rc8 better, 0.37) let 23.fxe5 and 24.cxb5 open
+  the queenside: +1.4 to +1.6, then a lost ending (31...Rfc8, 0.28).
+  So the book line simply favours White by about half a pawn, and
+  JustBot converted where Trinity, in game 14, did not.
+(Game 69 GOOB - Igel, draw: not Trinity's, not saved.)
