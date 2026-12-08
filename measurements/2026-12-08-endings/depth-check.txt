@@ -1,0 +1,17 @@
+Does ending-pawns search less deep? 2,913 positions (every 40th of the 116,519 measured ones), main (a) against ending-pawns (b), 8 December 2026, cloud/search_depth.py.
+
+== searched to depth 14: nodes needed
+                        n    depth a    depth b    nodes b / a
+all                  2913      14.00      14.00          0.924
+6 to 9 pieces         578      14.00      14.00          0.803
+10 to 13 pieces       536      14.00      14.00          0.932
+14 to 17 pieces       489      14.00      14.00          1.028
+18 or more           1084      14.00      14.00          0.992
+
+== searched with 250,000 nodes (about one move of a fast test game): depth reached
+                        n    depth a    depth b    nodes b / a
+all                  2913      15.31      15.55          1.004
+6 to 9 pieces         578      16.55      17.20          1.013
+10 to 13 pieces       536      15.76      15.99          1.007
+14 to 17 pieces       489      14.74      14.62          0.983
+18 or more           1084      13.58      13.61          1.004
