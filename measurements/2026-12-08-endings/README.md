@@ -142,7 +142,62 @@ games, so they illustrate; the 45,000 positions above carry the weight.
 3. If the scaling helps, the same fault can be trained out of the network
    later (more weight on results in endings); that is network-lane work.
 
+## Step 2: the candidate, checked on these positions (8 December, 6:05 am)
+
+The scaling is coded as candidate `ending-pawns` (its own branch, commit
+59be74d, bench 957252; not merged, games running). Before any game it
+was checked here with its own search, as predicted in its ESTIMATES.md
+row. Full output: candidate-check.txt.
+
+Held-out endings, unseen half (the half the table was not fitted on),
+"too high" in points of a hundred, with one standard error:
+
+| pieces | stronger side's pawns | main | candidate |
+|---|---|---|---|
+| 6 to 9 | none | +9.6 | +3.1 +/- 1.0 |
+| 6 to 9 | 1 | +7.9 | -0.3 +/- 0.6 |
+| 6 to 9 | 2 | +7.0 | +0.0 +/- 0.4 |
+| 6 to 9 | 3 or more | +6.4 | +0.9 +/- 0.6 |
+| 6 to 9 | opposite bishops only | +10.5 | +4.7 +/- 1.2 |
+| 10 to 13 | 1 | +5.7 | -1.8 +/- 1.7 |
+| 10 to 13 | 2 | +4.0 | -1.7 +/- 0.6 |
+| 10 to 13 | 3 | +4.2 | -0.3 +/- 0.4 |
+| 10 to 13 | 4 or more | +4.3 | +0.7 +/- 0.4 |
+| 10 to 13 | opposite bishops only | +9.1 | +1.1 +/- 1.4 |
+| all 6 to 13 | | +6.0 | +0.1 |
+
+A plus of +1.5 to +3.0 in an ending of 6 to 13 pieces: main promised 76%
+and scored 66.5%; the candidate's promises 76.5% and scores 76.7%.
+
+Tournament endings (the 78 CCRL games), each engine at 300,000 nodes, by
+the size of the score she printed in the game (mean, in pawns):
+
+| printed in the game | n | scored | printed | main | candidate | referee |
+|---|---|---|---|---|---|---|
+| 0.5 to 1.5 | 190 | 50% | +0.82 | +1.07 | +0.50 | +0.15 |
+| 1.5 to 3.0 | 149 | 57% | +2.44 | +2.29 | +1.48 | +0.57 |
+| 3.0 to 6.0 | 183 | 65% | +4.19 | +3.75 | +2.29 | +0.88 |
+
+Against the prediction: the tournament part holds (+4.2 falls to +2.3;
+predicted about +2). The held-out part holds in six of the eight groups
+of 400 positions or more (all within 1.8 points), is at the line with no
+pawns (+3.1) and misses in one: opposite bishops alone with 9 pieces or
+fewer (+4.7, from +10.5; predicted within about 3). The table is left as
+it was logged; it is not re-fitted after seeing the unseen half.
+
 ## Files
+
+- candidate-20k.jsonl.gz: the candidate's scores for the same positions.
+- yardstick-positions.jsonl.gz, yardstick-trinity-20k.jsonl.gz,
+  yardstick-candidate-20k.jsonl.gz: 56,954 more positions of 14 to 25
+  pieces from the same games (the middlegame yardstick) with main's and
+  the candidate's scores.
+- ccrl-trinity-300k.jsonl.gz, ccrl-candidate-300k.jsonl.gz: main and the
+  candidate on the tournament positions at 300,000 nodes.
+- table-a.json, table-fit.txt, table-a-check.txt: the table and its fit
+  (cloud/endings_table.py); table-none.json: "no change", for reading an
+  engine's own error with the same tool. cloud/endings_compare.py made
+  the tournament table.
 
 - positions.jsonl.gz: the 59,565 positions (fen, result for White, pieces).
 - trinity-20k.jsonl.gz, referee-100k.jsonl.gz: the two scores for each
