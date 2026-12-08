@@ -318,7 +318,7 @@ network, and the second week merged nothing):
   propose it; it is Ayman's choice: Decisions needed, 8 December).
   Search lane otherwise: nothing new started; plan rows 7 and 10 as
   on 7 December.
-  2026-12-08, 4:00 pm (Session; advisor's note of 3:15 pm, brought by
+  2026-12-08, 3:46 pm (Session; advisor's note of 3:15 pm, brought by
   Ayman): its approach 1 is prepared as candidate ending-draws (row in
   Changes, logged before any code): three kinds of drawish ending
   only. Its "check first" is answered by counting: ending-pawns did

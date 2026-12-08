@@ -1,7 +1,7 @@
 Did ending-pawns change how often the search prunes? (advisor's note of 8 December, 3:15 pm, approach 1: "check first")
 Main and ending-pawns, each built in a scratch copy with counters on every score-keyed pruning rule
 (pruning-count-patch.py; nothing committed to the engine), the same held-out positions searched to depth 14
-(pruning-count-run.py, every 30th position of the group). 8 December 2026, 3:40 pm.
+(pruning-count-run.py, every 30th position of the group). 8 December 2026, afternoon.
 
                                                      6 to 9 pieces (764)      10 to 13 pieces (738)    18 to 25 pieces (200)
                                                      main     ending-pawns    main     ending-pawns    main     ending-pawns
