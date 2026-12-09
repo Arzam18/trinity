@@ -174,3 +174,12 @@ Trinity's score runs far above what the position is worth.
   perpetual check).
 - #135 Trinity - Mythos, draw at move 68 (Sicilian with 3.b3; Trinity
   +0.7 for 30 moves, Mythos -0.4; no way through, a closed position).
+- Referee (Stockfish 18, 1.5 s a move, 9 December): #125 clean, no Trinity
+  move lost 0.15; referee 0 to -0.3 throughout. #130: White +0.5 from the
+  book; Luminex's 24.Bf1 and 25.Bxb6 let it go to 0; Trinity's 33...b4 and
+  35...b3 (about 0.2 each) let White back to +0.87, then 36.Re4 (-0.87)
+  threw it away and the perpetual followed. #135: Trinity peaked at +0.57
+  (move 34); 34.hxg5 (0.20) and later play let it drift to 0; no clear
+  win was there.
+- Count check: every opponent met twice, Mythos three times (round 3 began
+  at #135); no game missing.
