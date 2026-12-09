@@ -158,3 +158,10 @@ Trinity's score runs far above what the position is worth.
   error above 0.18; 32.Bxd7 (Na1 better, 0.39) and 35.Ka2 (Ka1, 0.21)
   let Black's rooks in (-1.5 by move 37), lost the rook ending. A slow
   squeeze by the joint leader, not a blunder.
+
+## Game 119 (8 December, live page; file 120): draw as White vs Igel 3.9.0; 8.5/20
+- #119 Trinity - Igel 3.9.0, draw at move 46. The same book line as game
+  54 (which Trinity lost as Black), colours reversed: Trinity +0.8 out of
+  the book by her count (Igel said -1.5 for itself, then -0.8); Igel gave
+  back a pawn for activity (16...Qxe4, 20...Qxf2) and held; level from
+  move 30, drawn by perpetual check. A clean draw with the joint leader.
