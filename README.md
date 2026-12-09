@@ -6,8 +6,12 @@ A UCI chess engine in Rust with an NNUE evaluation.
 [1.2.0](https://github.com/ayman803/trinity/releases/tag/v1.2.0). The
 `main` branch is ongoing development and is not meant for testing.
 Which file: the `x86-64-v3` (AVX2) file is about 1.5 times as fast;
-use `x86-64-v2` only if v3 will not start. `linux-aarch64-musl` is for
-64-bit ARM Linux and Android.
+use `x86-64-v2` only if v3 will not start. `linux-aarch64-musl` is a
+static 64-bit ARM Linux build and is also intended to run on Android. For
+DroidFish and Android-native use, the separate Android workflow builds a
+Bionic-linked `aarch64-linux-android` executable with a 16 KiB ELF page
+alignment. Prefer that Bionic artifact on Android; keep the musl artifact
+for portable Linux/ARM distribution.
 
 I want to build a better mousetrap. I'm not a programmer, so Claude writes the code and I call the shots. I'd rather try an original idea and fail than to have no original ideas at all.
 

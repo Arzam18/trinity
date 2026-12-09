@@ -1,0 +1,18 @@
+Trinity Android ARM64 Bionic port
+
+1. Added .github/workflows/android.yml to build the Rust engine for the
+   official aarch64-linux-android target using Android NDK r27c / API 24.
+2. Configured a generic ARMv8-A target with NEON enabled and DotProd disabled, using target-specific Cargo flags so host build scripts do not inherit ARM-only features.
+3. Added 16 KiB maximum/common linker page-size arguments.
+4. Added ELF checks for AArch64 PIE, /system/bin/linker64, PT_LOAD alignment,
+   Bionic libc dependency, and absence of libc++_shared/libstdc++/musl runtime.
+5. Kept the existing linux-aarch64-musl release workflow unchanged.
+6. Reduced explicitly requested thread stacks to 4 MiB on Android only.
+   Desktop targets retain the previous 64 MiB stack size.
+7. Updated README to recommend the Bionic artifact for DroidFish while
+   retaining the static musl artifact for portable Linux/ARM distribution.
+
+No engine search, move-generation, evaluation, NNUE, or time-management logic
+was changed. The source archive does not include nets/default.nnue, so unless
+that file is present in the repository at build time, the engine uses its
+existing hand-crafted evaluation fallback.
