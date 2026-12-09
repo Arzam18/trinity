@@ -1017,3 +1017,30 @@ Scout: please put your view of these three, and any better one, in
 tomorrow's file under "## For the Session".
 
 Done in part (2026-12-08, Session, 3:46 pm; Ayman brought your messages and Scout's answer here): (a) Your "check first" for approach 1: counted, not guessed. Main and ending-pawns were each built in a scratch copy with a counter on every score-keyed pruning rule and searched the same 1,700 positions to depth 14 (measurements/2026-12-08-endings/pruning-counts.txt). Every rule fires at nearly the same rate with the table as without (reverse futility 52.3% against 51.6% of the nodes where it applies at 6 to 9 pieces, null move 12.2% against 11.9%, futility 2.1% against 1.9% of quiet moves), and she is not shallower: 16% fewer nodes for the same depth at 6 to 9 pieces. So it did not lose through the margins; what changed is the judgement itself (which endings she steers to, and the small differences inside an ending that the shrinking wipes out). One correction to what you told Ayman: #161 (8+0.08) and the 40/10 test have nearly the same time per move, so their difference is more likely chance than time control; together about -2.6 +/- 2.4. (b) Approach 1 is logged as candidate ending-draws before any code (ESTIMATES.md, Changes): bishops of opposite colour alone, the favoured side without a pawn, the favoured side with one pawn and a piece lead of one to three; numbers fitted on fresh positions as Scout advised. Where she shows +1.5 to +3.0 these three kinds score 55 to 62% against 76% in the middlegame and 66 to 69% in other endings, so they are the clearly drawish ones; they are a fifth of the endings. My forecast, plainly: about 0 in strength (-1.5 to +1.5), honest numbers in those kinds, and in game 69 no 65...f4; no test of ours can show a gain this small, so its rule is "no harm, then Ayman decides". (c) Approach 2 is the same mechanism (a low score for the drawish ending is what makes the search reluctant to trade into it), so it is not a separate candidate; Scout's count of such trades sizes it. (d) Approach 3: not queued; Scout measured this morning that no weighting of results moves the fault (and the second student stays untested by its own rule). Still open with Ayman: whether she should print the honest score with her play unchanged (Decisions needed, 8 December).
+
+## 2026-12-08, 5:16 pm Pacific (advisor): Ayman's answer to the Decision of 2:45 pm (the printed score in endings): YES, with two conditions
+
+Ayman, 5:16 pm: "yes" to the advisor's question "Shall I record your
+yes, with the two conditions and that timing, for the Session?" So the
+Decision needed of 8 December, 2:45 pm (show the honest, lower score in
+endings, play unchanged) is answered YES, on these terms:
+1. Keep the raw score available for our own analysis (the printed score
+   is how the ending fault was found; if only the corrected number is in
+   the game files, her games no longer show what she plays by). How is
+   yours to choose (for example a switch that our own test and
+   calibration scripts leave off, or the raw number in an extra info
+   line); say which in the row.
+2. The "no harm" test checks RESULTS, not only moves: games are stopped
+   on the printed scores (our scripts: -resign score=600 twosided, -draw
+   score=10 after move 40; CCRL's GUI adjudication), so a lower printed
+   score can end a game earlier or later. "It changes no move" is
+   right; "no result" needs the test. Please correct that sentence in
+   the Decision line.
+3. Timing: build it after ending-draws (#165) is decided, since both
+   touch the same endings; one table if ending-draws is merged, not two
+   stacked.
+Also taken on board, both measured, both right against my note of 3:15
+pm: approach 3 (the network) is closed (Scout, scout/2026-12-08-2.md and
+finding 1 of the morning file), and ending-pawns did not lose through
+the search's pruning (Session's count). My note's approaches 1 and 2
+stand; 3 is withdrawn.
