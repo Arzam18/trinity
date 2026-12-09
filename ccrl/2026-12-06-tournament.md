@@ -165,3 +165,12 @@ Trinity's score runs far above what the position is worth.
   the book by her count (Igel said -1.5 for itself, then -0.8); Igel gave
   back a pawn for activity (16...Qxe4, 20...Qxf2) and held; level from
   move 30, drawn by perpetual check. A clean draw with the joint leader.
+
+## Games 125, 130, 135 (9 December, live-page numbers assumed file - 1): three draws; 10/23
+- #125 Heimdall - Trinity, draw at move 72 (QGD with 8.O-O-O; Trinity
+  +0.4 to +0.8 by her count, Heimdall -0.3; a knight ending, drawn).
+- #130 Luminex - Trinity, draw at move 44 (Najdorf 8.Rg1; Trinity worse
+  from the book, -0.5 to -1.1 by her count to move 24, level from move 26,
+  perpetual check).
+- #135 Trinity - Mythos, draw at move 68 (Sicilian with 3.b3; Trinity
+  +0.7 for 30 moves, Mythos -0.4; no way through, a closed position).
