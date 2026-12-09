@@ -15,6 +15,16 @@ pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const AUTHOR: &str = "Ayman Mikhail";
 
 /// Search threads recurse deeply; give them plenty of stack.
+///
+/// Desktop builds retain the original 64 MiB allocation. Android uses 4 MiB:
+/// the search is capped at MAX_PLY = 128, and the large history, PV, NNUE
+/// accumulator, LMR, and transposition-table structures are heap allocated.
+/// Four MiB leaves substantial headroom for recursive search frames without
+/// reserving 64 MiB for each Android thread.
+#[cfg(target_os = "android")]
+pub const STACK_SIZE: usize = 4 * 1024 * 1024;
+
+#[cfg(not(target_os = "android"))]
 pub const STACK_SIZE: usize = 64 * 1024 * 1024;
 
 pub struct Engine {
