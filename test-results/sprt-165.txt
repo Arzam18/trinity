@@ -1,0 +1,12 @@
+SPRT test #165, finished 2026-12-09 04:07 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/48192502576 (run id 48192502576)
+SPRT RESULT: FAILED - 'ending-draws' is not stronger than 'base-1203'
+Where: GitHub Actions, 5 of 5 jobs finished
+Test: ending-draws (bench 927032) vs base-1203 (bench 948275), tc 8+0.08, bounds [0, 5]
+Games: 9000, Wins: 1986, Losses: 2116, Draws: 4898, Points: 4435.0 (49.28 %)
+Ptnml(0-2): [31, 1124, 2326, 982, 37]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: -5.02 +/- 3.69, nElo: -9.77 +/- 7.18
+LLR: -4.57 (-2.94, 2.94) [0.00, 5.00]
+Does not continue by itself: the test is decided.
