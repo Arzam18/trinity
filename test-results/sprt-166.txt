@@ -1,0 +1,13 @@
+SPRT test #166, finished 2026-12-09 05:01 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/48203707142 (run id 48203707142)
+Continues run id 48166995003; the totals below include it.
+SPRT RESULT: FAILED - 'ending-pawns' is not stronger than 'base-1203'
+Where: GitHub Actions, 5 of 5 jobs finished (plus an earlier run)
+Test: ending-pawns (bench 957252) vs base-1203 (bench 948275), tc 40/10, bounds [0, 5]
+Games: 24000, Wins: 5360, Losses: 5414, Draws: 13226, Points: 11973.0 (49.89 %)
+Ptnml(0-2): [66, 2824, 6289, 2740, 81]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: -0.78 +/- 2.23, nElo: -1.54 +/- 4.40
+LLR: -4.02 (-2.94, 2.94) [0.00, 5.00]
+Does not continue by itself: the test is decided.
