@@ -75,20 +75,28 @@ jobs:
         with:
           targets: aarch64-linux-android
 
-      - name: Install Android SDK and NDK r27c
-        uses: android-actions/setup-android@v3
-
-      - name: Install NDK package
+      - name: Install Android NDK r27c directly
         shell: bash
         run: |
           set -euo pipefail
-          sdkmanager --install "ndk;${ANDROID_NDK_VERSION}"
-          NDK="$ANDROID_HOME/ndk/${ANDROID_NDK_VERSION}"
-          TOOLCHAIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
-          test -x "$TOOLCHAIN/aarch64-linux-android${ANDROID_API}-clang"
+          NDK_ARCHIVE="$RUNNER_TEMP/android-ndk-r27c-linux.zip"
+          NDK_ROOT="$GITHUB_WORKSPACE/android-ndk-r27c"
+
+          # Download the NDK directly; avoid obsolete sdkmanager tools.
+          curl --fail --show-error --location \
+            --retry 8 --retry-all-errors --retry-delay 3 \
+            --connect-timeout 30 --max-time 1200 \
+            "https://dl.google.com/android/repository/android-ndk-r27c-linux.zip" \
+            --output "$NDK_ARCHIVE"
+
+          unzip -q "$NDK_ARCHIVE" -d "$GITHUB_WORKSPACE"
+          test -x "$NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android${ANDROID_API}-clang"
+
+          TOOLCHAIN="$NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin"
           test -x "$TOOLCHAIN/llvm-readelf"
           test -x "$TOOLCHAIN/llvm-objdump"
-          echo "ANDROID_NDK_HOME=$NDK" >> "$GITHUB_ENV"
+
+          echo "ANDROID_NDK_HOME=$NDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_TOOLCHAIN=$TOOLCHAIN" >> "$GITHUB_ENV"
           echo "CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$TOOLCHAIN/aarch64-linux-android${ANDROID_API}-clang" >> "$GITHUB_ENV"
 
@@ -103,7 +111,7 @@ jobs:
             sha256sum nets/default.nnue
           else
             echo 'present=false' >> "$GITHUB_OUTPUT"
-            echo '::warning::nets/default.nnue is absent from this source archive/commit. This build will use Trinity hand-crafted evaluation; no network is fabricated or substituted.'
+            echo '::warning::nets/default.nnue is absent. Build will use Trinity hand-crafted evaluation.'
           fi
 
       - name: Build Android ARM64 Bionic NEON
@@ -135,6 +143,7 @@ jobs:
           READELF="$ANDROID_TOOLCHAIN/llvm-readelf"
           OBJDUMP="$ANDROID_TOOLCHAIN/llvm-objdump"
           test -s "$BIN"
+
           file "$BIN" | tee dist/file.txt
           file "$BIN" | grep -q 'ELF 64-bit LSB pie executable, ARM aarch64'
 
@@ -144,11 +153,11 @@ jobs:
 
           "$READELF" -lW "$BIN" | tee dist/program-headers.txt
           grep -Fq '/system/bin/linker64' dist/program-headers.txt
+
           python3 - dist/program-headers.txt <<'PY'
           import sys
-          path = sys.argv[1]
           alignments = []
-          for line in open(path, encoding='utf-8'):
+          for line in open(sys.argv[1], encoding='utf-8'):
               fields = line.split()
               if fields and fields[0] == 'LOAD':
                   alignments.append(int(fields[-1], 16))
@@ -162,8 +171,9 @@ jobs:
 
           "$READELF" -dW "$BIN" | tee dist/dynamic-dependencies.txt
           grep -Fq 'Shared library: [libc.so]' dist/dynamic-dependencies.txt
+
           if grep -Eqi 'libc\+\+_shared\.so|libstdc\+\+\.so|ld-musl|libc\.musl' dist/dynamic-dependencies.txt; then
-            echo 'Unexpected C++ shared runtime or musl dependency in Bionic binary.' >&2
+            echo 'Unexpected C++ shared runtime or musl dependency.' >&2
             exit 1
           fi
 
@@ -172,7 +182,8 @@ jobs:
             echo 'Baseline Android build unexpectedly contains DotProd instructions.' >&2
             exit 1
           fi
-          echo 'AArch64 baseline NEON build is configured; no DotProd instructions detected.'
+
+          echo 'AArch64 baseline NEON build verified.'
 
       - name: Build information and checksum
         shell: bash
