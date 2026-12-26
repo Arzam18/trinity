@@ -3,6 +3,7 @@
 //!
 //! Usage: mix <seed> <percent> <out file> <in files...>
 //!        mix measure <in files...>
+//!        mix blend <seed> <percent> <out file> <main file> <part> <parts> <own files...>
 //!
 //! Trinity saves the positions of one game next to each other, and the
 //! trainer reads a file from front to back: without shuffling, neighbours
@@ -18,10 +19,16 @@
 //! position different scores; percent = 100 x (K of the one) / (K of the
 //! other) puts the second on the scale of the first.
 //!
+//! `blend` writes the main file with part <part> of <parts> of our own
+//! positions strewn evenly through it (all files are shuffled already), so
+//! that every stretch of training sees both sources in the same shares.
+//! Only our own scores are multiplied by <percent>. It streams, so the size
+//! of the files does not matter.
+//!
 //! No crates: built with `rustc --edition 2021 -O`.
 
 use std::fs::File;
-use std::io::{BufWriter, Read, Seek, SeekFrom, Write};
+use std::io::{BufReader, BufWriter, Read, Seek, SeekFrom, Write};
 
 /// xorshift64*, a generally known small random number generator.
 struct Rng(u64);
@@ -36,6 +43,62 @@ impl Rng {
     fn below(&mut self, n: usize) -> usize {
         ((u128::from(self.next()) * n as u128) >> 64) as usize
     }
+}
+
+/// Multiplies a record's score by `percent` hundredths, rounded to the
+/// nearest whole number, halves away from zero.
+fn rescale(r: &mut [u8; 32], percent: i32) {
+    let score = i32::from(i16::from_le_bytes([r[24], r[25]])) * percent;
+    let score = (score + 50 * score.signum()) / 100;
+    r[24..26].copy_from_slice(&(score.clamp(-32767, 32767) as i16).to_le_bytes());
+}
+
+fn records(name: &str) -> u64 {
+    let size = std::fs::metadata(name).unwrap_or_else(|e| panic!("cannot open {name}: {e}")).len();
+    assert!(size % 32 == 0 && size > 0, "{name} has a broken size ({size} bytes)");
+    size / 32
+}
+
+fn blend(args: &[String]) {
+    let number = |i: usize| args[i].parse::<u64>().expect("bad number");
+    let (seed, percent, part, parts) = (number(0), number(1) as i32, number(4), number(5));
+    let own = &args[6..];
+    assert!((1..=parts).contains(&part), "no such part");
+    // Our own files as one long row of records, cut into equal parts.
+    let own_all: u64 = own.iter().map(|f| records(f)).sum();
+    let (from, to) = (own_all * (part - 1) / parts, own_all * part / parts);
+    let mut chain: Box<dyn Read> = Box::new(std::io::empty());
+    let mut start = 0;
+    for name in own {
+        let n = records(name);
+        let (a, b) = (from.max(start), to.min(start + n));
+        if a < b {
+            let mut file = File::open(name).expect("cannot open a file");
+            file.seek(SeekFrom::Start((a - start) * 32)).expect("cannot read a file");
+            chain = Box::new(chain.chain(file.take((b - a) * 32)));
+        }
+        start += n;
+    }
+    let mut ours = BufReader::with_capacity(1 << 22, chain);
+    let mut main = BufReader::with_capacity(1 << 22, File::open(&args[3]).expect("cannot open the main file"));
+    let (mut left_main, mut left_ours) = (records(&args[3]), to - from);
+    let mut out = BufWriter::with_capacity(1 << 22, File::create(&args[2]).expect("cannot create the output"));
+    let mut rng = Rng(seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1);
+    let mut r = [0u8; 32];
+    while left_main + left_ours > 0 {
+        // Each record left is as likely as any other to come next.
+        if (rng.below((left_main + left_ours) as usize) as u64) < left_ours {
+            ours.read_exact(&mut r).expect("cannot read our own positions");
+            rescale(&mut r, percent);
+            left_ours -= 1;
+        } else {
+            main.read_exact(&mut r).expect("cannot read the main file");
+            left_main -= 1;
+        }
+        out.write_all(&r).expect("cannot write the output");
+    }
+    out.flush().expect("cannot write the output");
+    println!("{} positions blended into {}, scores at {percent}%", to - from, records(&args[3]));
 }
 
 /// Score and result (0, 0.5 or 1, both for the side to move) of positions
@@ -92,6 +155,11 @@ fn main() {
         args[1..].iter().for_each(|name| measure(name));
         return;
     }
+    if args.first().map(String::as_str) == Some("blend") {
+        assert!(args.len() >= 8, "usage: mix blend <seed> <percent> <out file> <main file> <part> <parts> <own files...>");
+        blend(&args[1..]);
+        return;
+    }
     assert!(args.len() >= 4, "usage: mix <seed> <percent> <out file> <in files...>");
     let seed: u64 = args[0].parse().expect("bad seed");
     let percent: i32 = args[1].parse().expect("bad percent");
@@ -104,13 +172,7 @@ fn main() {
         data.resize(start + size / 32, [0; 32]);
         file.read_exact(data[start..].as_flattened_mut()).expect("cannot read the file");
     }
-    for r in &mut data {
-        let score = i32::from(i16::from_le_bytes([r[24], r[25]])) * percent;
-        // Rounded to the nearest whole number, halves away from zero.
-        let score = (score + 50 * score.signum()) / 100;
-        let bytes = (score.clamp(-32767, 32767) as i16).to_le_bytes();
-        r[24..26].copy_from_slice(&bytes);
-    }
+    data.iter_mut().for_each(|r| rescale(r, percent));
     let mut rng = Rng(seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1);
     for i in (1..data.len()).rev() {
         let j = rng.below(i + 1);
