@@ -1,0 +1,12 @@
+SPRT test #242, finished 2026-12-26 21:29 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/51980669466 (run id 51980669466)
+SPRT RESULT: NOT DECIDED YET - run it again with 'Continue from run' to add games
+Where: GitHub Actions, 15 of 15 jobs finished
+Test: after-look (bench 783984) vs base-1226 (bench 722371), tc 60+0.6, bounds [0, 5]
+Games: 3600, Wins: 873, Losses: 849, Draws: 1878, Points: 1812.0 (50.33 %)
+Ptnml(0-2): [4, 423, 921, 449, 3]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 2.32 +/- 5.67, nElo: 4.63 +/- 11.35
+LLR: 0.32 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): after-look won 873 / 0; base-1226 won 849 / 0; draws 1407 / 471
