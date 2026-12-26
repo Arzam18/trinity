@@ -101,7 +101,7 @@ fn blend(args: &[String]) {
     println!("{} positions blended into {}, scores at {percent}%", to - from, records(&args[3]));
 }
 
-/// Score and result (0, 0.5 or 1, both for the side to move) of positions
+/// Score and result (0, 0.5 or 1, both for the player whose turn it is) of positions
 /// spread evenly over a file.
 fn sample(name: &str) -> Vec<(f64, f64)> {
     const BLOCK: usize = 4096;
@@ -140,7 +140,7 @@ fn measure(name: &str) {
     let mean = data.iter().map(|(s, _)| s.abs()).sum::<f64>() / n;
     let share = |x: f64| 100.0 * data.iter().filter(|(_, r)| *r == x).count() as f64 / n;
     println!(
-        "MEASURE {name}: {} positions read, K {:.1}, mean size of the score {mean:.1}, side to move won {:.1}% drew {:.1}% lost {:.1}%",
+        "MEASURE {name}: {} positions read, K {:.1}, mean size of the score {mean:.1}, player whose turn it is won {:.1}% drew {:.1}% lost {:.1}%",
         data.len(),
         std::f64::consts::LN_10 / a,
         share(1.0),
