@@ -73,6 +73,31 @@ function Build-NetEngine([string]$Branch) {
     return $exe
 }
 
+# Can the graphics driver run what this CUDA toolkit builds? Compares the
+# CUDA version in nvidia-smi's top line with the one in the toolkit's
+# folder name (...\CUDA\v13.4). Returns @{ State = "ok" | "old" | "unknown"; Text }.
+# (Referee, 24 December 2026: on 19 December Windows Update put in an older
+# driver, the next training start was refused with an error that named
+# neither version, and finding the cause took a morning of screenshots.)
+# "unknown" does not stop a training: the card itself still refuses it.
+function Test-CudaDriver([string[]]$SmiLines, [string]$ToolkitPath) {
+    $driver = $null; $cuda = $null; $toolkit = $null
+    # The wording differs by driver: "CUDA Version" or "CUDA UMD Version".
+    $line = @($SmiLines | Where-Object { "$_" -match 'NVIDIA-SMI\s+\d' } | Select-Object -First 1)
+    if ($line.Count -gt 0) {
+        if ("$($line[0])" -match 'NVIDIA-SMI\s+(\d+(\.\d+)+)') { $driver = $Matches[1] }
+        if ("$($line[0])" -match 'CUDA (UMD )?Version:\s*(\d+\.\d+)') { $cuda = [version]$Matches[2] }
+    }
+    if ("$ToolkitPath" -match '[\\/]v(\d+\.\d+)[\\/]?$') { $toolkit = [version]$Matches[1] }
+    if ($null -eq $cuda -or $null -eq $toolkit) {
+        return @{ State = "unknown"; Text = "Graphics driver check: not possible (driver '$driver' with CUDA '$cuda', toolkit '$toolkit'); going on." }
+    }
+    if ($cuda -lt $toolkit) {
+        return @{ State = "old"; Text = "The graphics driver is too old for the trainer: driver $driver supports CUDA $cuda, the trainer needs $toolkit. Install a newer driver with the NVIDIA app; nothing was trained." }
+    }
+    return @{ State = "ok"; Text = "Graphics driver check: driver $driver supports CUDA $cuda, the trainer needs $toolkit (good)." }
+}
+
 # Build the trainer of a branch (with CUDA on Windows) and return its path.
 function Build-NetTrainer([string]$Branch) {
     $src = Export-Branch $Branch
