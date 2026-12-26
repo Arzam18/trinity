@@ -126,6 +126,11 @@ const PROBCUT_MARGIN: i32 = 150;
 /// (Scout's counts, 6 December 2026).
 const SECOND_DEEP: i32 = 150;
 const SECOND_SHORT: i32 = 20;
+/// After-look (Scout's counts, 26 December 2026): a late quiet move is
+/// reduced one ply more when our evaluation right after it is lower by
+/// LOOK_DROP or more, and one ply less when it fell by less than LOOK_KEEP.
+const LOOK_DROP: i32 = 100;
+const LOOK_KEEP: i32 = 20;
 
 /// Ending scale (test #145, shelf bundle). With 13 pieces or fewer, shrink a SMALL
 /// evaluation and leave a large one alone: e' = e * (k + (1 - k) * min(|e|,
@@ -352,6 +357,11 @@ pub struct Searcher {
     /// Accumulators kept per king bucket, for cheap rebuilds.
     refresh_cache: Option<Box<RefreshCache>>,
     lmr: Box<[[[i32; 64]; 64]; 2]>,
+    /// The position evaluated last by the look after a late quiet move
+    /// (hash key and fifty-move counter) and its evaluation, so that the
+    /// search of that position does not ask the network again.
+    looked_at: (u64, i32),
+    looked_eval: i32,
     /// Nodes spent below each root move (by from/to), for time management.
     root_nodes: Box<[[u64; 64]; 64]>,
 }
@@ -391,6 +401,8 @@ impl Searcher {
             acc_slot: [0; MAX_PLY + 2],
             refresh_cache: net.map(RefreshCache::new),
             lmr,
+            looked_at: (0, -1),
+            looked_eval: 0,
             root_nodes: zeroed_box(),
         }
     }
@@ -479,6 +491,21 @@ impl Searcher {
         // Drift towards a draw as the fifty-move counter grows.
         let scaled = raw * (200 - i32::from(b.halfmove)) / 200;
         scaled.clamp(-TB_BOUND + 1, TB_BOUND - 1)
+    }
+
+    /// The corrected evaluation of the position a move has just led to, for
+    /// the side to move there. The network's answer is kept for its search.
+    #[inline(always)]
+    fn look_after(&mut self, child: &Board, ply: usize) -> i32 {
+        let raw = match self.shared.tt.probe(child.hash) {
+            Some(e) => i32::from(e.eval),
+            None => {
+                self.looked_eval = self.evaluate(child, ply);
+                self.looked_at = (child.hash, i32::from(child.halfmove));
+                self.looked_eval
+            }
+        };
+        self.corrected_eval(child, raw)
     }
 
     /// Static eval adjusted by the correction histories for this pawn
@@ -785,6 +812,7 @@ impl Searcher {
         } else {
             raw_eval = match tt_entry {
                 Some(e) => i32::from(e.eval),
+                None if self.looked_at == (b.hash, i32::from(b.halfmove)) => self.looked_eval,
                 None => self.evaluate(b, ply),
             };
             static_eval = self.corrected_eval(b, raw_eval);
@@ -1026,6 +1054,13 @@ impl Searcher {
                         r -= self.quiet_score(b, m, ply) / tune::LMR_HIST_DIV();
                         if m == self.killers[ply][0] || m == self.killers[ply][1] {
                             r -= 1;
+                        }
+                        // A look at the position after the move: one that
+                        // drops our evaluation by a pawn or more is hardly
+                        // ever good, one that keeps it often is.
+                        if r > 0 && !in_check && !child.in_check() {
+                            let change = -self.look_after(&child, ply + 1) - static_eval;
+                            r += i32::from(change <= -LOOK_DROP) - i32::from(change > -LOOK_KEEP);
                         }
                     }
                     r = r.clamp(0, (new_depth - 1).max(0));
