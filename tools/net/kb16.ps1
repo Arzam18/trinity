@@ -45,6 +45,7 @@ param(
     [switch]$MoreData,                # also the second Leela file's parts (second-<n>.data), interleaved as in newdata.ps1 (Scout, 20 November)                # time this job has (the runner sets it for -Resume runs): train what fits, then pause (exit code 3)
     [switch]$Rescored,                # teacher-student (3 December): train on sprt\coder2\rescored\big-<n>.data, the same positions re-scored by tools\net\rescore.ps1
     [switch]$OwnData,                 # Trinity 2.0, turn zero (26 December): add her own games' positions, data\turn0-big-<n>.data (made on AWS, put there by Ayman), blended evenly into big-1..4
+    [switch]$MeasureOnly,             # only read what a score is worth in the Leela parts (about a minute, no training) and publish it; queue it with -DryRun, so that it counts as a short job
     [string]$L0Clip = "",             # one-byte first layer (23 December): limit for the first-layer weights, 0.249 (needs -Branch net-wide-clip or net-wide-clip2)
     [int]$SaveEvery = 0,              # save the run every this many superbatches, 5 to 50 (needs -Branch net-wide-clip2); 0 = the trainer's own 50
     [switch]$DryRun                   # 1 superbatch, save, check the file loads in the engine; publishes nothing
@@ -286,6 +287,19 @@ try {
     # The same converted positions main's network was trained on (made by Wide-Network.bat).
     $files = @(1..4 | ForEach-Object { Join-Path $dataDir "big-$_.data" } | Where-Object { Test-Path -LiteralPath $_ })
     if ($files.Count -lt 4) { Stop-WithMessage "Expected the 4 converted parts big-1.data .. big-4.data in sprt\coder2\data (found $($files.Count))." }
+    if ($MeasureOnly) {
+        Write-Step "Measuring what a score is worth in the Leela data (no training)"
+        $mixer = Join-Path (Get-OutDir "blend") "mix$($script:ExeSuffix)"
+        Invoke-Native rustc @("--edition", "2021", "-O", "-o", $mixer, (Join-Path $PSScriptRoot "mix.rs"))
+        $lines = @((Get-NativeOutput $mixer (@("measure") + $files)) -split "`n" | Where-Object { $_ -like "MEASURE *" } | ForEach-Object { $_.TrimEnd() -replace '^MEASURE .*[\\/]', 'MEASURE ' })
+        if ($lines.Count -ne $files.Count) { Stop-WithMessage "The scores could not be measured." }
+        $lines | ForEach-Object { Write-Host $_ }
+        if ($env:TRINITY_RESULTS_DIR) {
+            Publish-ToResultsRepo "What a score is worth in the Leela data" @{ "nets/scores-$(Get-Date -Format 'yyyyMMdd-HHmm').txt" = ($lines -join "`n") }
+        }
+        Write-Good "MEASURED: nothing was trained."
+        return
+    }
     if ($MoreData) {
         # The 17 October more-data run's converted parts, read in the same
         # alternating order (big-1, second-1, big-2, second-2, big-3, big-4),
