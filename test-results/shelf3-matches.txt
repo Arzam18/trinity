@@ -1,1 +1,12 @@
+# The third shelf's sixteen matches (Scout's method, scout/2026-12-20-3.md;
+# ESTIMATES.md, Changes, row "shelf3", 26 December 2026), for
+#   python3 scout/yardstick_shelf.py read test-results/shelf3-matches.txt fine-lmr no-double-discount once-main-line pawn-layout quiet-after-capture
+# One line per FINISHED match: <match number 0-15> <result file>.
+# Both sides are the third shelf build (branch shelf3, e14e27c).
 0 test-results/sprt-244.txt
+1 test-results/sprt-245.txt
+2 test-results/sprt-246.txt
+3 test-results/sprt-247.txt
+4 test-results/sprt-248.txt
+5 test-results/sprt-249.txt
+6 test-results/sprt-250.txt
