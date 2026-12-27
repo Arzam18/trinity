@@ -1,0 +1,30 @@
+41 30 opponents; shared 2
+1.0.0 all: 516 games W44 L71 D401 47.4% performance 3510 +/- 14
+1.0.0 shared opponents: 30 games W4 L3 D23 51.7% performance 3484 +/- 60
+   by strength: {'3380-3440': '42 games 3547', '3440-3500': '166 games 3504', '3500-3560': '74 games 3502', '3560-3620': '208 games 3512'}
+1.2.0 all: 105 games W14 L8 D83 52.9% performance 3505 +/- 30
+1.2.0 shared opponents: 6 games W0 L1 D5 41.7% performance 3471 +/- 107
+   by strength: {'3380-3440': '19 games 3521', '3440-3500': '28 games 3520', '3500-3560': '19 games 3527', '3560-3620': '27 games 3487'}
+== 1.0.0 unlisted opponents 0
+  event 1085.3   104 games 45.7% performance 3499 +/- 25 draws 86%  opponents 16, their mean margin 16; first moves 20s, last moves of a game 17s
+  event 1084.5    82 games 45.1% performance 3500 +/- 37 draws 76%  opponents 16, their mean margin 16; first moves 20s, last moves of a game 16s
+  event 1084.6    80 games 50.0% performance 3529 +/- 32 draws 82%  opponents 16, their mean margin 16; first moves 20s, last moves of a game 16s
+  event 1083.4    44 games 46.6% performance 3495 +/- 56 draws 70%  opponents 16, their mean margin 16; first moves 21s, last moves of a game 16s
+  event 1085.4    42 games 46.4% performance 3516 +/- 48 draws 79%  opponents 16, their mean margin 15; first moves 21s, last moves of a game 15s
+  event 1081.6    32 games 60.9% performance 3542 +/- 61 draws 72%  opponents 14, their mean margin 15; first moves 21s, last moves of a game 16s
+  event 1085.5    28 games 48.2% performance 3502 +/- 64 draws 75%  opponents 14, their mean margin 20; first moves 20s, last moves of a game 15s
+  event 1086.7    28 games 44.6% performance 3476 +/- 53 draws 82%  opponents 14, their mean margin 20; first moves 20s, last moves of a game 14s
+  event 1082.6    13 games 65.4% performance 3574 +/- 96 draws 69%  opponents 13, their mean margin 15; first moves 26s, last moves of a game 16s
+  event 1080.5    11 games 68.2% performance 3592 +/- 114 draws 64%  opponents 11, their mean margin 14; first moves 19s, last moves of a game 17s
+  event 1086.6     8 games 31.2% performance 3467 +/- 136 draws 62%  opponents 2, their mean margin 15; first moves 18s, last moves of a game 12s
+  event 1087.4     8 games 31.2% performance 3467 +/- 136 draws 62%  opponents 2, their mean margin 15; first moves 21s, last moves of a game 15s
+  event 1088.5     8 games 43.8% performance 3560 +/- 81 draws 88%  opponents 2, their mean margin 15; first moves 17s, last moves of a game 18s
+  event 1086.5     4 games 37.5% performance 3515 +/- 157 draws 75%  opponents 2, their mean margin 15; first moves 27s, last moves of a game 14s
+  event 1087.5     4 games 50.0% performance 3604 +/- 0 draws 100%  opponents 2, their mean margin 15; first moves 19s, last moves of a game 20s
+  event 1087.6     4 games 25.0% performance 3413 +/- 227 draws 50%  opponents 2, their mean margin 15; first moves 23s, last moves of a game 13s
+  event 1088.6     4 games 37.5% performance 3515 +/- 157 draws 75%  opponents 2, their mean margin 15; first moves 18s, last moves of a game 21s
+== 1.2.0 unlisted opponents 1
+  event 1088.7    20 games 45.0% performance 3482 +/- 46 draws 90%  opponents 16, their mean margin 30; first moves 30s, last moves of a game 16s
+  event 1087.6    16 games 53.1% performance 3541 +/- 95 draws 69%  opponents 11, their mean margin 33; first moves 28s, last moves of a game 15s
+  event 1087.4    13 games 42.3% performance 3460 +/- 103 draws 69%  opponents 10, their mean margin 33; first moves 26s, last moves of a game 14s
+  event 1088.6    10 games 65.0% performance 3545 +/- 108 draws 70%  opponents 10, their mean margin 43; first moves 26s, last moves of a game 16s

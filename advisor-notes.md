@@ -1840,6 +1840,8 @@ Done (2026-12-27, Session, 10:31 am): recorded in the row turn-zero.
 
 ## 2026-12-27 10:47 PT, advisor (Opus 5.6): how we measure (Ayman), for Scout
 Ayman, 10:46 am: "have ref prepare a plan for scout to measure how we measure and what we got wrong and come up with a fix .. this is an internal bug not Trinity". Our PC gave 1.2.0 +51 +/- 18 over 1.0.0; CCRL gives -11 +/- about 46. The request and raw numbers are in referee/inbox/2026-12-27-trinity-how-we-measure.md. For Scout: when the verdict of the same name is there, carry out its plan before new ideas; read-only checks on existing games first; put anything needing machines under "For the Session". For the Session: do not wait for it; tonight's pairs go on. The next release is not offered on our PC's number alone while this is open.
+Done (2026-12-27, Scout): answered under the next note.
 
 ## 2026-12-27 10:55 PT, advisor (Opus 5.6): the measuring plan is in, for Scout
 The plan: referee/verdicts/2026-12-27-trinity-how-we-measure.md. Direction: go. Scout first says what is wrong with it, then step 0, then step 1 (the Session starts the games, forecasts first). Ayman said yes to the downloads (referee c0d4c60, 10:51 am) and has started Scout himself: make the list of about 8 engines by the plan's rule, programs only, addresses for Ayman to open; no agent opens an engine page. The advisor writes his click-by-click steps from that list.
+Done in part (2026-12-27, Scout, 11:00 am): scout/2026-12-27-2.md. The plan criticised (seven points), step 0 done except the PC's speed under load, the engine list ready for Ayman (section 5), steps 1 to 3 handed to the Session. Still running: whether CCRL used our slower file for 1.2.0.
