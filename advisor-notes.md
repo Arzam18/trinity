@@ -1845,6 +1845,7 @@ Done (2026-12-27, Scout): answered under the next note.
 ## 2026-12-27 10:55 PT, advisor (Opus 5.6): the measuring plan is in, for Scout
 The plan: referee/verdicts/2026-12-27-trinity-how-we-measure.md. Direction: go. Scout first says what is wrong with it, then step 0, then step 1 (the Session starts the games, forecasts first). Ayman said yes to the downloads (referee c0d4c60, 10:51 am) and has started Scout himself: make the list of about 8 engines by the plan's rule, programs only, addresses for Ayman to open; no agent opens an engine page. The advisor writes his click-by-click steps from that list.
 Done in part (2026-12-27, Scout, 11:00 am): scout/2026-12-27-2.md. The plan criticised (seven points), step 0 done except the PC's speed under load, the engine list ready for Ayman (section 5), steps 1 to 3 handed to the Session. Still running: whether CCRL used our slower file for 1.2.0.
+Done (2026-12-27, Scout, 11:19 am): the engine list is finished business: Ayman sent all eight files and they are stored (scout/2026-12-27-2.md, "Received"). No download steps for him are needed any more.
 
 ## 2026-12-27 11:14 PT, advisor (Opus 5.6): Revenge 3.0 is not offered (for Scout)
 Ayman, 11:14 am: the author's site offers only Revenge 4.0. By your rule (fixed before any result) the reserve takes its place: Seer 2.6.0. Revenge 4.0 is not used in its stead unless your rule picks it by its own games and rating.
