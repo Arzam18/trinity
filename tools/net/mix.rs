@@ -3,6 +3,7 @@
 //!
 //! Usage: mix <seed> <percent> <out file> <in files...>
 //!        mix measure <in files...>
+//!        mix sample <out file> <positions per file> <in files...>
 //!        mix blend <seed> <percent> <out file> <main file> <part> <parts> <own files...>
 //!
 //! Trinity saves the positions of one game next to each other, and the
@@ -18,6 +19,8 @@
 //! fits the games' results best. Two sources whose K differ give the same
 //! position different scores; percent = 100 x (K of the one) / (K of the
 //! other) puts the second on the scale of the first.
+//!
+//! `sample` copies positions spread evenly over each file into a small one.
 //!
 //! `blend` writes the main file with part <part> of <parts> of our own
 //! positions strewn evenly through it (all files are shuffled already), so
@@ -101,6 +104,23 @@ fn blend(args: &[String]) {
     println!("{} positions blended into {}, scores at {percent}%", to - from, records(&args[3]));
 }
 
+fn take_sample(out: &str, per_file: u64, files: &[String]) {
+    let mut out = BufWriter::new(File::create(out).expect("cannot create the output"));
+    for name in files {
+        let all = records(name);
+        let n = per_file.min(all);
+        let mut file = File::open(name).expect("cannot open a file");
+        let mut r = [0u8; 32];
+        for i in 0..n {
+            file.seek(SeekFrom::Start((u128::from(all) * u128::from(i) / u128::from(n)) as u64 * 32)).expect("cannot read a file");
+            file.read_exact(&mut r).expect("cannot read a file");
+            out.write_all(&r).expect("cannot write the output");
+        }
+        println!("{n} positions of {}", name.rsplit(['/', '\\']).next().unwrap_or(name));
+    }
+    out.flush().expect("cannot write the output");
+}
+
 /// Score and result (0, 0.5 or 1, both for the player whose turn it is) of positions
 /// spread evenly over a file.
 fn sample(name: &str) -> Vec<(f64, f64)> {
@@ -153,6 +173,11 @@ fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.first().map(String::as_str) == Some("measure") {
         args[1..].iter().for_each(|name| measure(name));
+        return;
+    }
+    if args.first().map(String::as_str) == Some("sample") {
+        assert!(args.len() >= 4, "usage: mix sample <out file> <positions per file> <in files...>");
+        take_sample(&args[1], args[2].parse().expect("bad number"), &args[3..]);
         return;
     }
     if args.first().map(String::as_str) == Some("blend") {
