@@ -5956,7 +5956,11 @@ tools: measurements/2026-12-08-endings/README.md.
   to make room; listed first, deleted only after the Session has read
   the list). Type Y, press Enter; it ends with a green "Approved." Then
   send "approved". If nothing is done: only the training on the new
-  positions waits. STILL OPEN from yesterday: notice #14, may the AWS
+  positions waits. DONE (Ayman's screenshot in the Session's chat, 27
+  December, before 9:50 am: c8fa585451 -> 0040decd01, 2 files, the one
+  expected line, "again", "Approved."). It counts once the runner's log
+  names it. Queued: 2026-12-27-05 (the reading and the sample of the
+  Leela data) and -06 (the list of old files; nothing is deleted by it). STILL OPEN from yesterday: notice #14, may the AWS
   run start now that pair 10 is in (yes or no)?
 - 2026-12-26, 6:20 pm (Session; GitHub notice #14). Decision needed: may
   the $45 AWS run start once pair 10 is in, if nothing is trained until
