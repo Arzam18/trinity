@@ -167,6 +167,16 @@ merges, releases and contact with CCRL (rule 6).
    25 December, 9:26 am: that margin no wider than about 5; wider is
    "not yet proven"), and by the combined score of the five opponents. At 10+0.1 the pool test is a
    quick screen and does not count.
+   (Owner, 27 December 2026, 9:52 am, "Yes, test Trinity without the wide
+   network: same ten nights and the same +10 line, but it measures what
+   we'd really release", to the Session's question, notice #16, on the
+   referee's verdict of that morning:) MAIN ALONE TAKES THE ONE BUILD'S
+   PLACE. The wide network missed its own line after its ten pairs (+10.9
+   +/- 11.7), so it does not go in. The PC's ten nights from 27 December
+   measure the main of 26 December with its own network (branch
+   base-1226b) against base-1222-shared; the same openings, the one look
+   after four pairs, the +10 line with the margin clear of zero and the
+   four confirming pairs are unchanged. The one build is not played.
    (Owner, 23 December 2026, 4:02 pm, "yes to both", to the Session's
    question "Shall both of the referee's two rules be adopted?", from
    her verdicts of that morning:) (1) THREE SHOTS AT ONE LINE. The wide

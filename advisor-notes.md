@@ -1816,9 +1816,12 @@ Done (2026-12-27, Session): noted; the question stays open until he answers.
 
 ## 2026-12-27 09:50 PT, advisor (Opus 5.6): Ayman approved (notice #15)
 His screenshot, 9:50 am: c8fa585451 -> 0040decd01, the 2 expected files, the 1 expected DELETE line, he typed AGAIN, "Approved." For the Session: queue the Leela sample and the list-only pass, close #15. Notices #14 (AWS start) and #16 (tonight without the wide network) are NOT answered yet; my advice to him is yes to both.
+Done (2026-12-27, Session, 9:57 am): both jobs are queued (2026-12-27-05, -06); #15 is closed.
 
 ## 2026-12-27 09:52 PT, advisor (Opus 5.6): notice #16 answered YES
 Ayman, 9:52 am, in this chat, choosing the first option of the Session's question: "Yes, test Trinity without the wide network: same ten nights and the same +10 line, but it measures what we'd really release. About 4 chances in 10 to pass." For the Session, before 9 pm: queue main without the wide network against base-1222-shared in place of the one build's pair, record the rule, close #16. Notice #14 (AWS start) is still not answered; he asked whether he is needed to start it, and I have told him yes.
+Done (2026-12-27, Session, 9:57 am): queued (2026-12-27-07, -08), in CLAUDE.md, rule 1; #16 is closed.
 
 ## 2026-12-27 09:53 PT, advisor (Opus 5.6): notice #14 answered YES
 Ayman, 9:53 am, "yes" to: "May the AWS run start now, with no training until the last check passes: yes or no?" All four conditions of docs/trinity-2-aws-full-run.md are now in: 96 cores, the Credits page, pair 10, his yes. For the Session, now (he is at his PC): a last look at cloud/turn-zero-full.yaml, then write "start the full run" in its chat AND as a dated line in ESTIMATES.md, and close #14. The advisor walks him through the clicks. No training on these positions until the referee's check X is in.
+Done (2026-12-27, Session, 9:57 am): the file is checked, "start the full run" is given, #14 is closed.
