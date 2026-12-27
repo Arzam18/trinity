@@ -2625,6 +2625,9 @@ network, and the second week merged nothing):
    faults, not counted. Match 1 (#245) plays. THE PC: the first half of
    pair 10 (the old main) is done, the wide build plays since 9:04 pm.
    The referee's line on main alone is in the row net-wide-bundle.
+   2026-12-26, 10:12 pm (Session, the 10:11 pm run). Nothing new.
+   Queued for the night: the play-out test's third piece for group B,
+   behind group C's, so that its five machines are not idle.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
