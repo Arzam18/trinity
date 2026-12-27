@@ -1852,3 +1852,6 @@ Ayman, 11:14 am: the author's site offers only Revenge 4.0. By your rule (fixed 
 
 ## 2026-12-27 11:17 PT, advisor (Opus 5.6): the eight engine files are downloaded
 Ayman, 11:17 am: "all 8 done", in C:\Trinity\sprt\new-engines on the PC (zips left zipped; Seer 2.6.0 in place of Revenge 3.0). The folder screenshot is still to come, so names and versions are NOT checked yet. For the Session: make the upload script take these files to trinity-opponents (21-Upload-Opponents.bat knows the five names only), unpack the zips, and check that each program starts and names the right version; then one notice to Ayman with the step.
+
+## 2026-12-27 11:26 PT, advisor (Opus 5.6): the engine folder, read from his screenshot
+C:\Trinity\sprt\new-engines, 11:26 am. Right by name: Alexandria-5.0.0-avx2, RubiChess-20240112 (zip), Windows-stable-binaries-20220223 (zip, RubiChess 20220223), pop_rofChadeWin3.0 (zip), wnn_rofChadeWin3.1 (zip), SlowChess-2.8 (zip), seer_v2.6_x64_avx2_popcnt. WRONG: Alexandria-9.1.0-avx2, the list says 9.0.0; asked him for 9.0.0. For the Session's upload script: take rofChade, RubiChess and SlowChess from the ZIPS only. They were also unpacked loose into the same folder, and the two rofChade versions share file names (rofChadeAVX2), so a loose rofChade file cannot be told apart. Each rofChade needs its own network file beside it.
