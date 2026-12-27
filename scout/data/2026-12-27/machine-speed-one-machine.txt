@@ -1,2 +1,9 @@
 Sun Dec 27 12:43:13 PST 2026
 line, before any number: 1.2.0 over 1.0.0 in the tester's own tournaments, one machine, 12+8. The lead (1.2.0 from the slow file, 1.0.0 from the fast) is ALIVE if the whole range is below 0.95, DEAD if the whole range is above 0.85 (its expected value is about 0.7 times the PC's 1.07), else open. Guess: 1.07, dead 80%
+1.2.0 139 moves 1.54 M (1.41 to 1.68) median 1.60 depth 25.8 seconds 15.4
+     Dodging Goobers 57 1.54 M
+     Heimdall And The Rarog 39 1.44 M
+     Trouble At The Funplex 43 1.64 M
+1.0.0 164 moves 1.46 M (1.33 to 1.59) median 1.55 depth 25.4 seconds 14.2
+     Hobnobbing With Royalty 164 1.46 M
+ratio 1.06 (0.94 to 1.20); medians 1.04
