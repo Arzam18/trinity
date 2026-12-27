@@ -1,0 +1,4 @@
+Our PC's 40/300 games (lost games only), the same method as machine-speed-ccrl.txt
+1.2.0's engine (948275): 267 moves, 1.61 M (1.51 to 1.71), depth 22.2, seconds 6.8
+1.0.0 (780879): 225 moves, 1.50 M (1.40 to 1.61), depth 22.2, seconds 6.4
+Ratio 1.07 (0.98 to 1.18); CCRL's ratio over it 1.02 (0.89 to 1.16)
