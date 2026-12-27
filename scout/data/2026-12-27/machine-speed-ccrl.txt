@@ -1,0 +1,15 @@
+s120 176 positions, 173 finished; speed (geometric mean) 1.95 M (1.80 to 2.10), median 1.97 M; depth 25.7, seconds 14.9
+    event 1087 83 1.95 M
+    event 1088 90 1.96 M
+s100t 191 positions, 190 finished; speed (geometric mean) 1.87 M (1.73 to 2.02), median 2.08 M; depth 25.7, seconds 12.9
+    event 1086 112 1.84 M
+    event 1087 45 1.90 M
+    event 1088 33 1.92 M
+s100o 174 positions, 174 finished; speed (geometric mean) 1.70 M (1.56 to 1.84), median 1.78 M; depth 25.7, seconds 13.6
+    event 1081 12 2.03 M
+    event 1083 18 2.42 M
+    event 1084 68 1.58 M
+    event 1085 76 1.61 M
+1.2.0 over 1.0.0 (s100t): 1.04 (0.95 to 1.16)
+1.2.0 over 1.0.0 (s100o): 1.15 (1.03 to 1.28)
+over all of 1.0.0: 1.09 (1.00 to 1.20)
