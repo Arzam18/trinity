@@ -1,0 +1,2 @@
+Sun Dec 27 12:43:13 PST 2026
+line, before any number: 1.2.0 over 1.0.0 in the tester's own tournaments, one machine, 12+8. The lead (1.2.0 from the slow file, 1.0.0 from the fast) is ALIVE if the whole range is below 0.95, DEAD if the whole range is above 0.85 (its expected value is about 0.7 times the PC's 1.07), else open. Guess: 1.07, dead 80%
