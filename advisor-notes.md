@@ -1858,3 +1858,6 @@ C:\Trinity\sprt\new-engines, 11:26 am. Right by name: Alexandria-5.0.0-avx2, Rub
 
 ## 2026-12-27 11:28 PT, advisor (Opus 5.6): my two notes on the engine files are withdrawn
 Scout already has all eight: branch new-engines of trinity-opponents (d6d7289, 11:19 am). So my notes of 11:17 and 11:26 on the upload script and on Alexandria 9.0.0 need no work. Scout's files count: Alexandria 9.1.0 is inside his rule and stays. Ayman does NOT run 21-Upload-Opponents.bat (Seer is over its 95 MB line, and it is not needed). For the Session: use the branch new-engines, and check there that each program starts and names its version, before any game.
+
+## 2026-12-27 11:32 PT, advisor (Opus 5.6): extra Scout runs for the measuring study
+Ayman, 11:32 am: "yes but only for this new measurement idea". New scheduled task "Trinity Scout: measuring study", 12:44 pm, 5:44 pm and 10:44 pm Pacific, a fresh session each time (not Scout's own chat), Opus 5.6. It works only on "how we measure", adds files under scout/ only, and starts no games. The daily 6:44 am run is unchanged. When the study is finished, the advisor turns the task off.
