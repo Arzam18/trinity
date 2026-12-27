@@ -1,0 +1,36 @@
+# What Ayman decided, and why
+
+Kept by the advisor from 27 December 2026, at Ayman's request ("git .. you
+need to include more details like this"). One entry for each decision: his
+words, what he was asked, why, what it costs, and how any fact in it is known.
+Newest day first. Times are US Pacific. Earlier decisions are in CLAUDE.md
+and ESTIMATES.md.
+
+## 27 December 2026
+
+- **9:50 am, approval at the PC** (0040decd01, two scripts, one delete line).
+  It covers the clean-up of about 110 GB of old re-scored positions; the
+  Session reads the PC's list before anything is deleted.
+- **9:52 am, tonight's test without the wide network.** "Yes, test Trinity
+  without the wide network". Why: the wide network missed its line (+10.9 +/-
+  11.7 over ten pairs; +10 with the margin clear of zero was needed), so a
+  build holding it could not be released. Chance of passing about 4 in 10,
+  against 7 in 10 with it.
+- **9:53 am, the AWS run may start,** with no training on its positions until
+  the referee's last check on the scores is in. "yes".
+- **Morning, in the referee's chat, one second try for turn zero** if the
+  first reading is below zero; its change is written down before that reading.
+- **10:46 am, look at how we measure.** "this is an internal bug not
+  Trinity". Why: our PC gives 1.2.0 about +54 +/- 16 over 1.0.0, CCRL about
+  -5 +/- 33. The referee wrote the plan, Scout carries it out. No version is
+  offered to CCRL on our PC's number alone while it is open.
+- **10:51 am, eight other engines' programs** for that study: "yes". He
+  downloaded them himself; Scout stored them in his private repository at
+  11:19 am.
+- **11:32 am, three extra Scout runs a day** (12:44, 5:44 and 10:44 pm), "yes
+  but only for this new measurement idea". The advisor turns them off when
+  the study is finished.
+- **12:34 pm, the longer AWS run,** 31 hours, at most $63 from the credit:
+  "yes". Details: docs/trinity-2-aws-log.md.
+- **2:54 pm, the rule on AWS money.** "credits are free money not out my
+  pocket". The credit may be used; a charge to his card needs his OK first.

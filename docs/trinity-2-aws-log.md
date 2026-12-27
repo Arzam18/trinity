@@ -34,12 +34,27 @@ In all about 780 million positions.
 
 **The minimum, 700 to 650 million.** The new run starts after 40 million were
 already saved, so it needs fewer itself: 650 + 40 = 690 million in all, a
-little under the old line. The advisor set this. It has not mattered: the
-forecast is about 780 million.
+little under the old line. The advisor set this without putting it in the
+question to Ayman, who had asked to be asked below 700; it should have been in
+it (the referee, 3:03 pm). It has not mattered: the forecast is about 780
+million.
 
 **The separate 40 million** are the positions of start 2. They are of the same
 kind (same engine, same settings, same shares of wins, draws and losses) and
 are used with the rest.
+
+**The two batches are different games** (asked by the referee, 3:03 pm).
+How it is known:
+- The generator builds each thread's random seed from the clock at the start
+  (src/datagen.rs of the engine used, commit e4c1c29443: `SystemTime::now`).
+  Start 2 began its games at about 10:24 am and start 3 at about 12:42 pm,
+  so the random openings differ. Each new file starts the generator again,
+  so it has a new seed too.
+- The files bear it out: file 1 of start 2 holds 20,002,490 positions,
+  fingerprint 3d913d51e0641448; file 1 of start 3 holds 20,002,418,
+  fingerprint 0b28de736a621c44.
+- Not done: a count of positions the batches share. A few early ones will be
+  the same, as in any two sets of games.
 
 ## What is left
 
