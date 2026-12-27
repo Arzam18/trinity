@@ -3,7 +3,7 @@
 # (Session, 23 December 2026). The cloud sessions only have PowerShell 7 on
 # Linux, which reads some things differently and has none of Windows' own
 # tools, so a script could parse here and still fail on the PC.
-# 1. Every .ps1 under scripts/, tools/ and runner/ must parse.
+# 1. Every .ps1 under scripts/, tools/, runner/ and measure/ must parse.
 # 2. The runner's harmless test job (runner/jobs/hello.ps1) is run once: it
 #    only reads and prints. On GitHub's machine there is no graphics card,
 #    so the card's lines say so; the Windows parts (update history, starts
@@ -36,7 +36,7 @@ jobs:
           $ErrorActionPreference = "Stop"
           Write-Host "PowerShell $($PSVersionTable.PSVersion)"
           $problems = 0; $count = 0
-          foreach ($f in Get-ChildItem -Path "scripts", "tools", "runner" -Recurse -Filter *.ps1 -File) {
+          foreach ($f in Get-ChildItem -Path "scripts", "tools", "runner", "measure" -Recurse -Filter *.ps1 -File) {
             $count++
             $tokens = $null; $errors = $null
             [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$tokens, [ref]$errors)

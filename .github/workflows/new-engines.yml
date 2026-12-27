@@ -1,0 +1,58 @@
+# Look at the new engines' programs (27 December 2026, "how we measure",
+# steps 2 and 3): Ayman's own downloads, saved in his private repository
+# trinity-opponents by 21-Upload-Opponents.bat. On one Windows machine this
+# starts every program found, asks it for its name (UCI), lets it think for
+# two seconds on the starting position and prints name, speed and
+# fingerprint. No games. Nothing is uploaded, no source code is unpacked,
+# and the files stay on a machine that is thrown away.
+
+name: New engines check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  look:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get the programs (Ayman's own copies)
+        uses: actions/checkout@v4
+        with:
+          repository: ayman803/trinity-opponents
+          ssh-key: ${{ secrets.OPPONENTS_DEPLOY_KEY }}
+          path: opponents-private
+          persist-credentials: false
+
+      - name: Name, speed and fingerprint of each program
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $root = "opponents-private\new-engines"
+          if (-not (Test-Path $root)) { Write-Host "::error::No folder new-engines in the private repository yet."; exit 1 }
+          $code = @("c","cc","cpp","cxx","h","hh","hpp","hxx","inl","rs","go","java","cs","py","cu","cuh","asm","s","zig","nim","sh","cmake","toml") | ForEach-Object { "-xr!*.$_" }
+          foreach ($a in Get-ChildItem $root -Recurse -File -Filter *.7z) {
+            & 7z x $a.FullName "-o$(Join-Path $a.DirectoryName $a.BaseName)" -y @code | Out-Null
+            if ($LASTEXITCODE -ne 0) { Write-Host "Could not open $($a.Name)" }
+          }
+          Get-ChildItem $root -Recurse -File | ForEach-Object { "{0,12}  {1}" -f $_.Length, $_.FullName.Substring((Resolve-Path $root).Path.Length + 1) }
+          foreach ($exe in Get-ChildItem $root -Recurse -File -Filter *.exe) {
+            Write-Host "===== $($exe.Name)  $((Get-FileHash -Algorithm SHA256 -LiteralPath $exe.FullName).Hash.Substring(0, 16))"
+            $i = New-Object Diagnostics.ProcessStartInfo
+            $i.FileName = $exe.FullName; $i.WorkingDirectory = $exe.DirectoryName
+            $i.UseShellExecute = $false; $i.RedirectStandardInput = $true; $i.RedirectStandardOutput = $true; $i.CreateNoWindow = $true
+            try { $p = [Diagnostics.Process]::Start($i) } catch { Write-Host "DOES NOT START: $($_.Exception.Message)"; continue }
+            $all = $p.StandardOutput.ReadToEndAsync()
+            foreach ($c in "uci", "setoption name Hash value 64", "isready", "position startpos", "go movetime 2000") { $p.StandardInput.WriteLine($c) }
+            Start-Sleep -Seconds 6
+            try { $p.StandardInput.WriteLine("quit") } catch { }
+            if (-not $p.WaitForExit(5000)) { $p.Kill() }
+            $lines = $all.Result -split "\r?\n"
+            $lines | Where-Object { $_ -match "^id name|^bestmove|^option name (Hash|Threads|Move ?Overhead|SyzygyPath|EvalFile|UCI_Chess960)" } | Write-Host
+            $lines | Where-Object { $_ -match "^info .*nps" } | Select-Object -Last 1 | Write-Host
+            if (-not ($lines -match "^bestmove")) { Write-Host "NO MOVE: this program does not work here (exit code $(if ($p.HasExited) { $p.ExitCode }))." }
+          }
+          Remove-Item -Recurse -Force opponents-private
