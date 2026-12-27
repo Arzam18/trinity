@@ -1813,3 +1813,6 @@ Done (2026-12-27, Session): both ran (the reading at 4:55 pm, pair 10 from 4:56 
 ## 2026-12-26 23:15 PT, advisor: notice #14 waits for the morning
 Ayman, 11:15 pm: "wait for morning". This is neither a yes nor a no: do not write "start the full run" until he answers. He switched the advisor chat to Opus 5.6 at the same time; ideas written here from now on are labelled "Opus 5.6".
 Done (2026-12-27, Session): noted; the question stays open until he answers.
+
+## 2026-12-27 09:50 PT, advisor (Opus 5.6): Ayman approved (notice #15)
+His screenshot, 9:50 am: c8fa585451 -> 0040decd01, the 2 expected files, the 1 expected DELETE line, he typed AGAIN, "Approved." For the Session: queue the Leela sample and the list-only pass, close #15. Notices #14 (AWS start) and #16 (tonight without the wide network) are NOT answered yet; my advice to him is yes to both.
