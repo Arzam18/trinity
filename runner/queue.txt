@@ -325,5 +325,9 @@
 2026-12-27-06 | pc | tools/net/kb16.ps1 | -MakeRoom -DryRun
 2026-12-27-07 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -SameOpenings | with-next
 2026-12-27-08 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -SameOpenings
+2026-12-27-11 | pc | scripts/speedcheck.ps1 | -Ref release-1.0.0
+2026-12-27-12 | pc | scripts/speedcheck.ps1 | -Ref freeze-1.2
+2026-12-27-13 | pc | scripts/speedcheck.ps1 | -Ref release-1.0.0 -Copies 14
+2026-12-27-14 | pc | scripts/speedcheck.ps1 | -Ref freeze-1.2 -Copies 14
 2026-12-27-03 | pc | scripts/calibrate.ps1 | -Ref base-1223 -SameOpenings | with-next
 2026-12-27-04 | pc | scripts/calibrate.ps1 | -Ref contempt -SameOpenings
