@@ -1,9 +1,9 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >-
   Trinity 2.0, turn zero, THE FULL RUN. Rents one 96-core machine for about
-  25 hours, lets Trinity play herself, saves the positions in a private
+  31 hours, lets Trinity play herself, saves the positions in a private
   storage bucket, and deletes the machine by itself. Cannot cost more than
-  about 50 dollars.
+  about 63 dollars.
 
 # NOT TO BE STARTED before all of this is true (docs/trinity-2-plan.md; the
 # row "turn-zero" in ESTIMATES.md): the trial hour's numbers are read; the
@@ -12,15 +12,19 @@ Description: >-
 # steps.
 # The ceiling: AWS may charge at most 2.00 dollars an hour (MaxPrice; above
 # it AWS takes the machine back), and a timer set before anything else
-# deletes the machine after 1490 minutes: 2.00 x 24.8 hours = 50 dollars.
+# deletes the machine after 1870 minutes: 2.00 x 31.2 hours = 63 dollars.
+# (27 December, 11:58 am: the second start stopped itself, 25.5 million
+# positions an hour, 603 million in all. Ayman, 12:34 pm: yes to 31 hours,
+# at most 63 dollars from his credit. 40 million are saved already as
+# turn0-big-1.data; this run makes 760 million more, from turn0-big-2.)
 # (27 December, 10:08 am: the first start, at 1.70, was refused; AWS asked
 # for at least 1.8054. Raised by the advisor inside the 50 dollars Ayman
 # approved on 25 December.)
 # Files are saved every 40 minutes or so, so a machine taken back early
 # loses at most that. The files are shuffled, and every fifteen of them
-# are mixed into one big file of up to 10 GB: Ayman downloads those, two or
-# three in all. After its first hour the script stops by itself if
-# the whole run would give fewer than 700 million positions.
+# are mixed into one big file of up to 10 GB: Ayman downloads those, three or
+# four in all. After its first hour the script stops by itself if
+# the whole run would give fewer than 650 million positions.
 
 Parameters:
   MachineSize:
@@ -99,15 +103,15 @@ Resources:
         UserData:
           Fn::Base64: !Sub |
             #!/bin/bash
-            shutdown -h +1490
+            shutdown -h +1870
             exec > /var/log/turn-zero.log 2>&1
             dnf -y -q install git
             export AWS_DEFAULT_REGION=${AWS::Region} BUCKET=${Positions} NAME=turn0
             export SOURCE=/trinity ENGINE_COMMIT=e4c1c29443462c2d69fbdc16a3e9e4e3d3ab0748 EXPECT_BENCH=865599
-            export POSITIONS=1000000000 CHUNK=20000000 RUN_MINUTES=1420 NODES=5000 FLOOR=700000000
-            export BUNDLE=15 SCORES=100 SOURCE_FILES=/scripts
+            export POSITIONS=760000000 CHUNK=20000000 RUN_MINUTES=1800 NODES=5000 FLOOR=650000000
+            export BUNDLE=15 BIG_FIRST=2 SCORES=100 SOURCE_FILES=/scripts
             export OPTIONS="plain=1 full_every=4 small_nodes=600"
-            mkdir -p /scripts && git clone -q https://github.com/ayman803/trinity /trinity && git -C /trinity show 456c0d469d4af0e632de37767e801705e47247b7:cloud/turn-zero.sh > /scripts/turn-zero.sh && git -C /trinity show 456c0d469d4af0e632de37767e801705e47247b7:tools/net/mix.rs > /scripts/mix.rs && bash /scripts/turn-zero.sh
+            mkdir -p /scripts && git clone -q https://github.com/ayman803/trinity /trinity && git -C /trinity show 4b046bfc001b557fa3d85cd6f289f021a7749aa6:cloud/turn-zero.sh > /scripts/turn-zero.sh && git -C /trinity show 456c0d469d4af0e632de37767e801705e47247b7:tools/net/mix.rs > /scripts/mix.rs && bash /scripts/turn-zero.sh
             shutdown -h now
 
   Machine:
