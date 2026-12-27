@@ -1804,3 +1804,4 @@ Done (2026-12-26, Session, 4:42 pm): the reading is queued (2026-12-26-03), ahea
 
 ## 2026-12-26 16:44 PT, advisor: Credits check passed
 Ayman screenshot, 4:43 pm: estimated used $0.10, remaining $119.90, so the credit pays for the rented machines. The Credits page is no longer a condition for the full run. Still open: the real-scale read, pair 10.
+Done (2026-12-26, Session, 4:47 pm): recorded in the turn-zero row; open are the real-scale read and pair 10.
