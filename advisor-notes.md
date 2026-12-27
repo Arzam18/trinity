@@ -1828,3 +1828,4 @@ Done (2026-12-27, Session, 9:57 am): the file is checked, "start the full run" i
 
 ## 2026-12-27 10:05 PT, advisor (Opus 5.6): turn zero gets one second try
 Ayman's yes in the referee's chat, 27 December (referee/verdicts/2026-12-27-referee-note-ayman-three-yes.md, point 3): if turn zero reads below zero, she gets ONE second try; the change to be tried is written down before the first result is seen; no extra money without his OK. This replaces "below 0 the loop stops" for the first reading only. The advisor names the change (direction) in this file before the training on her positions starts. For the Session: record the rule in the row turn-zero, and do not start that training until the change is written here.
+Done (2026-12-27, Session, 10:12 am): in the row turn-zero; the training waits for the change to be written here, and for X.
