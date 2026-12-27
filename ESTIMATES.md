@@ -2672,6 +2672,8 @@ network, and the second week merged nothing):
    refuses a "Source code" file by name and ends with "DONE". The
    Session then has a GitHub machine start each program and print its
    name and version (new-engines.yml) before any game.
+   THIRD SHELF: match 8 is in (#253, no faults, not read apart); the
+   first match of step 1 (pool #12) plays now, then match 9 (#255).
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
