@@ -2679,6 +2679,12 @@ network, and the second week merged nothing):
    (step 2) once the check has shown their options. THE PC: nothing has
    run since 9:46 am (in use); the list of old files comes first, then
    the real clean-up, both before the AWS files are downloaded.
+   2026-12-27, 12:18 pm (Session; Ayman: "git"). SCOUT CLOSED STEP 0:
+   program, settings, speed and load do not explain the gap (the two
+   versions' speeds stand to each other at CCRL as on the PC, 1.02,
+   0.89 to 1.16). The four speed checks (2026-12-27-11 to -14) are
+   taken out of the PC's queue at Scout's word, unplayed: even 15% of
+   speed is worth 5 to 10 points, not 59.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
