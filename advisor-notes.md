@@ -1808,3 +1808,6 @@ Done (2026-12-26, Session, 4:47 pm): recorded in the turn-zero row; open are the
 
 ## 2026-12-26 16:48 PT, advisor: Ayman is done with the PC
 His words, 4:48 pm: done with the PC, Trinity Away now. For the Session: the PC is free for the Leela read and pair 10. Check the runner log that the jobs start; if nothing has started by about 30 minutes after this note, say so.
+
+## 2026-12-26 23:15 PT, advisor: notice #14 waits for the morning
+Ayman, 11:15 pm: "wait for morning". This is neither a yes nor a no: do not write "start the full run" until he answers. He switched the advisor chat to Opus 5.6 at the same time; ideas written here from now on are labelled "Opus 5.6".
