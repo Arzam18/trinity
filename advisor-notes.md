@@ -1819,3 +1819,6 @@ His screenshot, 9:50 am: c8fa585451 -> 0040decd01, the 2 expected files, the 1 e
 
 ## 2026-12-27 09:52 PT, advisor (Opus 5.6): notice #16 answered YES
 Ayman, 9:52 am, in this chat, choosing the first option of the Session's question: "Yes, test Trinity without the wide network: same ten nights and the same +10 line, but it measures what we'd really release. About 4 chances in 10 to pass." For the Session, before 9 pm: queue main without the wide network against base-1222-shared in place of the one build's pair, record the rule, close #16. Notice #14 (AWS start) is still not answered; he asked whether he is needed to start it, and I have told him yes.
+
+## 2026-12-27 09:53 PT, advisor (Opus 5.6): notice #14 answered YES
+Ayman, 9:53 am, "yes" to: "May the AWS run start now, with no training until the last check passes: yes or no?" All four conditions of docs/trinity-2-aws-full-run.md are now in: 96 cores, the Credits page, pair 10, his yes. For the Session, now (he is at his PC): a last look at cloud/turn-zero-full.yaml, then write "start the full run" in its chat AND as a dated line in ESTIMATES.md, and close #14. The advisor walks him through the clicks. No training on these positions until the referee's check X is in.
