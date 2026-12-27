@@ -21,6 +21,13 @@ param(
     # One-off match instead of calibration: the name of an unrated opponent
     # whose Windows build is saved as sprt\opponents\<name>.exe.
     [string]$Vs = "",
+    # Measuring how we measure (Ayman, 27 December 2026; plan: the referee):
+    # -Engine <name> puts another program in Trinity's place, and -Opponents
+    # new plays the second set of five. Programs of others are only run,
+    # from sprt\opponents\<name>.exe or, with their data files beside them,
+    # from the folder sprt\opponents\<name>.
+    [string]$Engine = "",
+    [ValidateSet("usual", "new")][string]$Opponents = "usual",
     # Re-tuning instead of calibration (docs/spsa-runner-design.md): one
     # SPSA chain (A or B) against the same rated opponents, for -Minutes.
     [switch]$Tune,
@@ -59,7 +66,7 @@ param(
 . (Join-Path $PSScriptRoot "tune-opponents.ps1")
 
 # CCRL 40/15 ratings (single CPU), list of 9 October 2026.
-$opponents = @(
+$opponentList = @(
     @{ Name = "akimbo"; Version = "1.0.0"; Rating = 3474; Url = "https://github.com/jw1912/akimbo";
         Tag = "v1.0.0"; Binary = "akimbo"; CargoArgs = @(); Env = @{ EVALFILE = "resources/net.bin" } },
     # Downloaded by hand (Windows release builds): see GUIDE.md.
@@ -71,7 +78,18 @@ $opponents = @(
     # the Hobbes 4.0 release, saved as Hobbes.exe.
     @{ Name = "Hobbes"; Version = "4.0"; Rating = 3612; Download = $true }
 )
-if ($Vs) { $opponents = @(@{ Name = $Vs; Version = ""; Rating = $null; Download = $true }) }
+# The second set, chosen by a rule before any game (scout/2026-12-27-2.md,
+# section 5; ratings: CCRL 40/15, one core, list of 24 December 2026).
+if ($Opponents -eq "new") {
+    $opponentList = @(
+        @{ Name = "SlowChess-2.8"; Version = "Blitz 2.8"; Rating = 3471; Download = $true },
+        @{ Name = "Seer-2.6"; Version = "2.6.0"; Rating = 3487; Download = $true },
+        @{ Name = "rofChade-3.1"; Version = "3.1"; Rating = 3524; Download = $true },
+        @{ Name = "RubiChess-20240112"; Version = "20240112"; Rating = 3561; Download = $true },
+        @{ Name = "Alexandria-9.1.0"; Version = "9.1.0"; Rating = 3606; Download = $true }
+    )
+}
+if ($Vs) { $opponentList = @(@{ Name = $Vs; Version = ""; Rating = $null; Download = $true }) }
 # The goal line: #100 on the same list (Houdini 6, 4 CPUs).
 $top100 = 3455
 
@@ -246,6 +264,18 @@ function Get-RoundResults([string]$PgnPath) {
     return (@($byRound.Keys | Sort-Object | ForEach-Object { "$($byRound[$_][0])$($byRound[$_][1])" }) -join " ")
 }
 
+# A ready-made program: <folder>\<name>.exe, or the one program in the
+# folder <folder>\<name>; $null if there is none.
+function Find-Program([string]$Folder, [string]$Name) {
+    $file = Join-Path $Folder "$Name.exe"
+    if (Test-Path -LiteralPath $file) { return $file }
+    $own = Join-Path $Folder $Name
+    if (-not (Test-Path -LiteralPath $own)) { return $null }
+    $found = @(Get-ChildItem -LiteralPath $own -File -Filter *.exe)
+    if ($found.Count -ne 1) { Stop-WithMessage "$own holds $($found.Count) programs; exactly one is expected." }
+    return $found[0].FullName
+}
+
 function Build-Opponent($Opp) {
     $dir = Join-Path $script:Work "opponents"
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
@@ -343,17 +373,25 @@ try {
         Read-Host "Press Enter to continue anyway, or close this window to wait"
     }
 
-    $trinity = if ($Tune) { Build-Trinity "origin/$Ref" -Features "tune" } else { Build-Trinity "origin/$Ref" }
-    $bench = Get-BenchNodes $trinity
+    if ($Engine) {
+        if ($Tune -or $Threads -gt 1 -or $OppThreads -gt 1) { Stop-WithMessage "-Engine is for plain matches on one thread only." }
+        if ($Engine -notmatch '^[A-Za-z0-9._-]+$') { Stop-WithMessage "Not a valid program name: $Engine" }
+        $Ref = $Engine
+        $NoPublish = $true
+    }
+    $trinity = if ($Engine) { Find-Program (Join-Path $script:Work "opponents") $Engine } elseif ($Tune) { Build-Trinity "origin/$Ref" -Features "tune" } else { Build-Trinity "origin/$Ref" }
+    if (-not $trinity) { Stop-WithMessage "There is no program called $Engine in sprt\opponents." }
+    # Another program has no bench of ours: the start of its fingerprint.
+    $bench = if ($Engine) { (Get-FileHash -Algorithm SHA256 -LiteralPath $trinity).Hash.Substring(0, 12) } else { Get-BenchNodes $trinity }
     $built = @()
     $opponentDir = Join-Path $script:Work "opponents"
-    foreach ($o in $opponents) {
+    foreach ($o in $opponentList) {
         if ($o.Download) {
-            $file = Join-Path $opponentDir "$($o.Name).exe"
-            if (Test-Path -LiteralPath $file) {
+            $file = Find-Program $opponentDir $o.Name
+            if ($file) {
                 $built += , @($o, $file)
             } else {
-                Write-Warn "Skipping $($o.Name) $($o.Version): save its Windows .exe as $file to include it."
+                Write-Warn "Skipping $($o.Name) $($o.Version): save its Windows .exe as $(Join-Path $opponentDir "$($o.Name).exe") to include it."
             }
         } else {
             $built += , @($o, (Build-Opponent $o))
@@ -422,6 +460,7 @@ try {
             "Processor use: Trinity kept $($busy.ToString('0.0', [Globalization.CultureInfo]::InvariantCulture)) cores busy when started alone with Threads=$Threads"
         }
     }
+    if ($Engine) { $lines += "Program under test: $Engine, in Trinity's place (called Trinity below; the number after its name is the start of its fingerprint, not a bench)" }
     if ($openingSeed -gt 0) {
         $lines += "Openings: number $openingSeed (every run with this number plays the same openings in the same order against each opponent)"
     }
@@ -465,9 +504,13 @@ try {
             ) + $oppEngine + @("-each", "proto=uci", "tc=$TC")
             if (Test-Path -LiteralPath $syzygy) { $fcHead += $syzygyArg }
         } else {
-            $fcHead = @(
-                "-engine", "cmd=$trinity", "name=Trinity", "option.RawScore=true",
-                "-engine", "cmd=$oppExe", "name=$($o.Name)",
+            # A program with data files beside it is started in its own folder.
+            # With -Engine the program under test is still called "Trinity" in
+            # the match, because everything that counts the games looks for it.
+            $own = @("-engine", "cmd=$trinity", "name=Trinity") + $(if ($Engine) { @("dir=$(Split-Path -Parent $trinity)") } else { @("option.RawScore=true") })
+            $other = @("-engine", "cmd=$oppExe", "name=$($o.Name)")
+            if ((Split-Path -Leaf (Split-Path -Parent $oppExe)) -eq $o.Name) { $other += "dir=$(Split-Path -Parent $oppExe)" }
+            $fcHead = $own + $other + @(
                 "-each", "proto=uci", "tc=$TC", "option.Hash=$Hash", "option.Threads=1",
                 $syzygyArg
             )

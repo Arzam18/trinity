@@ -25,7 +25,7 @@ POINTS = {"W": 1.0, "D": 0.5, "L": 0.0}
 def read(path):
     text = open(path, encoding="utf-8-sig", errors="replace").read()
     seed = re.search(r"^Openings: number (\d+)", text, re.M)
-    bench = re.search(r"\(bench (\d+)\)", text)
+    bench = re.search(r"\(bench (\w+)\)", text)
     out, opp = {}, None
     for line in text.splitlines():
         m = re.match(r"vs ([^\s:]+)", line)

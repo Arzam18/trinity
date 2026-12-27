@@ -22,6 +22,13 @@
 # another engine is fetched or built
 # here: the job stops if a program is missing.
 #
+# Another engine in Trinity's place (Ayman, 27 December 2026, "how we
+# measure"; plan: the referee, steps 2 and 3): write engine:<folder> instead
+# of a branch, for example branch engine:Alexandria-9.1.0 against base
+# engine:Alexandria-5.0. The folders are those of the branch new-engines of
+# the same private repository (Ayman's own downloads; programs only).
+# opponents: new plays the second set of five instead of the usual one.
+#
 # "Stand-in" (for trying the machinery without any outside program): the
 # name of a Trinity branch or tag; it is built here and both builds play
 # it instead of the rated engines.
@@ -32,16 +39,16 @@
 
 name: Pool test
 
-run-name: Pool ${{ inputs.branch }} vs ${{ inputs.base }} (${{ inputs.stand_in != '' && format('stand-in {0}', inputs.stand_in) || 'rated engines' }}, ${{ inputs.tc }})
+run-name: Pool ${{ inputs.branch }} vs ${{ inputs.base }} (${{ inputs.stand_in != '' && format('stand-in {0}', inputs.stand_in) || (inputs.opponents == 'new' && 'new five' || 'rated engines') }}, ${{ inputs.tc }})
 
 on:
   workflow_dispatch:
     inputs:
       branch:
-        description: "Candidate branch (for example contempt)"
+        description: "Candidate branch (for example contempt), or engine:<folder> for another engine's program (for example engine:Alexandria-9.1.0)"
         required: true
       base:
-        description: "Base branch it is compared with"
+        description: "Base branch it is compared with, or engine:<folder>"
         default: "main"
       tc:
         description: "Time control: 10+0.1 (the calibration's own) or a slow one such as 40/300"
@@ -57,6 +64,11 @@ on:
         type: choice
         options: ["no", "yes"]
         default: "no"
+      opponents:
+        description: "usual: the five rated engines of the PC. new: the second set of five (step 3 of 'how we measure')"
+        type: choice
+        options: ["usual", "new"]
+        default: "usual"
       stand_in:
         description: "Machinery trial only (leave empty for a real test): a Trinity branch or tag that plays instead of the rated engines, for example release-1.0.0"
         default: ""
@@ -87,6 +99,8 @@ jobs:
       PLANT_ON: ${{ inputs.plant_on }}
       HASH: ${{ inputs.hash }}
       SPREAD: ${{ inputs.spread }}
+      OPPONENTS: ${{ inputs.opponents }}
+      NEW_ENGINES: ${{ inputs.opponents == 'new' || startsWith(inputs.branch, 'engine:') || startsWith(inputs.base, 'engine:') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -97,7 +111,9 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = "Stop"
+          if ($env:NEW_ENGINES -eq "true" -and $env:STAND_IN) { throw "Other engines and a stand-in do not go together." }
           foreach ($ref in @($env:CAND, $env:BASE) + @($env:STAND_IN | Where-Object { $_ })) {
+            if ($ref -match '^engine:[A-Za-z0-9._-]+$') { continue }
             if ($ref -notmatch '^[A-Za-z0-9._/-]+$') { throw "Not a valid branch name: $ref" }
             git rev-parse --verify --quiet "origin/$ref" | Out-Null
             if ($LASTEXITCODE -ne 0) {
@@ -183,6 +199,39 @@ jobs:
           }
           Remove-Item -Recurse -Force "opponents-private"
 
+      - name: Get the new engines (Ayman's own copies, with the deploy key)
+        if: env.NEW_ENGINES == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ayman803/trinity-opponents
+          ref: new-engines
+          ssh-key: ${{ secrets.OPPONENTS_DEPLOY_KEY }}
+          path: new-engines-private
+          persist-credentials: false
+
+      # Each engine's folder as it is, its network file beside the program;
+      # a packed program (Seer) is unpacked. calibrate.ps1 finds the one
+      # program in the folder.
+      - name: Put the new engines in place
+        if: env.NEW_ENGINES == 'true'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $need = @()
+          foreach ($ref in @($env:CAND, $env:BASE)) { if ($ref -match '^engine:(.+)$') { $need += $Matches[1] } }
+          if ($env:OPPONENTS -eq "new") { $need += @("SlowChess-2.8", "Seer-2.6", "rofChade-3.1", "RubiChess-20240112", "Alexandria-9.1.0") }
+          foreach ($n in ($need | Sort-Object -Unique)) {
+            $src = Join-Path "new-engines-private" $n
+            if (-not (Test-Path -LiteralPath $src)) { throw "The private repository has no folder $n on the branch new-engines." }
+            $to = Join-Path "sprt\opponents" $n
+            Copy-Item -LiteralPath $src -Destination $to -Recurse -Force
+            foreach ($z in Get-ChildItem -LiteralPath $to -File -Filter *.zip) { Expand-Archive -LiteralPath $z.FullName -DestinationPath $to -Force; Remove-Item -LiteralPath $z.FullName }
+            $exe = @(Get-ChildItem -LiteralPath $to -File -Filter *.exe)
+            if ($exe.Count -ne 1) { throw "$n holds $($exe.Count) programs; exactly one is expected." }
+            Write-Host ("{0}  {1}\{2}" -f (Get-FileHash -Algorithm SHA256 -LiteralPath $exe[0].FullName).Hash.Substring(0, 16), $n, $exe[0].Name)
+          }
+          Remove-Item -Recurse -Force "new-engines-private"
+
       - name: Build the stand-in opponent
         if: inputs.stand_in != ''
         shell: powershell
@@ -230,9 +279,11 @@ jobs:
             $ref = if ($side -eq "base") { $env:BASE } else { $env:CAND }
             $more = @()
             if ($env:STAND_IN) { $more = @("-Vs", "StandIn") }
-            if ($env:SPREAD -eq "yes") { $more = @("-Vs", @("akimbo-1.0.0", "Patricia", "Bread", "Prune", "Hobbes")[([int]$env:MACHINE - 1) % 5]) }
+            if ($env:SPREAD -eq "yes") { $more = @("-Vs", $(if ($env:OPPONENTS -eq "new") { @("SlowChess-2.8", "Seer-2.6", "rofChade-3.1", "RubiChess-20240112", "Alexandria-9.1.0") } else { @("akimbo-1.0.0", "Patricia", "Bread", "Prune", "Hobbes") })[([int]$env:MACHINE - 1) % 5]) }
+            if ($env:OPPONENTS -eq "new") { $more += @("-Opponents", "new") }
+            $who = if ($ref -match '^engine:(.+)$') { @("-Engine", $Matches[1]) } else { @("-Ref", $ref) }
             Write-Host "===== $side : $ref (openings number $seed) ====="
-            & powershell -NoProfile -ExecutionPolicy Bypass -File scripts\calibrate.ps1 -Ref $ref -TC $env:TC -Rounds $env:ROUNDS `
+            & powershell -NoProfile -ExecutionPolicy Bypass -File scripts\calibrate.ps1 @who -TC $env:TC -Rounds $env:ROUNDS `
                 -Hash $env:HASH -Concurrency 3 -Seed $seed -NoPublish -NoUpdate @more
             if ($LASTEXITCODE -ne 0) { throw "The calibration script failed for $side ($ref)." }
             $latest = if ($env:STAND_IN -or $env:SPREAD -eq "yes") { "sprt\results\LATEST-MATCH.txt" } else { "sprt\results\LATEST-CALIBRATION.txt" }
@@ -313,6 +364,7 @@ jobs:
       STAND_IN: ${{ inputs.stand_in }}
       HASH: ${{ inputs.hash }}
       SPREAD: ${{ inputs.spread }}
+      OPPONENTS: ${{ inputs.opponents }}
       NUMBER: ${{ github.run_number }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
@@ -326,7 +378,7 @@ jobs:
           {
             echo "Pool test #$NUMBER, finished $(date -u '+%Y-%m-%d %H:%M UTC')"
             echo "Run: $RUN_URL (run id ${{ github.run_id }})"
-            echo "Test: '$CAND' against '$BASE', each against $([ -n "$STAND_IN" ] && echo "the stand-in '$STAND_IN' (a machinery trial, not a measurement against rated engines)" || echo "the five rated engines"), tc $TC, $ROUNDS rounds per opponent on each of 15 Windows machines, 3 games at a time, hash $HASH MB, $([ "$SPREAD" = yes ] && echo 'one opponent a machine, ')the same openings for both builds on each machine"
+            echo "Test: '$CAND' against '$BASE', each against $([ -n "$STAND_IN" ] && echo "the stand-in '$STAND_IN' (a machinery trial, not a measurement against rated engines)" || { [ "$OPPONENTS" = new ] && echo "the second set of five rated engines" || echo "the five rated engines"; }), tc $TC, $ROUNDS rounds per opponent on each of 15 Windows machines, 3 games at a time, hash $HASH MB, $([ "$SPREAD" = yes ] && echo 'one opponent a machine, ')the same openings for both builds on each machine"
             cat result.txt
           } > pool.txt
           { echo '```'; cat pool.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

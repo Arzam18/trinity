@@ -42,18 +42,23 @@ jobs:
           }
           Get-ChildItem $root -Recurse -File | Where-Object { $_.FullName -notmatch "\\\.git\\" } | ForEach-Object { "{0,12}  {1}" -f $_.Length, $_.FullName.Substring((Resolve-Path $root).Path.Length + 1) }
           foreach ($exe in Get-ChildItem $root -Recurse -File -Filter *.exe) {
-            Write-Host "===== $($exe.Name)  $((Get-FileHash -Algorithm SHA256 -LiteralPath $exe.FullName).Hash.Substring(0, 16))"
+            Write-Host "===== $($exe.Directory.Name)\$($exe.Name)  $((Get-FileHash -Algorithm SHA256 -LiteralPath $exe.FullName).Hash.Substring(0, 16))"
             $i = New-Object Diagnostics.ProcessStartInfo
             $i.FileName = $exe.FullName; $i.WorkingDirectory = $exe.DirectoryName
             $i.UseShellExecute = $false; $i.RedirectStandardInput = $true; $i.RedirectStandardOutput = $true; $i.CreateNoWindow = $true
             try { $p = [Diagnostics.Process]::Start($i) } catch { Write-Host "DOES NOT START: $($_.Exception.Message)"; continue }
             $all = $p.StandardOutput.ReadToEndAsync()
-            foreach ($c in "uci", "setoption name Hash value 64", "isready", "position startpos", "go movetime 2000") { $p.StandardInput.WriteLine($c) }
+            # The first line may carry an invisible mark that Windows puts in
+            # front of it (27 December: every engine missed its "uci"), so an
+            # empty one goes first.
+            foreach ($c in "", "uci", "setoption name Hash value 64", "isready", "position startpos", "go movetime 2000") { $p.StandardInput.WriteLine($c) }
             Start-Sleep -Seconds 6
             try { $p.StandardInput.WriteLine("quit") } catch { }
             if (-not $p.WaitForExit(5000)) { $p.Kill() }
             $lines = $all.Result -split "\r?\n"
-            $lines | Where-Object { $_ -match "^id name|^bestmove|^option name (Hash|Threads|Move ?Overhead|SyzygyPath|EvalFile|UCI_Chess960|.*[Bb]ook)" } | Write-Host
+            $lines | Where-Object { $_ -match "^id name|^bestmove" } | Write-Host
+            Write-Host ("options: " + (($lines | Where-Object { $_ -match "^option name (.+)$" } | ForEach-Object { ($_ -replace "^option name ", "") -replace " type (\w+)", "" }) -join "; "))
+            $lines | Where-Object { $_ -match "^info string|error|warn" } | Select-Object -First 5 | Write-Host
             $lines | Where-Object { $_ -match "^info .*nps" } | Select-Object -Last 1 | Write-Host
             if (-not ($lines -match "^bestmove")) { Write-Host "NO MOVE: this program does not work here (exit code $(if ($p.HasExited) { $p.ExitCode }))." }
           }

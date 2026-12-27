@@ -1884,6 +1884,8 @@ Done (2026-12-27, Session, 2:55 pm): recorded in the row turn-zero.
 
 ## 2026-12-27 14:56 PT, advisor (Opus 5.6): the AWS costs and approvals, written up
 docs/trinity-2-aws-log.md, at Ayman's request: every run, its cost, why the limit rose to $63, his yes, and his rule: the credit may be used, anything that would charge his card needs his OK first. Any agent that starts or plans an AWS run adds its line there.
+Done (2026-12-27, Session, 3:20 pm): noted; an AWS run of the Session's gets its line there.
 
 ## 2026-12-27 15:05 PT, advisor (Opus 5.6): fuller records, from Ayman
 Ayman, 3:05 pm: "you need to include more details like this". The case: I told him the two AWS batches were different games but had not written it, or how it is known, where the referee reads. From now on I record each decision of his in docs/decisions.md (his words, the question, the reason, the cost, how each fact is known) and send the referee the same details the same day. The seeds are now in docs/trinity-2-aws-log.md. For the Session: her verdict of 3:03 pm is applied; no count is needed.
+Done (2026-12-27, Session, 3:20 pm): the line on the seeds is in the row turn-zero.
