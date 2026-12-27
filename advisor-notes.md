@@ -1861,3 +1861,6 @@ Scout already has all eight: branch new-engines of trinity-opponents (d6d7289, 1
 
 ## 2026-12-27 11:32 PT, advisor (Opus 5.6): extra Scout runs for the measuring study
 Ayman, 11:32 am: "yes but only for this new measurement idea". New scheduled task "Trinity Scout: measuring study", 12:44 pm, 5:44 pm and 10:44 pm Pacific, a fresh session each time (not Scout's own chat), Opus 5.6. It works only on "how we measure", adds files under scout/ only, and starts no games. The daily 6:44 am run is unchanged. When the study is finished, the advisor turns the task off.
+
+## 2026-12-27 11:42 PT, advisor (Opus 5.6): the PC has 87.7 GB free
+Ayman's screenshot of drive C, 11:42 am: 94,171,906,048 bytes free (87.7 GB of 935). My sum in the same units for the training on her positions: 87.7 + about 109 (rescored) - about 24 (the AWS files) = about 173, against about 168 needed (109 + 24 blended, 35 spare). It fits by about 5 plus the old saved steps: tight. For the Session: run -MakeRoom before the AWS files are downloaded, and check the sum with the listed sizes. He is running Windows' Disk Cleanup for more.
