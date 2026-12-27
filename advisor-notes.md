@@ -1837,3 +1837,6 @@ Done (2026-12-27, Session, 10:31 am): checked: only the three numbers changed, f
 ## 2026-12-27 10:24 PT, advisor (Opus 5.6): THE FULL RUN IS CREATED
 Ayman, 10:24 am: trinity-full-2 (started 10:19:45 am) says CREATE_COMPLETE. The timer deletes the machine by about 11:10 am on 28 December at the latest. Next: report.txt at about 12:30 pm today (cores, speed, the floor check).
 Done (2026-12-27, Session, 10:31 am): recorded in the row turn-zero.
+
+## 2026-12-27 10:47 PT, advisor (Opus 5.6): how we measure (Ayman), for Scout
+Ayman, 10:46 am: "have ref prepare a plan for scout to measure how we measure and what we got wrong and come up with a fix .. this is an internal bug not Trinity". Our PC gave 1.2.0 +51 +/- 18 over 1.0.0; CCRL gives -11 +/- about 46. The request and raw numbers are in referee/inbox/2026-12-27-trinity-how-we-measure.md. For Scout: when the verdict of the same name is there, carry out its plan before new ideas; read-only checks on existing games first; put anything needing machines under "For the Session". For the Session: do not wait for it; tonight's pairs go on. The next release is not offered on our PC's number alone while this is open.
