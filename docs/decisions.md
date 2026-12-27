@@ -32,5 +32,9 @@ and ESTIMATES.md.
   the study is finished.
 - **12:34 pm, the longer AWS run,** 31 hours, at most $63 from the credit:
   "yes". Details: docs/trinity-2-aws-log.md.
+- **3:14 pm, the lower minimum of the AWS run** (650 million in place of 700
+  for this run alone, set by the advisor without asking): "its ok i see those
+  as estimates only and recalled the 800". Closed. Forecast in all: about 780
+  million.
 - **2:54 pm, the rule on AWS money.** "credits are free money not out my
   pocket". The credit may be used; a charge to his card needs his OK first.
