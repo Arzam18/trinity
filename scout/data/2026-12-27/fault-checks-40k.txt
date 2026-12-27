@@ -1,0 +1,32 @@
+## exchange-reductions
+A = losecap at 40000 nodes ; B = base27 at 40000 nodes ; 400 pairs planned, 0 already done
+pairs 100 (games 200): A scores 52.50% ; Elo +17.4 +/- 28.9 ; pentanomial [1, 23, 46, 25, 5] ; draws 65%
+pairs 200 (games 400): A scores 53.50% ; Elo +24.4 +/- 21.2 ; pentanomial [4, 41, 89, 55, 11] ; draws 64%
+pairs 300 (games 600): A scores 51.33% ; Elo +9.3 +/- 16.8 ; pentanomial [8, 64, 146, 68, 14] ; draws 65%
+pairs 400 (games 800): A scores 51.25% ; Elo +8.7 +/- 14.0 ; pentanomial [9, 82, 206, 86, 17] ; draws 66%
+FINAL pairs 400 (games 800): A scores 51.25% ; Elo +8.7 +/- 14.0 ; pentanomial [9, 82, 206, 86, 17] ; draws 66%
+endings: {'resign': 266, 'draw-adj': 412, 'repetition': 105, 'stalemate': 2, 'fifty': 7, 'material': 6, 'mate': 2}
+## whose-pieces-hang
+A = hanging at 40000 nodes ; B = base27 at 40000 nodes ; 400 pairs planned, 0 already done
+pairs 100 (games 200): A scores 49.75% ; Elo -1.7 +/- 28.0 ; pentanomial [2, 25, 48, 22, 3] ; draws 62%
+pairs 200 (games 400): A scores 50.50% ; Elo +3.5 +/- 18.8 ; pentanomial [2, 48, 99, 46, 5] ; draws 65%
+pairs 300 (games 600): A scores 49.58% ; Elo -2.9 +/- 16.0 ; pentanomial [7, 71, 151, 62, 9] ; draws 65%
+pairs 400 (games 800): A scores 50.06% ; Elo +0.4 +/- 13.6 ; pentanomial [10, 86, 208, 85, 11] ; draws 64%
+FINAL pairs 400 (games 800): A scores 50.06% ; Elo +0.4 +/- 13.6 ; pentanomial [10, 86, 208, 85, 11] ; draws 64%
+endings: {'draw-adj': 403, 'resign': 285, 'repetition': 100, 'material': 6, 'fifty': 6}
+## expected-cuts
+A = expectcut at 40000 nodes ; B = base27 at 40000 nodes ; 400 pairs planned, 0 already done
+pairs 100 (games 200): A scores 49.25% ; Elo -5.2 +/- 30.4 ; pentanomial [4, 25, 45, 22, 4] ; draws 62%
+pairs 200 (games 400): A scores 50.25% ; Elo +1.7 +/- 20.2 ; pentanomial [5, 48, 93, 48, 6] ; draws 64%
+pairs 300 (games 600): A scores 49.83% ; Elo -1.2 +/- 16.4 ; pentanomial [7, 73, 146, 63, 11] ; draws 63%
+pairs 400 (games 800): A scores 49.56% ; Elo -3.0 +/- 14.4 ; pentanomial [8, 108, 181, 89, 14] ; draws 62%
+FINAL pairs 400 (games 800): A scores 49.56% ; Elo -3.0 +/- 14.4 ; pentanomial [8, 108, 181, 89, 14] ; draws 62%
+endings: {'repetition': 114, 'draw-adj': 367, 'resign': 303, 'material': 6, 'fifty': 10}
+## all-three
+A = all27 at 40000 nodes ; B = base27 at 40000 nodes ; 400 pairs planned, 0 already done
+pairs 100 (games 200): A scores 47.25% ; Elo -19.1 +/- 25.2 ; pentanomial [3, 24, 54, 19, 0] ; draws 68%
+pairs 200 (games 400): A scores 50.00% ; Elo -0.0 +/- 19.8 ; pentanomial [7, 42, 99, 48, 4] ; draws 66%
+pairs 300 (games 600): A scores 49.25% ; Elo -5.2 +/- 16.3 ; pentanomial [11, 68, 146, 69, 6] ; draws 65%
+pairs 400 (games 800): A scores 48.69% ; Elo -9.1 +/- 14.0 ; pentanomial [15, 93, 198, 86, 8] ; draws 65%
+FINAL pairs 400 (games 800): A scores 48.69% ; Elo -9.1 +/- 14.0 ; pentanomial [15, 93, 198, 86, 8] ; draws 65%
+endings: {'resign': 281, 'draw-adj': 400, 'material': 7, 'repetition': 106, 'fifty': 6}
