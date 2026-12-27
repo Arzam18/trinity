@@ -1797,3 +1797,6 @@ Done (2026-12-26, Session, 10:19 am): the steps are written (docs/trinity-2-aws-
 
 ## 2026-12-26 13:35 PT, advisor: tournament from the site files
 https://ccrl.live/pgns/Dodging_Goobers/ is readable with curl from this environment (games and tournament-results.json). To game 438: Trinity 35/55 (16W 38D 1L), alone 2nd; Ruthorin 38/54; Thrawn 34/54. Saved the Trinity games missing from games/ccrl, including 438 (win v Mittens, 87 moves).
+
+## 2026-12-26 16:39 PT, advisor: Ayman approved (notice #13)
+His screenshot, 4:39 pm: the Approve-Scripts window shows 054691bac2 -> c8fa585451, the 3 expected files, the 2 expected lines (DELETE, MOVE), "Approved." For the Session: queue the one-minute real-scale read, record the answer and close #13. The approval counts once the runner log shows the new commit (rule 10).
