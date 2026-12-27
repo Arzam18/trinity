@@ -5,11 +5,12 @@ run".** Four things have to be in first: Amazon's yes to 96 cores (in, 26
 December), the Credits page, the wide network's last pair (tonight), and
 the Session's word.
 
-**What it does:** AWS rents one big machine (96 cores) for about 26 hours.
+**What it does:** AWS rents one big machine (96 cores) for about 25 hours.
 Trinity plays herself, the positions are shuffled and saved in a private
 storage box of yours, and the machine deletes itself. Cost: AWS may charge
-at most $1.70 an hour, and a timer deletes the machine after 26.4 hours,
-so **never above $45**. It stops by itself after an hour if it turns out
+at most $2.00 an hour, and a timer deletes the machine after 24.8 hours,
+so **never above $50**. (The first start, 27 December, 10:08 am, was refused:
+the price that hour was $1.81 and our ceiling $1.70.) It stops by itself after an hour if it turns out
 too slow to be worth the money.
 
 It is the same as the trial, with another file and another name.
@@ -27,7 +28,7 @@ It is the same as the trial, with another file and another name.
 3. Leave **Choose an existing template** as it is. Under **Specify
    template** click **Upload a template file**, then **Choose file**, pick
    `turn-zero-full.yaml` from Downloads, and click the orange **Next**.
-4. In the box **Stack name** type `trinity-full`. Change nothing else.
+4. In the box **Stack name** type `trinity-full-2`. Change nothing else.
    Click **Next**.
 5. Change nothing on the next page. If at its bottom there is a box
    beginning **I acknowledge that AWS CloudFormation might create IAM
@@ -35,7 +36,7 @@ It is the same as the trial, with another file and another name.
 6. On the last page scroll to the bottom (tick that box if it is here
    instead) and click the orange **Submit**.
 
-**It worked** when, after about 3 minutes, the status under `trinity-full`
+**It worked** when, after about 3 minutes, the status under `trinity-full-2`
 turns green and says **CREATE_COMPLETE**. Send "it is running" and the
 time. Nothing depends on your computer after that.
 **It did not work** if it turns red or says ROLLBACK: send a screenshot of
@@ -46,7 +47,7 @@ then we try again a few hours later.)
 ## Part 2: two hours later (1 minute)
 
 1. Open https://us-east-2.console.aws.amazon.com/cloudformation/home?region=us-east-2#/stacks
-   and click `trinity-full`, then the tab **Outputs**, then the link in
+   and click `trinity-full-2`, then the tab **Outputs**, then the link in
    the column **Value**.
 2. Click the folder **turn0/**, then the file name **report.txt**, then
    the button **Open** (top right). Send a screenshot of that text: it
@@ -59,7 +60,7 @@ then we try again a few hours later.)
 2. **See that the machine is gone.** Open
    https://us-east-2.console.aws.amazon.com/ec2/home?region=us-east-2#Instances:
    The line `trinity-turn-zero-full` must say **Terminated**, or be gone
-   from the list. If it says **Running** more than 27 hours after the
+   from the list. If it says **Running** more than 26 hours after the
    start: tick it, click **Instance state** at the top right, then
    **Terminate (delete) instance**, and tell me.
 3. On the PC, in the folder **turn0/**, look for the files with **big** in
