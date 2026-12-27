@@ -10,7 +10,8 @@
 # FLOOR (the least the whole run must promise after its first hour),
 # OPTIONS (more datagen settings, for example "plain=1"; may be empty),
 # BUNDLE (this many files are mixed into one big file to download; 0 or
-# empty: none), SCORES (the scores' size in hundredths, 100 = as made).
+# empty: none), BIG_FIRST (the number of the first big file, 1 if empty: a
+# second run counts on, so that no two files share a name), SCORES (the scores' size in hundredths, 100 = as made).
 #
 # The generator writes a game's positions next to each other, and the
 # trainer reads from front to back, so the positions must be shuffled
@@ -32,7 +33,7 @@ cd "$WORK" || exit 1
 say() { echo "$(date -u '+%Y-%m-%d %H:%M:%S') $*" | tee -a "$REPORT"; }
 save_report() { aws s3 cp --only-show-errors "$REPORT" "s3://$BUCKET/$NAME/report.txt"; }
 # Mixes the files made since the last big one into the next big one.
-BIG=0
+BIG=$(( ${BIG_FIRST:-1} - 1 ))
 bundle() {
   local parts=("$WORK"/keep/*.data) out
   [ -e "${parts[0]}" ] || return 0
