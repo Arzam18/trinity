@@ -318,5 +318,6 @@
 2026-12-25-03 | pc | scripts/calibrate.ps1 | -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256 | with-next
 2026-12-25-04 | pc | scripts/calibrate.ps1 | -Ref base-1222 -TC 40/300 -Rounds 16 -Hash 256
 2026-12-24-27 | pc | tools/net/kb16.ps1 | -Hidden 2048 -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Branch net-wide-clip2 -Tag wideclip -Wdl 0.25 -L0Clip 0.249 -SaveEvery 10 -Resume
+2026-12-26-03 | pc | tools/net/kb16.ps1 | -MeasureOnly -DryRun
 2026-12-26-01 | pc | scripts/calibrate.ps1 | -Ref base-1222 -TC 40/300 -Rounds 16 -Hash 256 | with-next
 2026-12-26-02 | pc | scripts/calibrate.ps1 | -Ref net-wide-main -TC 40/300 -Rounds 16 -Hash 256

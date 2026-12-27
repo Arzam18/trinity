@@ -2584,6 +2584,11 @@ network, and the second week merged nothing):
    applied before the pool screen has a result: its reading lines are
    +20 and +12 now, on its own fast clock (row net-wide-bundle), and
    after-look is counted as about +4 fast, unknown slow (its row).
+   2026-12-26, 4:42 pm (Session; Ayman approved the scripts at 4:39 pm
+   and gave the PC with Trinity Away). QUEUED FIRST: the one-minute
+   reading of the Leela data's scale (2026-12-26-03); then pair 10 of
+   the wide network, then the one-byte training (at 595 or later of
+   900).
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -5881,6 +5886,9 @@ tools: measurements/2026-12-08-endings/README.md.
   scores in the Leela data are; the referee wants that number before up
   to $45 are spent on the big run. If nothing is done: only that run
   waits.
+  DONE, 4:39 pm (his screenshot, read by the advisor: 054691bac2 ->
+  c8fa585451, "Approved."). It counts once the runner's log names the
+  new commit. The reading is queued as job 2026-12-26-03.
 - 2026-12-25, 12:03 pm (Session; GitHub notice #12). ONE STEP IN THE
   BROWSER, about 5 minutes, for the trial hour of Trinity 2.0 that Ayman
   approved this morning: docs/trinity-2-aws-steps.md, Part 1; an hour

@@ -1800,3 +1800,4 @@ https://ccrl.live/pgns/Dodging_Goobers/ is readable with curl from this environm
 
 ## 2026-12-26 16:39 PT, advisor: Ayman approved (notice #13)
 His screenshot, 4:39 pm: the Approve-Scripts window shows 054691bac2 -> c8fa585451, the 3 expected files, the 2 expected lines (DELETE, MOVE), "Approved." For the Session: queue the one-minute real-scale read, record the answer and close #13. The approval counts once the runner log shows the new commit (rule 10).
+Done (2026-12-26, Session, 4:42 pm): the reading is queued (2026-12-26-03), ahead of pair 10; notice #13 is closed.
