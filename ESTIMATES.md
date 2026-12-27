@@ -5936,6 +5936,15 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- 2026-12-27, 7:17 am (Session; GitHub notice #15). ONE STEP AT THE PC,
+  1 minute, today after 12:45 pm, no question in it: double-click
+  "Trinity Approve-Scripts" on the desktop. It lists 2 changed files
+  (kb16.ps1, mix.rs) and one expected yellow line, [DELETE] (old files,
+  to make room; listed first, deleted only after the Session has read
+  the list). Type Y, press Enter; it ends with a green "Approved." Then
+  send "approved". If nothing is done: only the training on the new
+  positions waits. STILL OPEN from yesterday: notice #14, may the AWS
+  run start now that pair 10 is in (yes or no)?
 - 2026-12-26, 6:20 pm (Session; GitHub notice #14). Decision needed: may
   the $45 AWS run start once pair 10 is in, if nothing is trained until
   the direct check of the network on Leela positions is good? The
