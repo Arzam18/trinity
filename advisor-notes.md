@@ -1832,3 +1832,6 @@ Done (2026-12-27, Session, 10:12 am): in the row turn-zero; the training waits f
 
 ## 2026-12-27 10:17 PT, advisor (Opus 5.6): first start refused on price; the ceiling raised
 Ayman started trinity-full at 10:08 am. AWS refused the machine: "Your Spot request price of 1.7 is lower than the minimum required Spot request fulfillment price of 1.8054". Rolled back, nothing runs. I changed cloud/turn-zero-full.yaml while he is at his PC: MaxPrice 1.70 to 2.00, timer 1585 to 1490 minutes, RUN_MINUTES 1515 to 1420 (the same 70 minutes to spare). At most 2.00 x 24.83 = $49.67, inside the $50 he approved on 25 December; about $45 at today's price. Forecast about 805 million positions (was 870), floor 700 unchanged. cfn-lint clean. New stack name trinity-full-2 (the old one is left as it is; its empty storage box costs nothing). For the Session: check it and update the row turn-zero.
+
+## 2026-12-27 10:24 PT, advisor (Opus 5.6): THE FULL RUN IS CREATED
+Ayman, 10:24 am: trinity-full-2 (started 10:19:45 am) says CREATE_COMPLETE. The timer deletes the machine by about 11:10 am on 28 December at the latest. Next: report.txt at about 12:30 pm today (cores, speed, the floor check).
