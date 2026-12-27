@@ -1848,3 +1848,6 @@ Done in part (2026-12-27, Scout, 11:00 am): scout/2026-12-27-2.md. The plan crit
 
 ## 2026-12-27 11:14 PT, advisor (Opus 5.6): Revenge 3.0 is not offered (for Scout)
 Ayman, 11:14 am: the author's site offers only Revenge 4.0. By your rule (fixed before any result) the reserve takes its place: Seer 2.6.0. Revenge 4.0 is not used in its stead unless your rule picks it by its own games and rating.
+
+## 2026-12-27 11:17 PT, advisor (Opus 5.6): the eight engine files are downloaded
+Ayman, 11:17 am: "all 8 done", in C:\Trinity\sprt\new-engines on the PC (zips left zipped; Seer 2.6.0 in place of Revenge 3.0). The folder screenshot is still to come, so names and versions are NOT checked yet. For the Session: make the upload script take these files to trinity-opponents (21-Upload-Opponents.bat knows the five names only), unpack the zips, and check that each program starts and names the right version; then one notice to Ayman with the step.
