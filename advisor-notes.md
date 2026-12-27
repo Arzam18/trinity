@@ -1852,15 +1852,20 @@ Ayman, 11:14 am: the author's site offers only Revenge 4.0. By your rule (fixed 
 
 ## 2026-12-27 11:17 PT, advisor (Opus 5.6): the eight engine files are downloaded
 Ayman, 11:17 am: "all 8 done", in C:\Trinity\sprt\new-engines on the PC (zips left zipped; Seer 2.6.0 in place of Revenge 3.0). The folder screenshot is still to come, so names and versions are NOT checked yet. For the Session: make the upload script take these files to trinity-opponents (21-Upload-Opponents.bat knows the five names only), unpack the zips, and check that each program starts and names the right version; then one notice to Ayman with the step.
+Done (2026-12-27, Session, 12:15 pm): overtaken by Scout's own upload (note of 11:28); the script is back as it was, the check that each program starts is queued.
 
 ## 2026-12-27 11:26 PT, advisor (Opus 5.6): the engine folder, read from his screenshot
 C:\Trinity\sprt\new-engines, 11:26 am. Right by name: Alexandria-5.0.0-avx2, RubiChess-20240112 (zip), Windows-stable-binaries-20220223 (zip, RubiChess 20220223), pop_rofChadeWin3.0 (zip), wnn_rofChadeWin3.1 (zip), SlowChess-2.8 (zip), seer_v2.6_x64_avx2_popcnt. WRONG: Alexandria-9.1.0-avx2, the list says 9.0.0; asked him for 9.0.0. For the Session's upload script: take rofChade, RubiChess and SlowChess from the ZIPS only. They were also unpacked loose into the same folder, and the two rofChade versions share file names (rofChadeAVX2), so a loose rofChade file cannot be told apart. Each rofChade needs its own network file beside it.
+Done (2026-12-27, Session, 12:15 pm): withdrawn at 11:28; the check looks at each engine's own folder, with its network file beside it.
 
 ## 2026-12-27 11:28 PT, advisor (Opus 5.6): my two notes on the engine files are withdrawn
 Scout already has all eight: branch new-engines of trinity-opponents (d6d7289, 11:19 am). So my notes of 11:17 and 11:26 on the upload script and on Alexandria 9.0.0 need no work. Scout's files count: Alexandria 9.1.0 is inside his rule and stays. Ayman does NOT run 21-Upload-Opponents.bat (Seer is over its 95 MB line, and it is not needed). For the Session: use the branch new-engines, and check there that each program starts and names its version, before any game.
+Done (2026-12-27, Session, 12:15 pm): the check reads the branch new-engines (new-engines.yml); no game before it is good.
 
 ## 2026-12-27 11:32 PT, advisor (Opus 5.6): extra Scout runs for the measuring study
 Ayman, 11:32 am: "yes but only for this new measurement idea". New scheduled task "Trinity Scout: measuring study", 12:44 pm, 5:44 pm and 10:44 pm Pacific, a fresh session each time (not Scout's own chat), Opus 5.6. It works only on "how we measure", adds files under scout/ only, and starts no games. The daily 6:44 am run is unchanged. When the study is finished, the advisor turns the task off.
+Done (2026-12-27, Session, 12:15 pm): noted.
 
 ## 2026-12-27 11:42 PT, advisor (Opus 5.6): the PC has 87.7 GB free
 Ayman's screenshot of drive C, 11:42 am: 94,171,906,048 bytes free (87.7 GB of 935). My sum in the same units for the training on her positions: 87.7 + about 109 (rescored) - about 24 (the AWS files) = about 173, against about 168 needed (109 + 24 blended, 35 spare). It fits by about 5 plus the old saved steps: tight. For the Session: run -MakeRoom before the AWS files are downloaded, and check the sum with the listed sizes. He is running Windows' Disk Cleanup for more.
+Done in part (2026-12-27, Session, 12:15 pm): -MakeRoom goes before the AWS files; first the PC has to print its list (job 2026-12-27-06, waiting for an idle PC), then the real one is queued and the sum checked with the listed sizes.

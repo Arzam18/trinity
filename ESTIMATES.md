@@ -2666,14 +2666,19 @@ network, and the second week merged nothing):
    the PC. Steps 2 and 3 wait for Ayman's eight files. For Scout:
    base-1222 is not 1.2.0 (same bench, other time use in increment
    games); the games use freeze-1.2, the release's exact source.
-   For the advisor: Ayman's last step after the downloads is to
-   double-click C:\Trinity\21-Upload-Opponents.bat, as on 23 December;
-   it now takes along everything in C:\Trinity\sprt\new-engines,
-   refuses a "Source code" file by name and ends with "DONE". The
-   Session then has a GitHub machine start each program and print its
-   name and version (new-engines.yml) before any game.
    THIRD SHELF: match 8 is in (#253, no faults, not read apart); the
    first match of step 1 (pool #12) plays now, then match 9 (#255).
+   2026-12-27, 12:15 pm (Session, the 12:11 pm run). THE EIGHT ENGINE
+   FILES ARE STORED ALREADY (Scout, 11:19 am; branch new-engines of the
+   private repository): Ayman does NOT run 21-Upload-Opponents.bat, and
+   the change made to that script this morning is taken back. Queued on
+   GitHub, in this order: match 9 of the shelf, the check that each of
+   the eight programs starts and names its version (new-engines.yml),
+   the first of six runs of step 1 at 300+3, the play-out test's next
+   piece for group B. The test script learns to measure other engines
+   (step 2) once the check has shown their options. THE PC: nothing has
+   run since 9:46 am (in use); the list of old files comes first, then
+   the real clean-up, both before the AWS files are downloaded.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence

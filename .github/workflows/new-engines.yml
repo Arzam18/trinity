@@ -1,6 +1,7 @@
 # Look at the new engines' programs (27 December 2026, "how we measure",
 # steps 2 and 3): Ayman's own downloads, saved in his private repository
-# trinity-opponents by 21-Upload-Opponents.bat. On one Windows machine this
+# trinity-opponents, branch new-engines, a folder for each engine (Scout, 27
+# December, 11:19 am; Seer is packed in a .zip). On one Windows machine this
 # starts every program found, asks it for its name (UCI), lets it think for
 # two seconds on the starting position and prints name, speed and
 # fingerprint. No games. Nothing is uploaded, no source code is unpacked,
@@ -23,6 +24,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ayman803/trinity-opponents
+          ref: new-engines
           ssh-key: ${{ secrets.OPPONENTS_DEPLOY_KEY }}
           path: opponents-private
           persist-credentials: false
@@ -31,14 +33,14 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = "Stop"
-          $root = "opponents-private\new-engines"
-          if (-not (Test-Path $root)) { Write-Host "::error::No folder new-engines in the private repository yet."; exit 1 }
+          $root = "opponents-private"
+          if (-not (Test-Path $root)) { Write-Host "::error::The branch new-engines was not fetched."; exit 1 }
           $code = @("c","cc","cpp","cxx","h","hh","hpp","hxx","inl","rs","go","java","cs","py","cu","cuh","asm","s","zig","nim","sh","cmake","toml") | ForEach-Object { "-xr!*.$_" }
-          foreach ($a in Get-ChildItem $root -Recurse -File -Filter *.7z) {
+          foreach ($a in Get-ChildItem $root -Recurse -File | Where-Object { $_.Extension -match "^\.(7z|zip)$" }) {
             & 7z x $a.FullName "-o$(Join-Path $a.DirectoryName $a.BaseName)" -y @code | Out-Null
             if ($LASTEXITCODE -ne 0) { Write-Host "Could not open $($a.Name)" }
           }
-          Get-ChildItem $root -Recurse -File | ForEach-Object { "{0,12}  {1}" -f $_.Length, $_.FullName.Substring((Resolve-Path $root).Path.Length + 1) }
+          Get-ChildItem $root -Recurse -File | Where-Object { $_.FullName -notmatch "\\\.git\\" } | ForEach-Object { "{0,12}  {1}" -f $_.Length, $_.FullName.Substring((Resolve-Path $root).Path.Length + 1) }
           foreach ($exe in Get-ChildItem $root -Recurse -File -Filter *.exe) {
             Write-Host "===== $($exe.Name)  $((Get-FileHash -Algorithm SHA256 -LiteralPath $exe.FullName).Hash.Substring(0, 16))"
             $i = New-Object Diagnostics.ProcessStartInfo
@@ -51,7 +53,7 @@ jobs:
             try { $p.StandardInput.WriteLine("quit") } catch { }
             if (-not $p.WaitForExit(5000)) { $p.Kill() }
             $lines = $all.Result -split "\r?\n"
-            $lines | Where-Object { $_ -match "^id name|^bestmove|^option name (Hash|Threads|Move ?Overhead|SyzygyPath|EvalFile|UCI_Chess960)" } | Write-Host
+            $lines | Where-Object { $_ -match "^id name|^bestmove|^option name (Hash|Threads|Move ?Overhead|SyzygyPath|EvalFile|UCI_Chess960|.*[Bb]ook)" } | Write-Host
             $lines | Where-Object { $_ -match "^info .*nps" } | Select-Object -Last 1 | Write-Host
             if (-not ($lines -match "^bestmove")) { Write-Host "NO MOVE: this program does not work here (exit code $(if ($p.HasExited) { $p.ExitCode }))." }
           }
