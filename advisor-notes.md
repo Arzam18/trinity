@@ -1880,3 +1880,4 @@ Done (2026-12-27, Session, 1:20 pm): row updated, file checked: numbering from 2
 
 ## 2026-12-27 14:51 PT, advisor (Opus 5.6): trinity-full-3 passed its one-hour check
 report.txt (Ayman, 2:51 pm): began 12:42 pm, 96 cores, bench 865599. Files 1 and 2: 24.49 and 24.71 million positions an hour, 40,004,944 saved; "at this speed: 737292483 positions in 1800 minutes (at least 650000000 wanted)", no END line, so it goes on. At this pace 37 files, about 740 million, ending at about 6:55 pm on Monday 28 December (timer about 7:50 pm); with turn0-big-1 about 780 million in all. Forecast was 760 + 40. Draws 40.9%, scores as in the second run (middle 231).
+Done (2026-12-27, Session, 2:55 pm): recorded in the row turn-zero.
