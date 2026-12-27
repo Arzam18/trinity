@@ -1816,3 +1816,6 @@ Done (2026-12-27, Session): noted; the question stays open until he answers.
 
 ## 2026-12-27 09:50 PT, advisor (Opus 5.6): Ayman approved (notice #15)
 His screenshot, 9:50 am: c8fa585451 -> 0040decd01, the 2 expected files, the 1 expected DELETE line, he typed AGAIN, "Approved." For the Session: queue the Leela sample and the list-only pass, close #15. Notices #14 (AWS start) and #16 (tonight without the wide network) are NOT answered yet; my advice to him is yes to both.
+
+## 2026-12-27 09:52 PT, advisor (Opus 5.6): notice #16 answered YES
+Ayman, 9:52 am, in this chat, choosing the first option of the Session's question: "Yes, test Trinity without the wide network: same ten nights and the same +10 line, but it measures what we'd really release. About 4 chances in 10 to pass." For the Session, before 9 pm: queue main without the wide network against base-1222-shared in place of the one build's pair, record the rule, close #16. Notice #14 (AWS start) is still not answered; he asked whether he is needed to start it, and I have told him yes.
