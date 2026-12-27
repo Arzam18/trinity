@@ -1,0 +1,231 @@
+--- main
++++ with-checks
+@@ -364,6 +364,12 @@
+     looked_eval: i32,
+     /// Nodes spent below each root move (by from/to), for time management.
+     root_nodes: Box<[[u64; 64]; 64]>,
++    seed: u64,
++    probing: bool,
++    skip_rfp: bool,
++    skip_null: bool,
++    red: [i32; MAX_PLY + 2],
++    log: Option<std::fs::File>,
+ }
+ 
+ impl Searcher {
+@@ -404,6 +410,12 @@
+             looked_at: (0, -1),
+             looked_eval: 0,
+             root_nodes: zeroed_box(),
++            seed: 88172645463325252,
++            probing: false,
++            skip_rfp: false,
++            skip_null: false,
++            red: [0; MAX_PLY + 2],
++            log: std::env::var("FACTS").ok().map(|p| std::fs::File::create(p).unwrap()),
+         }
+     }
+ 
+@@ -577,6 +589,50 @@
+         child
+     }
+ 
++    fn dice(&mut self, one_in: u64) -> bool {
++        if self.log.is_none() || self.probing {
++            return false;
++        }
++        self.seed ^= self.seed << 13;
++        self.seed ^= self.seed >> 7;
++        self.seed ^= self.seed << 17;
++        self.seed % one_in == 0
++    }
++
++    fn note(&mut self, line: &str) {
++        use std::io::Write;
++        let _ = writeln!(self.log.as_mut().unwrap(), "{line}");
++    }
++
++    /// Attacked pieces (not pawns) of the side to move, and of the other.
++    fn hanging(&self, b: &Board) -> (u32, u32) {
++        let us = b.stm;
++        let big = b.occupied() & !b.pieces[PAWN] & !b.pieces[KING];
++        ((b.attacked_by(us ^ 1) & big & b.colors[us]).count_ones(), (b.attacked_by(us) & big & b.colors[us ^ 1]).count_ones())
++    }
++
++    /// A move that would be skipped, searched at full depth all the same.
++    #[allow(clippy::too_many_arguments)]
++    fn check_skipped(&mut self, b: &Board, m: Move, ply: usize, depth: i32, alpha: i32, cut_node: bool, head: &str, static_eval: i32, in_check: bool) {
++        let piece = b.piece_at(m.from());
++        let (h0, h1, h2) = (i32::from(self.history[b.stm][self.danger_of(m, ply)][m.from()][m.to()]), self.cont_score(ply, 1, piece, m.to()), self.cont_score(ply, 2, piece, m.to()));
++        let ch = if m.is_noisy() { i32::from(*self.capture_entry(b, m)) } else { 0 };
++        let see0 = i32::from(b.see_ge(m, 0));
++        let recap = i32::from(ply > 0 && self.frames[ply - 1].piece != NO_PIECE && self.frames[ply - 1].mv.is_noisy() && self.frames[ply - 1].mv.to() == m.to());
++        let child = self.make(b, m, ply);
++        let gives = i32::from(child.in_check());
++        let change = if in_check || child.in_check() { 9999 } else { -self.look_after(&child, ply + 1) - static_eval };
++        let danger = self.danger_of(m, ply);
++        self.red[ply + 1] = 0;
++        self.probing = true;
++        let full = -self.negamax(&child, -alpha - 1, -alpha, depth - 1, ply + 1, !cut_node, Move::NONE);
++        self.probing = false;
++        self.unmake();
++        if !self.stopped() {
++            self.note(&format!("{head} {h0} {h1} {h2} {ch} {see0} {recap} {gives} {change} {danger} {} {}", piece_type(piece), i32::from(full > alpha)));
++        }
++    }
++
+     #[inline(always)]
+     fn unmake(&mut self) {
+         self.keys.pop();
+@@ -736,6 +792,8 @@
+         cut_node: bool,
+         excluded: Move,
+     ) -> i32 {
++        let skip_rfp = std::mem::take(&mut self.skip_rfp);
++        let skip_null = std::mem::take(&mut self.skip_null);
+         let pv_node = beta - alpha > 1;
+         let root = ply == 0;
+         let in_check = b.in_check();
+@@ -850,14 +908,28 @@
+             // generous margin keeps us above beta. The margin shrinks when
+             // things go our way.
+             let steps = (depth - i32::from(improving) - i32::from(opponent_worse)).max(0);
+-            if depth <= 8 && eval.abs() < TB_BOUND && eval - tune::RFP_MARGIN() * steps >= beta {
++            if !skip_rfp && depth <= 8 && eval.abs() < TB_BOUND && eval - tune::RFP_MARGIN() * steps >= beta {
++                if self.dice(256) {
++                    let (own, their) = self.hanging(b);
++                    let head = format!("R {depth} {} {} {} {} {} {} {} {} {} {} {own} {their} {}", i32::from(cut_node), i32::from(improving), i32::from(opponent_worse), i32::from(unsure),
++                        eval - beta, static_eval - beta, if their_eval > -INF { static_eval + their_eval } else { 9999 }, i32::from(ply > 0 && self.frames[ply - 1].mv.is_noisy()), self.red[ply].min(9),
++                        i32::from(!tt_move.is_none()) + i32::from(!tt_move.is_none() && tt_move.is_noisy()), b.occupied().count_ones());
++                    self.probing = true;
++                    self.skip_rfp = true;
++                    self.skip_null = true;
++                    let full = self.negamax(b, alpha, beta, depth, ply, cut_node, excluded);
++                    self.probing = false;
++                    if self.stopped() { return 0; }
++                    self.note(&format!("{head} {}", i32::from(full < beta)));
++                }
+                 return (eval + beta) / 2;
+             }
+ 
+ 
+             // Null move pruning: give the opponent a free move. If we are
+             // still above beta, this node is almost surely a cut-off.
+-            if depth >= 3
++            if !skip_null
++                && depth >= 3
+                 && eval >= beta
+                 && static_eval >= beta
+                 && ply > 0
+@@ -878,6 +950,19 @@
+                     return 0;
+                 }
+                 if score >= beta {
++                    if self.dice(64) {
++                        let (own, their) = self.hanging(b);
++                        let head = format!("N {depth} {} {} {} {} {} {} {} {} {} {} {own} {their} {} {r}", i32::from(cut_node), i32::from(improving), i32::from(opponent_worse), i32::from(unsure),
++                            eval - beta, static_eval - beta, if their_eval > -INF { static_eval + their_eval } else { 9999 }, i32::from(ply > 0 && self.frames[ply - 1].mv.is_noisy()), self.red[ply].min(9),
++                            i32::from(!tt_move.is_none()) + i32::from(!tt_move.is_none() && tt_move.is_noisy()), b.occupied().count_ones());
++                        self.probing = true;
++                        self.skip_rfp = true;
++                        self.skip_null = true;
++                        let full = self.negamax(b, alpha, beta, depth, ply, cut_node, excluded);
++                        self.probing = false;
++                        if self.stopped() { return 0; }
++                        self.note(&format!("{head} {}", i32::from(full < beta)));
++                    }
+                     return if score >= TB_BOUND { beta } else { score };
+                 }
+             }
+@@ -968,6 +1053,18 @@
+                     && best_score > -TB_BOUND
+                     && self.quiets_cut(depth, moves_searched, improving, in_check, eval, alpha)
+                 {
++                    if self.dice(256) {
++                        let from = i;
++                        let quiets: Vec<Move> = (from..moves.len()).map(|j| moves.list[j]).filter(|x| !x.is_noisy() && *x != excluded).collect();
++                        if !quiets.is_empty() {
++                            let x = quiets[(self.seed >> 20) as usize % quiets.len()];
++                            let lmp = moves_searched as i32 >= (tune::LMP_BASE() + tune::LMP_MUL() * depth * depth) / (100 * (2 - i32::from(improving)));
++                            let head = format!("Q {depth} {moves_searched} {} {} {} {} {} {} {} {} {} {} {}", i32::from(lmp), i32::from(pv_node), i32::from(cut_node), i32::from(improving), i32::from(opponent_worse), i32::from(unsure),
++                                if in_check { 9999 } else { eval - alpha }, if in_check { 9999 } else { static_eval - alpha }, i32::from(ply > 0 && self.frames[ply - 1].mv.is_noisy()), self.red[ply].min(9), quiets.len());
++                            self.check_skipped(b, x, ply, depth, alpha, cut_node, &head, static_eval, in_check);
++                            if self.stopped() { return 0; }
++                        }
++                    }
+                     skip_quiets = true;
+                     moves.drop_quiets_after(i);
+                     i += 1;
+@@ -991,15 +1088,39 @@
+                     (depth - self.lmr[usize::from(quiet)][depth.min(63) as usize][moves_searched.min(63)]).max(0);
+                 if quiet {
+                     if self.quiets_cut(depth, moves_searched, improving, in_check, eval, alpha) {
++                    if self.dice(256) {
++                        let from = i - 1;
++                        let quiets: Vec<Move> = (from..moves.len()).map(|j| moves.list[j]).filter(|x| !x.is_noisy() && *x != excluded).collect();
++                        if !quiets.is_empty() {
++                            let x = quiets[(self.seed >> 20) as usize % quiets.len()];
++                            let lmp = moves_searched as i32 >= (tune::LMP_BASE() + tune::LMP_MUL() * depth * depth) / (100 * (2 - i32::from(improving)));
++                            let head = format!("Q {depth} {moves_searched} {} {} {} {} {} {} {} {} {} {} {}", i32::from(lmp), i32::from(pv_node), i32::from(cut_node), i32::from(improving), i32::from(opponent_worse), i32::from(unsure),
++                                if in_check { 9999 } else { eval - alpha }, if in_check { 9999 } else { static_eval - alpha }, i32::from(ply > 0 && self.frames[ply - 1].mv.is_noisy()), self.red[ply].min(9), quiets.len());
++                            self.check_skipped(b, x, ply, depth, alpha, cut_node, &head, static_eval, in_check);
++                            if self.stopped() { return 0; }
++                        }
++                    }
+                         skip_quiets = true;
+                         moves.drop_quiets_after(i - 1);
+                         continue;
+                     }
+                     // SEE pruning: the move hangs material.
+                     if lmr_depth <= 8 && !b.see_ge(m, -tune::SEE_QUIET() * lmr_depth * lmr_depth) {
++                        if self.dice(64) {
++                            let head = format!("S {depth} {moves_searched} {lmr_depth} {} {} {} {} {} {} {} {} {} 0", i32::from(pv_node), i32::from(cut_node), i32::from(improving), i32::from(opponent_worse), i32::from(unsure),
++                                if in_check { 9999 } else { eval - alpha }, if in_check { 9999 } else { static_eval - alpha }, i32::from(ply > 0 && self.frames[ply - 1].mv.is_noisy()), self.red[ply].min(9));
++                            self.check_skipped(b, m, ply, depth, alpha, cut_node, &head, static_eval, in_check);
++                            if self.stopped() { return 0; }
++                        }
+                         continue;
+                     }
+                 } else if depth <= 8 && !b.see_ge(m, -tune::SEE_NOISY() * depth) {
++                        if self.dice(64) {
++                            let head = format!("B {depth} {moves_searched} {lmr_depth} {} {} {} {} {} {} {} {} {} 0", i32::from(pv_node), i32::from(cut_node), i32::from(improving), i32::from(opponent_worse), i32::from(unsure),
++                                if in_check { 9999 } else { eval - alpha }, if in_check { 9999 } else { static_eval - alpha }, i32::from(ply > 0 && self.frames[ply - 1].mv.is_noisy()), self.red[ply].min(9));
++                            self.check_skipped(b, m, ply, depth, alpha, cut_node, &head, static_eval, in_check);
++                            if self.stopped() { return 0; }
++                        }
+                     continue;
+                 }
+             }
+@@ -1038,6 +1159,7 @@
+             moves_searched += 1;
+             let new_depth = depth - 1 + extension;
+             let mut score;
++            self.red[ply + 1] = 0;
+             if moves_searched == 1 {
+                 score = -self.negamax(&child, -beta, -alpha, new_depth, ply + 1, !pv_node && !cut_node, Move::NONE);
+             } else {
+@@ -1065,7 +1187,24 @@
+                     }
+                     r = r.clamp(0, (new_depth - 1).max(0));
+                 }
++                let mut line = String::new();
++                if r > 0 && !quiet && self.dice(16) {
++                    let ch = i32::from(*self.capture_entry(b, m));
++                    let recap = i32::from(ply > 0 && self.frames[ply - 1].mv.is_noisy() && self.frames[ply - 1].mv.to() == m.to() && self.frames[ply - 1].piece != NO_PIECE);
++                    let change = if in_check || child.in_check() { 9999 } else { -self.look_after(&child, ply + 1) - static_eval };
++                    let cap = b.captured_piece(m);
++                    line = format!("C {depth} {r} {moves_searched} {} {} {} {} {} {} {} {} {} {} {recap} {} {change} {} {}", i32::from(pv_node), i32::from(cut_node), i32::from(improving), i32::from(opponent_worse), i32::from(unsure),
++                        if in_check { 9999 } else { eval - alpha }, if in_check { 9999 } else { static_eval - alpha }, self.red[ply].min(9), ch, i32::from(b.see_ge(m, 0)), i32::from(child.in_check()), piece_type(b.piece_at(m.from())), if cap == NO_PIECE { 6 } else { piece_type(cap) as i32 });
++                }
++                self.red[ply + 1] = r;
+                 score = -self.negamax(&child, -alpha - 1, -alpha, new_depth - r, ply + 1, true, Move::NONE);
++                self.red[ply + 1] = 0;
++                if !line.is_empty() && !self.stopped() {
++                    self.probing = true;
++                    let full = -self.negamax(&child, -alpha - 1, -alpha, new_depth, ply + 1, !cut_node, Move::NONE);
++                    self.probing = false;
++                    if !self.stopped() { self.note(&format!("{line} {} {}", i32::from(score > alpha), i32::from(full > alpha))); }
++                }
+                 if score > alpha && r > 0 {
+                     // Second-search depth (test #157, shelf bundle): the
+                     // second search's depth follows the margin: a move that
