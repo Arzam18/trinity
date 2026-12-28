@@ -1897,3 +1897,12 @@ Done (2026-12-27, Session, 5:15 pm): ci.yml runs on a push only when the program
 ## 2026-12-27 16:18 PT, advisor (Opus 5.6): the PC from 5 pm tonight; weekends and holidays
 Ayman, 4:18 pm: "trinity away at 5pm for the whole night .. holidays and weekends i use pc alot". For the Session: from about 5 pm the PC is free until 7 am: the old-files list, the clean-up once you have read the list, the first pair of main against base-1222-shared, then the training of net-wide-clip2. If the list is in before 9 pm, queue the real clean-up at once. When planning, count on the nights only at weekends and on holidays (1 January next); days are his. That is not a stall and needs no email.
 Done (2026-12-27, Session, 5:15 pm): the PC works since 4:42 pm; the list is read, the clean-up (2026-12-27-09) is queued behind the first pair, which plays since 4:44 pm; the training after it. From now on only the nights are planned at weekends and on 1 January.
+
+## 2026-12-28 07:17 PT, advisor (Opus 5.6): turn zero, THE CHANGE FOR THE SECOND TRY
+Written before her positions are trained on, as the rule of 27 December asks. It is used only if turn zero's first reading is below 0.
+WHAT CHANGES, one thing: not a new network from the start, but MAIN'S FINISHED NETWORK TRAINED ON (tools/net, `finetune`): from main's own last checkpoint, 150 more superbatches on the same blend of files (Leela's and hers, the factor as in the first try), starting at a fifth of the usual learning rate (0.0002) and falling to the end; result weight 0.25 as before.
+WHY: from the start, her positions take steps away from Leela's better-judged ones, and two earlier "more data" tests read below zero. Trained on, the network keeps what it has and only corrects where her own games disagree.
+IF main's checkpoint is no longer on the PC: say so before training, and the change is instead the first try again with half of her positions (every second one).
+THE TEST: as the first try, 8+0.08 against main, 18,000 games, fixed. Below 0: the loop stops and goes back to Ayman. No AWS machine and no money. Two tries at one line give chance a second go, so 0 or better only earns the question of a next turn; a merge still needs the full network checks and Ayman's word.
+FORECAST: -3 to +6, middle +1; 55% for 0 or better, 12% for +5 or better.
+STEP 2 of how we measure: both conditions met, it runs as planned after step 1, on GitHub, the 10+0.1 games of all three pairs first (Scout's order). If their mean gap is above +185, stop there and tell me before the 40/300 games.
