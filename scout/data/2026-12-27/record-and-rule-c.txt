@@ -1,0 +1,33 @@
+1. 12 merged changes, self-play 8+0.08, added up: +177 +/- 15; the two removals +118, the other ten +59
+   against rated engines, 10+0.1 PC: slow +111.0 +/- 4.0, fast +177.3 +/- 14.8, ratio 0.63 (0.57 to 0.69)
+   against rated engines, 40/60 PC: slow +63.0 +/- 20.0, fast +177.3 +/- 14.8, ratio 0.36 (0.24 to 0.47)
+   against rated engines, 40/300 PC: slow +54.0 +/- 16.0, fast +177.3 +/- 14.8, ratio 0.30 (0.21 to 0.40)
+   against rated engines, CCRL: slow -5.0 +/- 46.0, fast +177.3 +/- 14.8, ratio -0.03 (-0.29 to 0.23)
+2. self-play, slow against fast
+   60+0.6, three changes: slow +14.6 +/- 9.7, fast +27.7 +/- 5.7, ratio 0.53 (0.18 to 0.92)
+   with the first tune and combo, five: slow +27.3 +/- 14.8, fast +44.5 +/- 7.9, ratio 0.61 (0.28 to 0.99)
+   60+0.6, fast readings pulled in (spread 4): slow +14.6 +/- 9.7, fast +23.0 +/- 5.7, ratio 0.63 (0.21 to 1.14)
+   60+0.6, fast readings pulled in (spread 8): slow +14.6 +/- 9.7, fast +26.4 +/- 5.7, ratio 0.55 (0.18 to 0.98)
+3. rule C, 800 games a version at 40/300 and 2,000 at 10+0.1, three pairs
+   margins on the mean of three: 40/300 9.6, 10+0.1 7.9, CCRL 7; corrected margin at the expected gaps 24.5
+   true fault of the method  0 (on top of the clock): line not met 46%, clock 0%, method 0%, cannot tell 54%
+   true fault of the method 10 (on top of the clock): line not met 4%, clock 0%, method 0%, cannot tell 96%
+   true fault of the method 20 (on top of the clock): line not met 0%, clock 0%, method 0%, cannot tell 100%
+   true fault of the method 30 (on top of the clock): line not met 0%, clock 0%, method 0%, cannot tell 100%
+   true fault of the method 40 (on top of the clock): line not met 0%, clock 0%, method 0%, cannot tell 100%
+   where the corrected margin comes from, by how fast the outside engines' gaps shrink (share lost each doubling):
+      0.0%: gaps 86 and 86, corrected 86, half the spread of the four 0.0, whole margin 14.0
+      5.0%: gaps 119 and 92, corrected 85, half the spread of the four 1.7, whole margin 15.5
+     10.0%: gaps 167 and 98, corrected 83, half the spread of the four 5.3, whole margin 18.8
+     14.4%: gaps 229 and 104, corrected 78, half the spread of the four 11.0, whole margin 24.3
+   whole margin with more games at 40/300 a version (loss 10% / 14.4% a doubling): 800: 19 / 24, 1200: 17 / 23, 1600: 16 / 22, 2400: 15 / 21
+   the same chances if the outside engines lose 10% a doubling:
+     true fault  0: line not met 90%, clock 9%, method 0%, cannot tell 0%
+     true fault 20: line not met 2%, clock 57%, method 40%, cannot tell 1%
+     true fault 30: line not met 0%, clock 13%, method 86%, cannot tell 1%
+     true fault 40: line not met 0%, clock 0%, method 99%, cannot tell 1%
+4. proposed rule E, share of the 10+0.1 gap kept at 40/300
+   Trinity today 0.49 +/- 0.15; with step 1's 1,600 games a version about +/- 0.11
+   three outside pairs losing 5.0% a doubling keep 0.77 +/- 0.10; difference from Trinity 0.27 +/- 0.15
+   three outside pairs losing 10.0% a doubling keep 0.59 +/- 0.06; difference from Trinity 0.08 +/- 0.13
+   three outside pairs losing 14.4% a doubling keep 0.46 +/- 0.04; difference from Trinity -0.05 +/- 0.12
