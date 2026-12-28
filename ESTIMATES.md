@@ -2820,6 +2820,21 @@ network, and the second week merged nothing):
    (3480 to 3535), 3453 at 10+0.1 (3445 to 3462). It makes the PC's own
    gap of main over 1.0.0 at the slow clock better known: 1.0.0 has only
    480 games there.
+   10:20 am (the 10:11 am run). PAIR 2 PLAYS since 10:15 am. THE RUNNER
+   IS CHANGED on GitHub, not yet on the PC (rule 8): long jobs from
+   7 pm (Ayman, rule 17); the wake alarm is set on every check, so it
+   stands when Ayman presses Sleep himself (in the evening also 36
+   minutes after his last key; by day only for the 7 pm and 7:30 am
+   starts, so the PC never switches itself on behind him); and a fault
+   found in this morning's log is mended: the PC had dozed off while
+   the runner was writing its sleep line, and when Ayman woke it at
+   9:43 am the runner finished that step and put it back to sleep. The
+   night's sleep rules stay from 9 pm (a film at 8 pm keeps it awake).
+   Checked with a stand-in clock, now kept as
+   measure/runner_clock_test.ps1: 30 situations, 0 wrong; the same and
+   the real wake timer are being tried on GitHub's Windows machine. If
+   that is good, Ayman is asked for ONE reinstall, tomorrow after 7 am,
+   when no pair plays (no approval needed).
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
