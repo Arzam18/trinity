@@ -337,3 +337,5 @@
 2026-12-28-15 | pc | scripts/sprt.ps1 | -Dev wideclip-fast -Base net-wide-bundle -TC 30+0.3 -Rounds 250 -TestId wideclip
 2026-12-28-16 | pc | scripts/sprt.ps1 | -Dev wideclip-fast -Base net-wide-bundle -TC 30+0.3 -Rounds 250 -TestId wideclip
 2026-12-28-17 | pc | scripts/sprt.ps1 | -Dev wideclip-fast -Base net-wide-bundle -TC 30+0.3 -Rounds 250 -TestId wideclip
+2026-12-28-18 | pc | scripts/sprt.ps1 | -Dev wideclip-fast -Base net-wide-bundle -TC 30+0.3 -Rounds 250 -TestId wideclip
+2026-12-28-19 | pc | scripts/sprt.ps1 | -Dev wideclip-fast -Base net-wide-bundle -TC 30+0.3 -Rounds 250 -TestId wideclip
