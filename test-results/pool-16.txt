@@ -1,0 +1,13 @@
+Pool test #16, finished 2026-12-28 08:44 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/52195875168 (run id 52195875168)
+Test: 'engine:Seer-2.6' against 'engine:Seer-2.6', each against the second set of five rated engines, tc 5+0.05, 1 rounds per opponent on each of 15 Windows machines, 3 games at a time, hash 16 MB, the same openings for both builds on each machine
+Machines counted: 15
+Bench: base 9997428D8B9E; candidate 9997428D8B9E
+vs Seer-2.6: base W 4 / L 5 / D 21; candidate W 6 / L 4 / D 20; 15 rounds (30 games a build); 48.33% and 53.33%; candidate minus base +34.8, margin 75.8 paired (83.6 apart)
+vs rofChade-3.1: base W 4 / L 6 / D 20; candidate W 4 / L 4 / D 22; 15 rounds (30 games a build); 46.67% and 50.00%; candidate minus base +23.2, margin 136.6 paired (119.3 apart)
+vs RubiChess-20240112: base W 3 / L 13 / D 14; candidate W 0 / L 11 / D 19; 15 rounds (30 games a build); 33.33% and 31.67%; candidate minus base -13.2, margin 80.0 paired (93.8 apart)
+vs Alexandria-9.1.0: base W 1 / L 14 / D 15; candidate W 0 / L 22 / D 8; 15 rounds (30 games a build); 28.33% and 13.33%; candidate minus base -164.0, margin 121.3 paired (130.7 apart)
+ALL OPPONENTS: base W 12 / L 38 / D 70; candidate W 10 / L 41 / D 69; 60 rounds (120 games a build); 39.17% and 37.08%; candidate minus base -15.3, margin 51.0 paired (59.3 apart)
+Faults, Trinity: crash or stall: 30
+Games in the match program's logs: 270
+POOL RESULT: candidate minus base -15.3 +/- 51.0 (paired; 59.3 apart) over 120 games a build
