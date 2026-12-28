@@ -1,7 +1,20 @@
 name: CI
 
+# On a push only when something changed that the build or the tests use: a
+# line in a note no longer takes two machines from the test matches
+# (advisor's note of 27 December 2026, 4:16 pm).
 on:
   push:
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "nets/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "build.rs"
+      - "Makefile"
+      - ".cargo/**"
+      - ".github/workflows/ci.yml"
   pull_request:
 
 jobs:

@@ -2734,6 +2734,10 @@ network, and the second week merged nothing):
    385 to 470): no training on her positions; a reason is found and
    checked, and is with the referee (row turn-zero). Nothing is lost:
    the AWS run makes raw positions, which this does not touch.
+   2026-12-27, 5:15 pm (Session, the 5:11 pm run). 60+0.6 (pool #12) is
+   finished and saved, NOT LOOKED AT: the same-file test (#14) plays on
+   9 of 15 machines. Match 9 of the shelf (#255) is on its last ones.
+   Notes no longer start build checks (advisor's note, 4:16 pm).
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
