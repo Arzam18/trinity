@@ -37,7 +37,7 @@ on:
         description: "Games per job (15 jobs; 600 makes a run of 9000 games and takes about 1.5 hours; up to 646 uses each opening once)"
         default: "600"
       tc:
-        description: "Time control: 8+0.08 (usual), a longer one such as 30+0.3, or repeating like CCRL's: 40/60 = 40 moves per 60 s (fewer games fit in a run)"
+        description: "Time control: 8+0.08 (usual), a longer one such as 30+0.3, repeating like CCRL's: 40/60 = 40 moves per 60 s (fewer games fit in a run), or nodes=20000 = 20,000 positions a move"
         default: "8+0.08"
       bounds:
         description: "Elo bounds: 0 5 proves a gain (usual); -4 1 only checks a pure speed-up (same bench) is no worse, and settles in fewer games"
@@ -98,7 +98,9 @@ jobs:
             [[ "$ref" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "Not a valid branch name: $ref"; exit 1; }
             git rev-parse --verify --quiet "origin/$ref" > /dev/null || { echo "No branch called '$ref' on GitHub."; exit 1; }
           done
-          [[ "$TC" =~ ^([0-9]+/)?[0-9]+(\.[0-9]+)?(\+[0-9]+(\.[0-9]+)?)?$ ]] || { echo "Time control must look like 8+0.08 or 40/60."; exit 1; }
+          # nodes=20000: both sides think a fixed number of positions a move,
+          # whatever the machine's speed (a network's equal-nodes check).
+          [[ "$TC" =~ ^nodes=[0-9]{3,7}$ ]] || [[ "$TC" =~ ^([0-9]+/)?[0-9]+(\.[0-9]+)?(\+[0-9]+(\.[0-9]+)?)?$ ]] || { echo "Time control must look like 8+0.08 or 40/60."; exit 1; }
           [[ "$GAMES" =~ ^[0-9]+$ ]] && (( GAMES >= 2 && GAMES <= 6000 )) || { echo "Games per job must be 2-6000."; exit 1; }
           # All jobs share one shuffle of the book: more games than this and
           # two jobs would play the same opening (the old 1800 per job, given
@@ -156,9 +158,10 @@ jobs:
             read -r switch_a switch_b <<< "$SWITCHES"
             dev_shelf="option.Shelf=$switch_a"; base_shelf="option.Shelf=$switch_b"
           fi
+          limit="tc=$TC"; [[ "$TC" == nodes=* ]] && limit="$TC"
           timeout --signal=INT 320m ./fastchess-linux-x86-64/fastchess \
             -engine cmd=./dev name=dev option.RawScore=true $dev_shelf -engine cmd=./base name=base option.RawScore=true $base_shelf \
-            -each proto=uci tc=$TC option.Hash=16 option.Threads=1 \
+            -each proto=uci $limit option.Hash=16 option.Threads=1 \
             -openings file=UHO_Lichess_4852_v1.epd format=epd order=random start=$start -srand ${{ github.run_id }} \
             -repeat -games 2 -rounds $rounds -concurrency 3 \
             -draw movenumber=40 movecount=8 score=10 \

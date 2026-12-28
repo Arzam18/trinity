@@ -63,4 +63,39 @@ jobs:
             $lines | Where-Object { $_ -match "^info .*nps" } | Select-Object -Last 1 | Write-Host
             if (-not ($lines -match "^bestmove")) { Write-Host "NO MOVE: this program does not work here (exit code $(if ($p.HasExited) { $p.ExitCode })). What it printed:"; $lines | Select-Object -First 40 | Write-Host }
           }
+          # 28 December: SlowChess names itself and then answers nothing (pool
+          # #16: "not responsive"). One question at a time, each answer waited
+          # for, with different settings before it, to see which one stops it.
+          $exe = Get-ChildItem "$root\SlowChess-2.8" -File -Filter *.exe | Select-Object -First 1
+          $tries = [ordered]@{
+            "no setting" = @(); "Hash" = @("setoption name Hash value 64"); "Threads" = @("setoption name Threads value 1")
+            "OwnBook off" = @("setoption name OwnBook value false"); "no isready" = @("skip")
+          }
+          foreach ($k in $tries.Keys) {
+            $i = New-Object Diagnostics.ProcessStartInfo
+            $i.FileName = $exe.FullName; $i.WorkingDirectory = $exe.DirectoryName
+            $i.UseShellExecute = $false; $i.RedirectStandardInput = $true; $i.RedirectStandardOutput = $true; $i.RedirectStandardError = $true; $i.CreateNoWindow = $true
+            $p = [Diagnostics.Process]::Start($i)
+            $script:next = $p.StandardOutput.ReadLineAsync()
+            function Wait-For([string]$Pattern, [int]$Seconds) {
+              $end = (Get-Date).AddSeconds($Seconds)
+              while ((Get-Date) -lt $end) {
+                if ($script:next.Wait(200)) {
+                  $l = $script:next.Result
+                  if ($null -eq $l) { return "(it ended, exit code $($p.ExitCode))" }
+                  $script:next = $p.StandardOutput.ReadLineAsync()
+                  if ($l -match $Pattern) { return $l }
+                }
+              }
+              return "(no answer in $Seconds s; processor time used $([Math]::Round($p.TotalProcessorTime.TotalSeconds, 1)) s)"
+            }
+            $p.StandardInput.WriteLine("uci"); $a = Wait-For "^uciok" 20
+            if ($tries[$k] -notcontains "skip") {
+              foreach ($c in $tries[$k]) { $p.StandardInput.WriteLine($c) }
+              $p.StandardInput.WriteLine("isready"); $b = Wait-For "^readyok" 20
+            } else { $b = "not asked" }
+            $p.StandardInput.WriteLine("position startpos"); $p.StandardInput.WriteLine("go movetime 1000"); $c = Wait-For "^bestmove" 12
+            Write-Host ("SLOWCHESS, {0}: uciok: {1} | readyok: {2} | move: {3}" -f $k, $a, $b, $c)
+            if (-not $p.HasExited) { $p.Kill() }
+          }
           Remove-Item -Recurse -Force opponents-private
