@@ -12,3 +12,4 @@
 6 test-results/sprt-250.txt
 7 test-results/sprt-251.txt
 8 test-results/sprt-253.txt
+9 test-results/sprt-255.txt

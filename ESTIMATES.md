@@ -2745,6 +2745,13 @@ network, and the second week merged nothing):
    referee's inbox; step 2 waits for her word on it. Still playing: the
    same-file test (#14, 11 of 15 machines), the play-out test; match 9
    of the shelf waits only for its adding-up.
+   2026-12-27, 7:15 pm (Session, the 7:11 pm run). THIRD SHELF: match 9
+   is in (#255, no faults, not read apart), match 10 (#256) is queued.
+   STEP 1: the first 300+3 run (#15) has started, the second is queued.
+   RULE E is accepted by the referee; before any game of step 2 Scout
+   writes the outside pairs' expected 10+0.1 gaps, E's real margin and
+   "cannot tell" above 0.2; the advisor then decides step 2's clock. No
+   game of step 2 is started before both are written.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
