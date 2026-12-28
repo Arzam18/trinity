@@ -1,0 +1,12 @@
+SPRT test #260, finished 2026-12-28 15:29 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/52323892331 (run id 52323892331)
+SPRT RESULT: NOT DECIDED YET - run it again with 'Continue from run' to add games
+Where: GitHub Actions, 15 of 15 jobs finished
+Test: wideclip-nodes (bench 929819) vs net-wide-bundle (bench 944902), tc nodes=20000, bounds [0, 5]
+Games: 2400, Wins: 724, Losses: 741, Draws: 935, Points: 1191.5 (49.65 %)
+Ptnml(0-2): [76, 280, 501, 271, 72]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: -2.46 +/- 9.59, nElo: -3.57 +/- 13.90
+LLR: -0.60 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): wideclip-nodes won 721 / 3; net-wide-bundle won 738 / 3; draws 441 / 494
