@@ -602,6 +602,14 @@ before any code (with the advisor's and Scout's additions):
    reinstalled; runner.ps1 is not under the approval fingerprint.) A dry
    run (-DryRun) with no history counts as 30 minutes, not its script's
    limit (advisor, 14 November; from the next reinstall).
+   (Owner, 28 December 2026, 10:07 am: "i always T A before dinner not
+   later than 6:30pm .. change 9pm to 7pm".) The evening start is 7 PM
+   in place of 9 pm wherever these rules say 9 pm for a long job: this
+   rule, rule 9's alarm for the next job, and rule 18 (b), where a
+   resumable job by day then ends by 7 pm. The 30 minutes without use
+   and the end by 6:55 am stay. (runner/runner.ps1; needs the runner
+   reinstalled; until the log's RUNNER UP line shows it, 9 pm holds,
+   and Trinity Away starts long jobs at once as before.)
 18. (Session, 16 November, after wdl25-900 missed two nights for want of
    a free 9-hour slot; needs Ayman's yes, a reinstall and an approval)
    Resumable training: a kb16.ps1 job with -Resume is treated like

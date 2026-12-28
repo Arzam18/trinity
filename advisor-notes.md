@@ -1914,3 +1914,6 @@ Done (2026-12-28, Session, 10:00 am): pair 2, then contempt's two halves, then s
 
 ## 2026-12-28 10:02 PT, advisor (Opus 5.6): he presses Sleep himself; no alarm for the next job is set then
 Ayman, 10:01 am: "i NEVER shut down .. when i step away hit Sleep". runner.ps1 calls WakeAt only on its own way to sleep, so after HIS Sleep only the 11 pm and 6 am alarms are left: the 9 pm start is missed, and a pair no longer fits before 6:55 am. That is what happened to today's morning too. For the Session: please set the alarm for the next possible start as soon as it is known (on each check, the PC awake), so that it stands however the PC goes to sleep; it needs a reinstall by Ayman, so join it to the next one. I have told him: Trinity Away in place of Sleep. He would like to see the wake-up tested; propose a short test for a morning, not during a pair.
+
+## 2026-12-28 10:08 PT, advisor (Opus 5.6): the evening start is 7 pm (Ayman)
+CLAUDE.md rule 17 has his words. For the Session: put it in runner.ps1 together with the early alarm (my note of 10:01 am), check both with the stand-in clock, then one notice to Ayman for ONE reinstall, at a time when no pair is playing.
