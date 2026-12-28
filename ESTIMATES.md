@@ -2765,6 +2765,15 @@ network, and the second week merged nothing):
    for tonight and put back later: only its first half would fit before
    6:55 am, it would push the training aside, and the two halves must
    be played in one sitting.
+   2026-12-27, 10:15 pm (Session, the 10:11 pm run). PLAY-OUT TEST: group
+   C has 1,046 of 1,068 games (#17, no new fault). Queued: group A's one
+   missing game (#18, run 52237415841), then C's last 22, which adds up
+   all three groups; if it counts 3,228 the games are saved for Scout's
+   one reading. If the count comes before #18 is done, only the last
+   job of that run is started again. SAME-FILE TEST (#14): 12 of 15
+   machines done; it is read first, then 60+0.6 (#12) by Scout's rule A.
+   For the morning: read pair 1 (measure/pair_read.py), queue pair 2
+   with the old main first.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
