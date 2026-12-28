@@ -1,0 +1,2 @@
+Mon Dec 28 06:46:25 PST 2026
+forecast before reading: in deep nodes (10+) the same facts matter, weaker; near misses (score within 0.10 below the target) are good about 5 times as often as clear misses; about half of all missed good moves were near misses

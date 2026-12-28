@@ -1,0 +1,43 @@
+2814512 moves
+depth 3-5: -1: 50775, cost 3.6, missed 0.291% | +0: 50965, cost 2.5, missed 0.777% | +1: 50490, cost 1.7, missed 1.208%
+depth 6-8: -1: 313846, cost 6.7, missed 0.342% | +0: 313993, cost 4.4, missed 0.543% | +1: 313141, cost 2.9, missed 0.694%
+depth 9-11: -1: 342032, cost 19.0, missed 0.211% | +0: 342810, cost 11.6, missed 0.309% | +1: 342449, cost 7.0, missed 0.368%
+depth 12-99: -1: 93656, cost 66.6, missed 0.148% | +0: 93822, cost 37.5, missed 0.220% | +1: 93753, cost 20.2, missed 0.250%
+after-look (known +7.8)                    net worth +13.49% of late-move cost (+/- 12.24)
+    depth from 3, step +1, share 0.369, extra cost -0.11, missed +0.011%, price 211 -> +0.14%
+    depth from 3, step -1, share 0.210, extra cost +1.58, missed -0.921%, price 211 -> +0.33%
+    depth from 6, step +1, share 0.461, extra cost -0.58, missed +0.040%, price 1100 -> +0.42%
+    depth from 6, step -1, share 0.168, extra cost +3.58, missed -0.469%, price 1100 -> +1.78%
+    depth from 9, step +1, share 0.516, extra cost -2.16, missed +0.013%, price 7703 -> +1.60%
+    depth from 9, step -1, share 0.141, extra cost +12.35, missed -0.203%, price 7703 -> +1.29%
+    depth from 12, step +1, share 0.468, extra cost -8.70, missed +0.026%, price 45907 -> -1.06%
+    depth from 12, step -1, share 0.194, extra cost +37.86, missed -0.217%, price 45907 -> +8.99%
+exchange-reductions (known -1.9)           net worth  +2.63% of late-move cost (+/- 3.43)
+    depth from 3, step +1, share 0.054, extra cost -0.66, missed -0.068%, price 211 -> +0.19%
+    depth from 3, step -1, share 0.031, extra cost +1.74, missed -0.883%, price 211 -> +0.02%
+    depth from 6, step +1, share 0.033, extra cost -0.88, missed -0.018%, price 1100 -> +0.24%
+    depth from 6, step -1, share 0.013, extra cost +4.99, missed -0.672%, price 1100 -> +0.21%
+    depth from 9, step +1, share 0.033, extra cost -3.49, missed -0.028%, price 7703 -> +0.51%
+    depth from 9, step -1, share 0.009, extra cost +17.91, missed -0.339%, price 7703 -> +0.20%
+    depth from 12, step +1, share 0.024, extra cost -9.28, missed +0.006%, price 45907 -> +0.11%
+    depth from 12, step -1, share 0.008, extra cost +57.63, missed -0.546%, price 45907 -> +1.16%
+not improving: one less (known -5.5)       net worth  +0.18% of late-move cost (+/- 11.17)
+    depth from 3, step -1, share 0.653, extra cost +1.03, missed -0.380%, price 211 -> -0.64%
+    depth from 6, step -1, share 0.723, extra cost +1.99, missed -0.155%, price 1100 -> -1.41%
+    depth from 9, step -1, share 0.746, extra cost +5.80, missed -0.081%, price 7703 -> +0.93%
+    depth from 12, step -1, share 0.752, extra cost +25.85, missed -0.061%, price 45907 -> +1.30%
+unsure: one more (known -10.8)             net worth  +8.22% of late-move cost (+/- 11.86)
+    depth from 3, step +1, share 0.657, extra cost -0.61, missed +0.307%, price 211 -> -0.11%
+    depth from 6, step +1, share 0.562, extra cost -1.38, missed +0.096%, price 1100 -> +1.23%
+    depth from 9, step +1, share 0.637, extra cost -4.78, missed +0.049%, price 7703 -> +1.81%
+    depth from 12, step +1, share 0.656, extra cost -18.16, missed +0.016%, price 45907 -> +5.29%
+BLIND quiet-after-capture: one more        net worth  +2.26% of late-move cost (+/- 4.26)
+    depth from 3, step +1, share 0.254, extra cost -0.36, missed +0.003%, price 211 -> +0.39%
+    depth from 6, step +1, share 0.314, extra cost -0.66, missed +0.043%, price 1100 -> +0.39%
+    depth from 9, step +1, share 0.339, extra cost -2.08, missed +0.002%, price 7703 -> +1.78%
+    depth from 12, step +1, share 0.295, extra cost -7.21, missed +0.019%, price 45907 -> -0.30%
+BLIND no-double-discount: one less         net worth  +1.20% of late-move cost (+/- 3.68)
+    depth from 3, step -1, share 0.030, extra cost +1.94, missed -2.553%, price 211 -> +0.45%
+    depth from 6, step -1, share 0.036, extra cost +1.99, missed -0.446%, price 1100 -> +0.71%
+    depth from 9, step -1, share 0.019, extra cost +4.77, missed +0.017%, price 7703 -> -0.31%
+    depth from 12, step -1, share 0.008, extra cost +11.38, missed -0.148%, price 45907 -> +0.35%

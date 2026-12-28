@@ -1,0 +1,9 @@
+Mon Dec 28 06:52:31 PST 2026
+THE YARDSTICK'S LINE, written before any reading. For each group of late moves: positions searched per missed good move avoided, at one ply less and one ply more, against the same trade for all moves together (the settings are tuned, so that trade is about break-even). Net worth of a change = misses avoided x the break-even price - extra positions.
+KNOWN ANSWERS (self-play, 8+0.08), on the engine before after-look:
+ 1 after-look (down 1.00+: one ply more; not down 0.20: one less)   +7.8  -> net worth must be clearly above 0
+ 2 exchange-reductions (losing captures one more, others one less)  -1.9  -> net worth must be below half of after-look's
+ 3 not improving: one ply less (lmr-imp-off)                        -5.5  -> below 0
+ 4 unsure: one ply more (undoing unsure-1024)                      -10.8  -> below 0
+PASS: all four. Three: usable as a hint only. Fewer: closed.
+BLIND, before the third shelf is read: quiet-after-capture (one more) and no-double-discount (one less): the yardstick's sign is written down here once read.
