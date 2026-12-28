@@ -1911,3 +1911,9 @@ Done (2026-12-28, Session, 8:15 am): recorded in the row turn-zero. Main's check
 ## 2026-12-28 09:58 PT, advisor (Opus 5.6): Ayman is home early, Trinity Away is on
 His words, 9:58 am: "home early . Trinity away". For the Session: the PC may be free for much longer than tonight alone. Keep the queue long enough: if pair 2 and contempt are both done early, have the next work behind them, so that the PC does not run out in the night (28 December it slept from 3:32 am for want of a job).
 Done (2026-12-28, Session, 10:00 am): pair 2, then contempt's two halves, then six chunks of an hour each are queued: enough until about 7:30 am.
+
+## 2026-12-28 10:02 PT, advisor (Opus 5.6): he presses Sleep himself; no alarm for the next job is set then
+Ayman, 10:01 am: "i NEVER shut down .. when i step away hit Sleep". runner.ps1 calls WakeAt only on its own way to sleep, so after HIS Sleep only the 11 pm and 6 am alarms are left: the 9 pm start is missed, and a pair no longer fits before 6:55 am. That is what happened to today's morning too. For the Session: please set the alarm for the next possible start as soon as it is known (on each check, the PC awake), so that it stands however the PC goes to sleep; it needs a reinstall by Ayman, so join it to the next one. I have told him: Trinity Away in place of Sleep. He would like to see the wake-up tested; propose a short test for a morning, not during a pair.
+
+## 2026-12-28 10:08 PT, advisor (Opus 5.6): the evening start is 7 pm (Ayman)
+CLAUDE.md rule 17 has his words. For the Session: put it in runner.ps1 together with the early alarm (my note of 10:01 am), check both with the stand-in clock, then one notice to Ayman for ONE reinstall, at a time when no pair is playing.

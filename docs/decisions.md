@@ -6,6 +6,19 @@ words, what he was asked, why, what it costs, and how any fact in it is known.
 Newest day first. Times are US Pacific. Earlier decisions are in CLAUDE.md
 and ESTIMATES.md.
 
+## 28 December 2026
+
+- **10:07 am, long jobs start from 7 pm in place of 9 pm.** "i always T A
+  before dinner not later than 6:30pm .. change 9pm to 7pm". Why it helps:
+  a pair takes about 9 hours, so from 9 pm it ends at about 6 am with little
+  to spare; from 7 pm about two more hours are left for training. Cost: none;
+  one reinstall. Known from the runner's log: the pair of 27 December took
+  256 + 276 minutes.
+- **10:01 am, his habit.** "i NEVER shut down .. when i step away hit Sleep".
+  He now uses Trinity Away in its place. The runner is to set its alarm early,
+  so that his own Sleep no longer loses it (runner.ps1, `Invoke-Sleep`, sets
+  it only on its own way to sleep). Same reinstall.
+
 ## 27 December 2026
 
 - **9:50 am, approval at the PC** (0040decd01, two scripts, one delete line).
