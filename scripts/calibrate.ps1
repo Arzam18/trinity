@@ -510,6 +510,9 @@ try {
             $own = @("-engine", "cmd=$trinity", "name=Trinity") + $(if ($Engine) { @("dir=$(Split-Path -Parent $trinity)") } else { @("option.RawScore=true") })
             $other = @("-engine", "cmd=$oppExe", "name=$($o.Name)")
             if ((Split-Path -Leaf (Split-Path -Parent $oppExe)) -eq $o.Name) { $other += "dir=$(Split-Path -Parent $oppExe)" }
+            # SlowChess has its own opening book, on unless switched off.
+            if ($Engine -like "SlowChess*") { $own += "option.OwnBook=false" }
+            if ($o.Name -like "SlowChess*") { $other += "option.OwnBook=false" }
             $fcHead = $own + $other + @(
                 "-each", "proto=uci", "tc=$TC", "option.Hash=$Hash", "option.Threads=1",
                 $syzygyArg

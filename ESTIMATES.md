@@ -2721,6 +2721,13 @@ network, and the second week merged nothing):
    fails too: Carp 3.0.1, Scout's reserve, needs a download by Ayman.
    THE REFEREE'S GLANCE at the generator's random numbers: the thread's
    number is mixed in (src/datagen.rs), so no two threads share a seed.
+   2026-12-27, 4:37 pm (Session; Ayman: "trinity away now"). SLOWCHESS
+   names itself now (2.8, networks loaded); its own opening book is on
+   by default, so our script switches it off. Whether it plays: a trial
+   on the Windows machines is queued (pool.yml, Seer 2.6 against itself,
+   each against the second set of five, 5+0.05, one round), which also
+   tries the new parts of the script there. A machinery trial, not a
+   measurement: both sides are the same program, nothing is read.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
