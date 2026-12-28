@@ -2711,6 +2711,16 @@ network, and the second week merged nothing):
    PLAY-OUT TEST: group C has 824 of 1,068 games, no new fault; its next
    piece is queued, group B's plays. 60+0.6 (pool #12) is nearly done
    and is not looked at before the same-file test (#14), which plays.
+   2026-12-27, 4:15 pm (Session, the 4:11 pm run). THE NEW ENGINES:
+   seven of eight are right by their own words: Alexandria 5.0.0 and
+   9.1.0, rofChade 3.0 and 3.1, RubiChess 20220223 and 20240112, Seer
+   2.6.0, each with its network loaded; none has an opening book
+   switched on without a file. SlowChess loads its networks and then
+   says nothing: it seems to want "uci" as its very first word, which
+   our check does not give it cleanly yet; a third try is queued. If it
+   fails too: Carp 3.0.1, Scout's reserve, needs a download by Ayman.
+   THE REFEREE'S GLANCE at the generator's random numbers: the thread's
+   number is mixed in (src/datagen.rs), so no two threads share a seed.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence

@@ -33,6 +33,10 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = "Stop"
+          # Without this Windows puts an invisible mark in front of the first
+          # word (27 December: every engine missed its "uci"; an empty line in
+          # front helped seven of eight, SlowChess wants "uci" first).
+          [Console]::InputEncoding = New-Object System.Text.UTF8Encoding $false
           $root = "opponents-private"
           if (-not (Test-Path $root)) { Write-Host "::error::The branch new-engines was not fetched."; exit 1 }
           $code = @("c","cc","cpp","cxx","h","hh","hpp","hxx","inl","rs","go","java","cs","py","cu","cuh","asm","s","zig","nim","sh","cmake","toml") | ForEach-Object { "-xr!*.$_" }
@@ -48,11 +52,8 @@ jobs:
             $i.UseShellExecute = $false; $i.RedirectStandardInput = $true; $i.RedirectStandardOutput = $true; $i.CreateNoWindow = $true
             try { $p = [Diagnostics.Process]::Start($i) } catch { Write-Host "DOES NOT START: $($_.Exception.Message)"; continue }
             $all = $p.StandardOutput.ReadToEndAsync()
-            # The first line may carry an invisible mark that Windows puts in
-            # front of it (27 December: every engine missed its "uci"), so an
-            # empty one goes first.
-            foreach ($c in "", "uci", "setoption name Hash value 64", "isready", "position startpos", "go movetime 2000") { $p.StandardInput.WriteLine($c) }
-            Start-Sleep -Seconds 6
+            foreach ($c in "uci", "setoption name Hash value 64", "isready", "position startpos", "go movetime 2000") { $p.StandardInput.WriteLine($c) }
+            Start-Sleep -Seconds 8
             try { $p.StandardInput.WriteLine("quit") } catch { }
             if (-not $p.WaitForExit(5000)) { $p.Kill() }
             $lines = $all.Result -split "\r?\n"
@@ -60,6 +61,6 @@ jobs:
             Write-Host ("options: " + (($lines | Where-Object { $_ -match "^option name (.+)$" } | ForEach-Object { ($_ -replace "^option name ", "") -replace " type (\w+)", "" }) -join "; "))
             $lines | Where-Object { $_ -match "^info string|error|warn" } | Select-Object -First 5 | Write-Host
             $lines | Where-Object { $_ -match "^info .*nps" } | Select-Object -Last 1 | Write-Host
-            if (-not ($lines -match "^bestmove")) { Write-Host "NO MOVE: this program does not work here (exit code $(if ($p.HasExited) { $p.ExitCode }))." }
+            if (-not ($lines -match "^bestmove")) { Write-Host "NO MOVE: this program does not work here (exit code $(if ($p.HasExited) { $p.ExitCode })). What it printed:"; $lines | Select-Object -First 40 | Write-Host }
           }
           Remove-Item -Recurse -Force opponents-private
