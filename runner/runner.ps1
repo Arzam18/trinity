@@ -18,7 +18,8 @@ param(
     # only if it should end by this time; resumable tuning fills the gap.
     [string]$MorningDeadline = "06:55",
     [string]$MorningBack = "07:30",     # no new job between the deadline and this time
-    [string]$EveningStart = "21:00",    # long jobs start only from here to the deadline
+    [string]$EveningStart = "19:00",    # long jobs start only from here to the deadline (Ayman, 28 December 2026: 7 pm; 9 pm before)
+    [string]$NightStart = "21:00",      # from here the PC sleeps by the night's rules (Test-SleepNow); before it by the day's
     [int]$LongJobMinutes = 90,          # "long": expected longer than this and not resumable
     [switch]$Once                       # one cycle, then exit (for testing)
 )
@@ -408,7 +409,7 @@ function Invoke-Cycle {
     $script:NothingFits = $false
     $script:NextStart = $null
     $script:EveningHold = $null
-    if (Test-Path -LiteralPath (Join-Path $RunnerDir "STOP")) { Write-Note "Stopped by the STOP switch; starting nothing new."; return $false }
+    if (Test-Path -LiteralPath (Join-Path $RunnerDir "STOP")) { Set-NextAlarm $null; Write-Note "Stopped by the STOP switch; starting nothing new."; return $false }
     if (Test-RestartPending) { Write-Note "Waiting: Windows wants to restart; restart the machine when convenient."; return $false }
     if ((Get-FreeGB) -lt $MinFreeStartGB) { Write-Note "Waiting: under $MinFreeStartGB GB free on the disk."; return $false }
     if (Test-Busy) { Write-Note "Waiting: another Trinity program is running on this machine."; return $false }
@@ -416,9 +417,13 @@ function Invoke-Cycle {
     Invoke-Git $Clone @("fetch", "-q", "--prune", "origin") | Out-Null
     $status = Get-JobStatus
     $pending = @(Get-Queue | Where-Object { $_.Machine -eq $Machine -and (Test-JobPending $status $_.Id) })
-    if ($pending.Count -eq 0) { $script:NothingFits = $true; Write-Note "Queue empty for '$Machine'."; return $false }
+    if ($pending.Count -eq 0) { $script:NothingFits = $true; Set-NextAlarm $null; Write-Note "Queue empty for '$Machine'."; return $false }
     $approval = Get-Approval
     if (-not (Select-ApprovedCommit $approval)) { return $false }
+    # On every check, also while the PC is in use or a job is about to
+    # start: Ayman presses Sleep himself, and then only an alarm that is
+    # already set can wake the PC for the next job (28 December 2026).
+    Set-NextAlarm (Get-NextAlarm $pending $approval.Limits)
     # The first queued job that can finish before the morning deadline
     # (the hello test always fits); later resumable tuning may fill the gap.
     if (Test-MorningQuiet) { Write-Note "Waiting: the PC is Ayman's from $MorningDeadline to $MorningBack."; return $false }
@@ -671,6 +676,60 @@ function Get-NextStart($Pending, $Limits) {
     return $null
 }
 
+# When the PC should wake by itself if it is put to sleep right now
+# (advisor's note, 28 December 2026: Ayman presses Sleep when he steps
+# away; the runner set its alarm only on its own way to sleep, so the
+# evening start was missed and a pair no longer fitted before 6:55 am).
+# The next start as Get-NextStart gives it; in the evening and night also
+# 36 minutes after the last keyboard or mouse use, because a job may start
+# after 30 (and the last check may be 5 minutes old when he presses
+# Sleep). By day that second kind is left out: a PC he has just put to
+# sleep does not switch itself on behind him. An alarm that would come
+# less than 36 minutes after his last use is moved to that time, or the
+# PC would wake, find itself "in use" and doze off again.
+function Get-NextAlarm($Pending, $Limits) {
+    $now = Get-Date
+    $next = Get-NextStart $Pending $Limits
+    $idle = Get-IdleMinutes
+    if ($null -eq $idle) { return $next }
+    # Not used for longer than that: a job that can start starts now.
+    if ($idle -ge 36) { return $next }
+    $free = $now.AddMinutes(36 - $idle)
+    if ($null -ne $next -and $next -lt $free) { $next = $free }
+    if (Test-Evening $free) {
+        foreach ($job in $Pending) {
+            $hours = if ($Limits.ContainsKey($job.Script)) { [double]$Limits[$job.Script] } else { 8 }
+            if ($job.Script -eq "runner/jobs/hello.ps1" -or (Test-JobFits $job $hours $free)) {
+                if ($null -eq $next -or $free -lt $next) { $next = $free }
+                break
+            }
+        }
+    }
+    return $next
+}
+
+# Set (or with $null take back) the wake timer. The local log gets a line
+# only when the time moves by more than half an hour: in the evening it
+# moves along with every key pressed.
+$script:AlarmAt = $null
+$script:AlarmLogged = $null
+function Set-NextAlarm($At) {
+    if ($env:OS -ne "Windows_NT") { $script:AlarmAt = $At; return }
+    try {
+        Initialize-Sleeper
+        if ($null -eq $At) {
+            if ($null -ne $script:AlarmAt) { [TrinityRunner.Sleeper]::NoAlarm(); $script:AlarmAt = $null; $script:AlarmLogged = $null; Write-Log "Wake timer taken back: nothing is waiting for a later start" }
+            return
+        }
+        $problem = [TrinityRunner.Sleeper]::WakeAt(([DateTime]$At).AddSeconds(30).ToUniversalTime().ToFileTimeUtc())
+        $script:AlarmAt = $At
+        if ($null -eq $script:AlarmLogged -or [Math]::Abs(($At - $script:AlarmLogged).TotalMinutes) -gt 30) {
+            $script:AlarmLogged = $At
+            Write-Log "Wake timer $(if ($problem) { "NOT set: $problem" } else { "set for $($At.ToString('ddd HH:mm', [Globalization.CultureInfo]::InvariantCulture))" }) (it stands however the PC goes to sleep)"
+        }
+    } catch { Write-Log "Wake timer: $($_.Exception.Message)" }
+}
+
 # Long jobs that cannot pause (calibrations, training) start only in the
 # evening and night (advisor and owner, 31 October): in the day Ayman comes
 # back to the PC, and Friday's 1.0.0 calibration was stopped three times
@@ -683,6 +742,16 @@ function Test-Evening($At = $null) {
     $start = $now.Date.AddHours($e.Hour).AddMinutes($e.Minute)
     $end = $now.Date.AddHours($d.Hour).AddMinutes($d.Minute)
     return ($now -ge $start -or $now -lt $end)
+}
+
+# The night as the sleep rules see it (from 9 pm). Between 7 and 9 pm long
+# jobs may start, but the PC sleeps only by the day's stricter rules: Ayman
+# may be watching something without touching the keyboard.
+function Test-Night {
+    $now = Get-Date
+    $e = [DateTime]::ParseExact($NightStart, "HH:mm", $null)
+    $d = [DateTime]::ParseExact($MorningDeadline, "HH:mm", $null)
+    return ($now -ge $now.Date.AddHours($e.Hour).AddMinutes($e.Minute) -or $now -lt $now.Date.AddHours($d.Hour).AddMinutes($d.Minute))
 }
 
 function Get-FittedArgs($Job, [double]$LimitHours = 9) {
@@ -752,12 +821,12 @@ function Set-Awake([bool]$On) {
 # runner rule 9), at any hour: when no queued job can start now (or the
 # queue is empty), with no keyboard or mouse use for 30 minutes, no restart
 # pending, no STOP switch and no other Trinity program running. Never
-# during a job. At night (21:00-06:55) an unknown idle time (nobody signed
+# during a job. At night (21:00-06:55, $NightStart) an unknown idle time (nobody signed
 # in) also counts, as before. By day the idle time must be known, and the PC
 # is left alone while another program asks Windows to stay awake (a video,
 # a download, a presentation): that is Ayman using it without the keyboard.
 # Before sleeping a wake timer is set for the next time a queued job could
-# start (for example 21:00 for a long job); the installed 11 pm and 6 am
+# start (for example 19:00 for a long job); the installed 11 pm and 6 am
 # timers stay. A job queued while the PC sleeps is seen at the next wake:
 # that timer, 11 pm, 6 am, or when Ayman uses the PC. Wake timers stay
 # allowed (SetSuspendState: no hibernate, wake events on). The runner's
@@ -806,6 +875,9 @@ namespace TrinityRunner {
             if (Marshal.GetLastWin32Error() == 50) return "this PC cannot be woken by a timer";
             return "";
         }
+        // Take the wake timer back.
+        [DllImport("kernel32.dll", SetLastError = true)] static extern bool CancelWaitableTimer(IntPtr timer);
+        public static void NoAlarm() { if (timer != IntPtr.Zero) CancelWaitableTimer(timer); }
         // Programs asking Windows to stay awake: 1 = the system, 2 = the
         // screen, 64 = away mode (added up); -1 when it cannot be read.
         public static int StayAwake() {
@@ -841,7 +913,7 @@ function Test-SleepNow {
         # 30 minutes after the PC was switched on or woke: someone has just
         # pressed a button (1 December: asleep again at 6:52 am, two
         # minutes after Ayman switched the PC on).
-        if (-not (Test-Evening)) { return $false }
+        if (-not (Test-Night)) { return $false }
         $since = if ($script:WokeAt) { $script:WokeAt } else { $script:StartedAt }
         if ($since -and ((Get-Date) - $since).TotalMinutes -lt 30) {
             Write-Note "Not sleeping yet: the PC was switched on or woke less than 30 minutes ago and nobody has signed in."
@@ -849,14 +921,15 @@ function Test-SleepNow {
         }
         return $true
     }
-    if (Test-Evening) { return ($idle -ge 30) }
+    if (Test-Night) { return ($idle -ge 30) }
     if ($idle -lt 30) { return $false }
     $why = Get-StayAwakeReason
     if ($why) { Write-Note "Not sleeping by day: $why."; return $false }
     return $true
 }
 function Invoke-Sleep {
-    $night = Test-Evening
+    $night = Test-Night
+    $entered = Get-Date
     $what = if ($night) { "the night's work is done; no queued job fits before $MorningDeadline" } else { "nothing queued can start now" }
     $wake = ""
     try {
@@ -872,6 +945,15 @@ function Invoke-Sleep {
         # after a job, or with a job waiting), not every time the PC idles by day.
         if ($night -or $script:JobSinceSleep -or $script:NextStart) { Publish-Log "SLEEP ($what$wake)" }
         $script:JobSinceSleep = $false
+        # 28 December 2026: Windows dozed off by itself while the line above
+        # was being published; when Ayman woke the PC at 9:43 am the runner
+        # went on from here and put it straight back to sleep. A clock that
+        # has jumped means the PC slept and was woken: look at everything again.
+        if (((Get-Date) - $entered).TotalMinutes -gt 3) {
+            $script:WokeAt = Get-Date
+            Write-Log "Not sleeping: the PC slept and woke in the meantime (since $($entered.ToString('HH:mm')))"
+            return
+        }
         $problem = [TrinityRunner.Sleeper]::Sleep()
         if ($problem) { Write-Log "SLEEP failed: $problem (the PC stays awake)"; Publish-Log "SLEEP failed: $problem" }
     } catch { Write-Log "SLEEP failed: $($_.Exception.Message)" }

@@ -18,6 +18,7 @@ on:
       - "scripts/**"
       - "tools/**"
       - "runner/**"
+      - "measure/runner_clock_test.ps1"
       - ".github/workflows/scripts-windows.yml"
 
 permissions:
@@ -44,6 +45,31 @@ jobs:
           }
           Write-Host "$count scripts read, $problems problem(s)."
           if ($problems -gt 0) { exit 1 }
+      # The runner's rules about time (evening start, alarm, sleep), with a
+      # stand-in clock, through the PC's own kind of PowerShell.
+      - name: The runner's clock rules
+        shell: powershell
+        run: |
+          & powershell -NoProfile -ExecutionPolicy Bypass -File measure\runner_clock_test.ps1
+          if ($LASTEXITCODE -ne 0) { Write-Host "::error::the runner's clock rules"; exit 1 }
+      # The wake timer for real: set, moved and taken back. Nothing sleeps.
+      - name: The runner's wake timer
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $ast = [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path runner\runner.ps1), [ref]$null, [ref]$null)
+          foreach ($f in $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] }, $false)) {
+            if (@("Initialize-Sleeper", "Set-NextAlarm") -contains $f.Name) { . ([scriptblock]::Create($f.Extent.Text)) }
+          }
+          function Write-Log([string]$Text) { $script:lines += $Text; Write-Host $Text }
+          $script:lines = @(); $script:AlarmAt = $null; $script:AlarmLogged = $null
+          Set-NextAlarm (Get-Date).AddHours(3)
+          Set-NextAlarm (Get-Date).AddHours(3).AddMinutes(5)
+          Set-NextAlarm (Get-Date).AddHours(9)
+          Set-NextAlarm $null
+          Set-NextAlarm $null
+          if ($script:lines.Count -ne 3) { Write-Host "::error::three lines expected, $($script:lines.Count) written"; exit 1 }
+          if ($script:lines[2] -notlike "Wake timer taken back*") { Write-Host "::error::the timer was not taken back"; exit 1 }
       # The installer's switch for driver updates (Ayman, 24 December 2026),
       # tried for real on this machine's own registry: off, off again, and
       # back as it was. GitHub throws the machine away after the job.
