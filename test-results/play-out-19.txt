@@ -1,0 +1,9 @@
+Play-out test #19: Trinity base-1222, 40/300
+Games so far: 3228 of 3228 (0 written twice)
+  Bread: 807 games
+  Hobbes: 807 games
+  Prune: 807 games
+  Trinity: 807 games
+Faults: Bread crash x1
+Seconds a game: middle one 917, longest 2993
+All games are in: saved for Scout's one reading.
