@@ -2758,6 +2758,13 @@ network, and the second week merged nothing):
    the last run plays group A's one missing game and adds all up. STEP 2
    has one more condition from the referee (8 pm): rule C's expected
    margin at the forecast must be 20 or less too, written by Scout.
+   2026-12-27, 9:15 pm (Session, the 9:11 pm run). THE PC: the first half
+   of pair 1 (main alone) is done, the old main plays since 9:01 pm; it
+   is read when both are in. Then the clean-up and the last 90 steps of
+   the one-byte network. Contempt's first look (-03, -04) is taken out
+   for tonight and put back later: only its first half would fit before
+   6:55 am, it would push the training aside, and the two halves must
+   be played in one sitting.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
