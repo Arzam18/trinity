@@ -1,0 +1,26 @@
+diff --git a/src/main.rs b/src/main.rs
+index 08e5cc5..ba2b4e3 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -79,6 +79,21 @@ fn real_main() -> i32 {
+                 return 1;
+             }
+         }
++        Some("searchlist") => {
++            let nodes: u64 = args[1].parse().unwrap();
++            std::thread::Builder::new().stack_size(uci::STACK_SIZE).spawn(move || {
++            let mut s = search::Searcher::new(search::Shared::new(16), 0);
++            s.silent = true;
++            s.plain_eval = true;
++            for l in std::io::stdin().lines() {
++                let b = board::Board::from_fen(&l.unwrap()).unwrap();
++                s.shared.tt.clear();
++                s.clear();
++                let lim = search::Limits { soft_nodes: Some(nodes), nodes: Some(nodes * 20), ..Default::default() };
++                println!("{}", search::search_once(&mut s, &b, &[], &lim).score);
++            }
++            }).unwrap().join().unwrap();
++        }
+         Some("datagen") => match datagen::Config::from_args(&args[1..]) {
+             Ok(cfg) => datagen::run(cfg),
+             Err(e) => {
