@@ -51,6 +51,15 @@ At "13:00"; $script:EveningHold = Get-EveningHold ($train + $pair) $limits; Chec
 At "13:00"; $script:EveningHold = Get-EveningHold $train $limits; Check "training at 1 pm, nothing else waiting" (Get-ResumableDeadline) "Tue 06:55"
 At "18:00"; $script:EveningHold = Get-EveningHold ($train + $pair) $limits; Check "training at 6 pm with a pair waiting starts" (Test-JobFits $train[0] 9) False
 At "20:00"; $script:EveningHold = Get-EveningHold ($train + $pair) $limits; Check "no hold any more at 8 pm" ($null -eq $script:EveningHold) True
+# (Referee, 28 December: a resumable job still running at 6:59 pm with a pair
+# waiting.) It gets its minutes when it starts, so it has ended by then; and
+# the runner starts nothing while a job runs, so the two never play together.
+At "13:00"; $script:EveningHold = Get-EveningHold ($train + $pair) $limits; $m = [int]@(Get-FittedArgs $train[0] 9)[-1]
+Check "training started at 1 pm, a pair waiting: minutes given" $m 335
+Check "it ends, 25 minutes for its own ending included, at" $script:Now.AddMinutes($m + 25) "Mon 19:00"
+At "18:59"; $script:EveningHold = Get-EveningHold ($train + $pair) $limits; Check "training at 6:59 pm, a pair waiting: starts" (Test-JobFits $train[0] 9) False
+At "19:00"; Check "the pair at 7 pm on an idle PC: starts" (Test-JobFits $pair[0] 9) True
+Check "it is chosen before the training" (@(Get-ChoosingOrder ($train + $pair))[0].Id) "pair-a"
 # 3. The alarm, set on every check.
 At "10:00" 0; Check "in use at 10 am, a pair waits" (Get-NextAlarm $pair $limits) "Mon 19:00"
 At "10:00" 0; Check "in use at 10 am, a short job waits (no waking behind him by day)" (Get-NextAlarm $short $limits) "Mon 19:00"

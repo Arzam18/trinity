@@ -2835,6 +2835,15 @@ network, and the second week merged nothing):
    the real wake timer are being tried on GitHub's Windows machine. If
    that is good, Ayman is asked for ONE reinstall, tomorrow after 7 am,
    when no pair plays (no approval needed).
+   11:15 am (the 11:11 am run). THE RUNNER IS READY: both Windows
+   checks are good (the clock rules through the PC's own PowerShell, the
+   real wake timer set, moved and taken back). The referee's extra case
+   is in: training started by day with a pair waiting gets minutes that
+   end it by 7 pm, none starts at 6:59 pm, and the pair is chosen first
+   at 7 pm; 35 situations, 0 wrong. Known limit: a pair added to the
+   queue AFTER a training has started finds it running to its own end.
+   Notice #17 asks for the reinstall tomorrow. 300+3: run 4 of 6 plays,
+   5 and 6 are queued (three are in, not read).
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -6135,6 +6144,14 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- 2026-12-28, 11:15 am (Session; GitHub notice #17). Step at the PC,
+  tomorrow, 29 December, any time after 7:00 am (not today: a pair is
+  playing): ONE REINSTALL of the runner, for the 7 pm start and the
+  wake alarm that stands when he presses Sleep. No approval needed.
+  Open C:\Trinity\runner, double-click Install-Runner.bat, click Yes,
+  type pc if asked, press Enter to keep the key; it ends with the green
+  line "INSTALLED on 'pc'". Nothing to send back. Without it long jobs
+  start from 9 pm as before, or at once after Trinity Away.
 - 2026-12-27, 9:13 am (Session; GitHub notice #16). Decision needed,
   before 9 pm tonight: shall the PC's ten nights test today's main
   WITHOUT the wide network, in place of the one build? The network
