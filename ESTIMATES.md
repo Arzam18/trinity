@@ -2752,6 +2752,12 @@ network, and the second week merged nothing):
    writes the outside pairs' expected 10+0.1 gaps, E's real margin and
    "cannot tell" above 0.2; the advisor then decides step 2's clock. No
    game of step 2 is started before both are written.
+   2026-12-27, 8:15 pm (Session, the 8:11 pm run). PLAY-OUT TEST: group B
+   is complete (#16, run 52165087673: 1,080 of 1,080 games, no faults);
+   group C (824 of 1,068) plays its next piece (#17). When C is done,
+   the last run plays group A's one missing game and adds all up. STEP 2
+   has one more condition from the referee (8 pm): rule C's expected
+   margin at the forecast must be 20 or less too, written by Scout.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
