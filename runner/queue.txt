@@ -330,3 +330,10 @@
 2026-12-28-02 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -SameOpenings
 2026-12-28-03 | pc | scripts/calibrate.ps1 | -Ref base-1223 -SameOpenings | with-next
 2026-12-28-04 | pc | scripts/calibrate.ps1 | -Ref contempt -SameOpenings
+2026-12-28-11 | pc | scripts/speedcheck.ps1 | -Ref net-wide-bundle -Copies 14
+2026-12-28-12 | pc | scripts/speedcheck.ps1 | -Ref wideclip-fast -Copies 14
+2026-12-28-13 | pc | scripts/speedcheck.ps1 | -Ref wideclip-fast
+2026-12-28-14 | pc | scripts/sprt.ps1 | -Dev wideclip-fast -Base net-wide-bundle -TC 30+0.3 -Rounds 250 -TestId wideclip
+2026-12-28-15 | pc | scripts/sprt.ps1 | -Dev wideclip-fast -Base net-wide-bundle -TC 30+0.3 -Rounds 250 -TestId wideclip
+2026-12-28-16 | pc | scripts/sprt.ps1 | -Dev wideclip-fast -Base net-wide-bundle -TC 30+0.3 -Rounds 250 -TestId wideclip
+2026-12-28-17 | pc | scripts/sprt.ps1 | -Dev wideclip-fast -Base net-wide-bundle -TC 30+0.3 -Rounds 250 -TestId wideclip
