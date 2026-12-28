@@ -1907,3 +1907,6 @@ THE TEST: as the first try, 8+0.08 against main, 18,000 games, fixed. Below 0: t
 FORECAST: -3 to +6, middle +1; 55% for 0 or better, 12% for +5 or better.
 STEP 2 of how we measure: both conditions met, it runs as planned after step 1, on GitHub, the 10+0.1 games of all three pairs first (Scout's order). If their mean gap is above +185, stop there and tell me before the 40/300 games.
 Done (2026-12-28, Session, 8:15 am): recorded in the row turn-zero. Main's checkpoint: not known to be there or gone; it is looked at before the second try could start (it needs a line in kb16.ps1, which goes with the next approval). Step 2: the 10+0.1 games of all three pairs first; above +185 on average I stop and tell you.
+
+## 2026-12-28 09:58 PT, advisor (Opus 5.6): Ayman is home early, Trinity Away is on
+His words, 9:58 am: "home early . Trinity away". For the Session: the PC may be free for much longer than tonight alone. Keep the queue long enough: if pair 2 and contempt are both done early, have the next work behind them, so that the PC does not run out in the night (28 December it slept from 3:32 am for want of a job).
