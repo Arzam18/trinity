@@ -1,0 +1,37 @@
+level of the five on our PC, CCRL scale: fast 3466 3482 3477 3543 3685; slow 3479 3497 3500 3545 3644 | variance share {'fast': 0.36, 'slow': 0.23}
+CCRL margin on the mean of the three 7.0; Trinity's share after step 1 0.50 +/- 0.11
+CENTRE OF THE FORECAST: theirs 0.62, 9.0% lost a doubling
+   rofChade 3.0 to 3.1      CCRL +62 +/- 9 | 10+0.1 +108 +/- 13 (scores 34% and 49%) | 40/300 +68 +/- 16 (39% and 49%)
+   Alexandria 5.0 to 9.1.0  CCRL +97 +/- 15 | 10+0.1 +167 +/- 13 (scores 37% and 60%) | 40/300 +106 +/- 16 (45% and 60%)
+   RubiChess 2022 to 2024   CCRL +100 +/- 11 | 10+0.1 +173 +/- 13 (scores 30% and 54%) | 40/300 +110 +/- 16 (38% and 54%)
+   mean: 10+0.1 +149 +/- 7.5, 40/300 +95 +/- 9.4
+   RULE E: theirs 0.63 +/- 0.07, margin of the difference 0.13 (limit 0.20)
+   RULE C: corrected gap +82, margin 17.4 (limit 20)
+OTHER SHARES (share kept: E margin of the difference, C margin)
+   1.00: gaps +82 and +84, E 0.19, C 13.9
+   0.90: gaps +94 and +86, E 0.17, C 14.1
+   0.80: gaps +109 and +89, E 0.15, C 14.8
+   0.70: gaps +128 and +92, E 0.14, C 15.9
+   0.62: gaps +149 and +95, E 0.13, C 17.4
+   0.58: gaps +163 and +96, E 0.13, C 18.4
+   0.55: gaps +174 and +97, E 0.13, C 19.3
+   0.50: gaps +196 and +100, E 0.13, C 21.2
+   0.45: gaps +224 and +102, E 0.12, C 23.8
+   0.40: gaps +260 and +105, E 0.12, C 27.3
+OTHER SIZES at 0.62 (40/300, 10+0.1 games a version: E, C)
+   800, 2000: E 0.13, C 17.4
+   800, 4000: E 0.13, C 17.4
+   1100, 2000: E 0.13, C 16.0
+   1350, 2000: E 0.13, C 15.3
+   1600, 4000: E 0.12, C 14.7
+WHAT THE READER GETS, 4,000 plays of step 2 by the numbers above
+   theirs exactly 0.62, 800 games at 40/300, fault of the method  0: line not met 98%, cannot tell 0%, clock 2%, method 0% | C margin above 20: 0% | E: faster 49%, not shown 51%, slower 0%
+   theirs exactly 0.62, 800 games at 40/300, fault of the method 20: line not met 10%, cannot tell 0%, clock 50%, method 40% | C margin above 20: 0% | E: faster 74%, not shown 26%, slower 0%
+   theirs exactly 0.62, 800 games at 40/300, fault of the method 30: line not met 0%, cannot tell 0%, clock 14%, method 86% | C margin above 20: 0% | E: faster 83%, not shown 17%, slower 0%
+   theirs exactly 0.62, 1350 games at 40/300, fault of the method 20: line not met 7%, cannot tell 0%, clock 42%, method 51% | C margin above 20: 0% | E: faster 77%, not shown 23%, slower 0%
+   theirs exactly 0.62, 1350 games at 40/300, fault of the method 30: line not met 0%, cannot tell 0%, clock 5%, method 95% | C margin above 20: 0% | E: faster 85%, not shown 15%, slower 0%
+   theirs 0.45 to 0.80 (forecast), 800 games at 40/300, fault of the method  0: line not met 95%, cannot tell 3%, clock 2%, method 0% | C margin above 20: 17% | E: faster 46%, not shown 52%, slower 1%
+   theirs 0.45 to 0.80 (forecast), 800 games at 40/300, fault of the method 20: line not met 12%, cannot tell 15%, clock 37%, method 36% | C margin above 20: 15% | E: faster 64%, not shown 36%, slower 0%
+   theirs 0.45 to 0.80 (forecast), 800 games at 40/300, fault of the method 30: line not met 0%, cannot tell 14%, clock 10%, method 75% | C margin above 20: 14% | E: faster 72%, not shown 27%, slower 0%
+   theirs 0.45 to 0.80 (forecast), 1350 games at 40/300, fault of the method 20: line not met 10%, cannot tell 6%, clock 39%, method 46% | C margin above 20: 6% | E: faster 66%, not shown 34%, slower 0%
+   theirs 0.45 to 0.80 (forecast), 1350 games at 40/300, fault of the method 30: line not met 0%, cannot tell 6%, clock 7%, method 86% | C margin above 20: 6% | E: faster 73%, not shown 27%, slower 0%
