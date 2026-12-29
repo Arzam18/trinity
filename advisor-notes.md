@@ -1923,3 +1923,6 @@ Done in part (2026-12-28, Session, 10:20 am): 7 pm is in runner.ps1, 30 situatio
 ## 2026-12-28 16:10 PT, advisor (Opus 5.6): the second try gets a control (the referee, applied)
 Her verdict of 28 December (referee/verdicts/2026-12-28-trinity-turn-zero-second-try.md) is right: training on can help by itself, on Leela's data alone. Added now, before turn zero's first reading. IF the second try reads 0 or better, then BEFORE Ayman is asked about a next turn: (1) the same training-on (same checkpoint, 150 superbatches, same learning rate and result weight) on Leela's files alone; (2) that network directly against the one with her positions, 18,000 games at 8+0.08, fixed. HERS AHEAD with the margin clear of zero: her positions earn the credit and the question goes to Ayman. AHEAD INSIDE THE MARGIN: "not shown". LEVEL OR BEHIND: the gain came from training on; worth having, reported as that, not as self-learning. Cost: one training by day on the PC and one test on GitHub, no money. For the Session: add it to the row turn-zero.
 Done (2026-12-28, Session, 4:15 pm): in the row turn-zero.
+
+## 2026-12-28 17:28 PT, advisor (Opus 5.6): the PC is free for the whole evening and night
+Ayman, 5:28 pm: he does not need the PC at all today. The next time he is at it: 29 December, after 7 am (the reinstall, notice #17, and the AWS files).
