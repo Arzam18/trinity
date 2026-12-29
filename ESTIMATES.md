@@ -2924,6 +2924,11 @@ network, and the second week merged nothing):
    C:\Trinity\sprt\coder2\data (about 58 GB)? Without the room
    the training on her games cannot run on Wednesday (row turn-zero).
    The training lines stay held back until this is answered.
+   ANSWERED (Ayman, 29 December, in the Session's chat: "Deleted both
+   files"). By the same arithmetic about 237 GB are free now and about
+   104 during the training; not read yet, since the PC rests until
+   7 pm. The trial job on Wednesday checks the room itself and stops if
+   it is short. Its lines are let go on Wednesday afternoon.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
