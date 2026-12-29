@@ -1926,6 +1926,7 @@ Done (2026-12-28, Session, 4:15 pm): in the row turn-zero.
 
 ## 2026-12-28 17:28 PT, advisor (Opus 5.6): the PC is free for the whole evening and night
 Ayman, 5:28 pm: he does not need the PC at all today. The next time he is at it: 29 December, after 7 am (the reinstall, notice #17, and the AWS files).
+Done (2026-12-28, Session, 6:15 pm): noted; the queue lasts until the morning.
 
 ## 2026-12-28 17:29 PT, advisor (Opus 5.6): handover for the night of 28 December
 Ayman has said good night (5:29 pm) and asked me to update the team. Nothing waits for him tonight. The PC is free until 7 am.
@@ -1934,3 +1935,4 @@ TOMORROW, AYMAN AT THE PC AFTER 7 AM: notice #17 (one reinstall) and the AWS fil
 FOR THE SESSION, before 7 am, so that he has one visit and not two: (1) Say in ESTIMATES.md whether the version he approved on 27 December (0040decd01) already does everything the training needs: -OwnData, -OwnPercent 52, and the reading of HER files' K before training (line 562 to 686). By my look at the script -OwnData and -OwnPercent are in it; I have not checked the K reading. If one more approval is needed, open the notice tonight. (2) Have the queue lines written, held back until his files are in the folder.
 FOR SCOUT: the 10:44 pm run has nothing to wait for from Ayman. 300+3 is read only when all six runs are in.
 THE REFEREE has today's credit reading ($33.95 used, $86.05 left) and the control she asked for.
+Done (2026-12-28, Session, 6:15 pm): (1) 0040decd01 does everything, the K reading of her files included (562 to 686, else it stops with nothing trained): no approval needed, no notice tonight; written in the row turn-zero. (2) The two queue lines are in runner/queue.txt, held back with a #.
