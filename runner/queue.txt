@@ -328,8 +328,6 @@
 2026-12-27-09 | pc | tools/net/kb16.ps1 | -MakeRoom -Superbatches 1
 2026-12-28-01 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -SameOpenings | with-next
 2026-12-28-02 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -SameOpenings
-2026-12-28-03 | pc | scripts/calibrate.ps1 | -Ref base-1223 -SameOpenings | with-next
-2026-12-28-04 | pc | scripts/calibrate.ps1 | -Ref contempt -SameOpenings
 2026-12-28-11 | pc | scripts/speedcheck.ps1 | -Ref net-wide-bundle -Copies 14
 2026-12-28-12 | pc | scripts/speedcheck.ps1 | -Ref wideclip-fast -Copies 14
 #2026-12-28-13 | pc | scripts/speedcheck.ps1 | -Ref wideclip-fast
