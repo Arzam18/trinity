@@ -43,6 +43,7 @@ def main(folder):
     for tc, (n, B, C, w, fa, games) in T.items():
         r[tc] = (elo(s(C)) - elo(s(B)), 1 / math.sqrt(w))
         print("%s: 1.0.0 W%d L%d D%d; 1.2.0 W%d L%d D%d; gap %+.1f +/- %.1f; faults %d in %d games%s" % (tc, *B, *C, *r[tc], fa, games, "" if fa * 1000 < games else " (1 in 1,000 or more: NOT READ)"))
+    if any(T[tc][4] * 1000 >= T[tc][5] for tc in T): sys.exit("too many faults: find the cause first.")
     d, dm, yes = kind(*r["300+3"], *r["40/300"])
     print("kind of clock: 300+3 minus 40/300 %+.0f +/- %.0f: %s" % (d, dm, "A CAUSE; rule B reads 'cannot tell'" if yes else "not shown (never 'cleared'); rule B's reading (read-300.py) becomes final"))
     print("beside it, not used: the PC's own 40/300 gap +54 +/- 16")
