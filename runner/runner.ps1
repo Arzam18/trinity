@@ -20,6 +20,7 @@ param(
     [string]$MorningBack = "07:30",     # no new job between the deadline and this time
     [string]$EveningStart = "19:00",    # long jobs start only from here to the deadline (Ayman, 28 December 2026: 7 pm; 9 pm before)
     [string]$NightStart = "21:00",      # from here the PC sleeps by the night's rules (Test-SleepNow); before it by the day's
+    [int]$RestMinutes = 30,             # after a job longer than $LongJobMinutes the PC rests (sleeps) this long (Ayman, 28 December 2026)
     [int]$LongJobMinutes = 90,          # "long": expected longer than this and not resumable
     [switch]$Once                       # one cycle, then exit (for testing)
 )
@@ -320,17 +321,22 @@ function Test-Away {
 # unknown), only between 11 pm and 7 am.
 function Test-PcFree {
     $idle = Get-IdleMinutes
-    # Just after the PC woke by a timer the beacon has not written yet:
-    # hold the PC awake and give it up to 90 seconds, or a job due now
-    # would wait while Windows puts the PC back to sleep.
-    if ($null -eq $idle -and $script:WokeAt -and ((Get-Date) - $script:WokeAt).TotalMinutes -lt 3) {
-        Set-Awake $true
-        for ($i = 0; $i -lt 18 -and $null -eq $idle; $i++) { Start-Sleep -Seconds 5; $idle = Get-IdleMinutes }
-    }
     if ($null -ne $idle) { return ($idle -ge 30 -or ($idle -ge 5 -and (Test-Away))) }
     Write-Note "Idle time unknown (the idle beacon has not written for 3 minutes); real jobs wait for 11 pm."
     $h = (Get-Date).Hour
     return ($h -ge 23 -or $h -lt 7)
+}
+
+# Just after the PC woke by a timer the beacon has not written yet: hold
+# the PC awake and give it up to 90 seconds, or a job due now would wait
+# while Windows puts the PC back to sleep. Done before anything is chosen
+# (28 December 2026): Trinity Away is unknown without the beacon, and a long
+# job by day would be passed over after its rest.
+function Wait-Beacon {
+    if (-not $script:WokeAt -or ((Get-Date) - $script:WokeAt).TotalMinutes -ge 3) { return }
+    if ($null -ne (Get-IdleMinutes)) { return }
+    Set-Awake $true
+    for ($i = 0; $i -lt 18 -and $null -eq (Get-IdleMinutes); $i++) { Start-Sleep -Seconds 5 }
 }
 
 # Check out exactly the approved commit. Returns $false (and says why) if
@@ -399,6 +405,8 @@ function Invoke-Job($Job, $Hours, [string]$Commit) {
     $status = if ($reason) { $reason } elseif ($p.ExitCode -eq 0) { "DONE" } elseif ($p.ExitCode -eq 3 -and (Test-ResumableTraining $Job)) { "PAUSED (part done before the deadline; continues later)" } else { "FAILED (exit code $($p.ExitCode))" }
     Set-JobStatus $Job.Id $status
     $script:JobSinceSleep = $true
+    # The rest after a long job; not when Ayman is back at the PC.
+    if ($minutes -gt $LongJobMinutes -and $reason -notlike "*keyboard or mouse used*") { $script:RestUntil = (Get-Date).AddMinutes($RestMinutes) }
     Write-Log "$status $($Job.Id) after $minutes min"
     $tail = @()
     foreach ($f in @($out, $err)) { if (Test-Path -LiteralPath $f) { $tail += @(Get-Content -LiteralPath $f -Tail 80) } }
@@ -409,6 +417,8 @@ function Invoke-Cycle {
     $script:NothingFits = $false
     $script:NextStart = $null
     $script:EveningHold = $null
+    $script:RestFor = ""
+    Wait-Beacon
     if (Test-Path -LiteralPath (Join-Path $RunnerDir "STOP")) { Set-NextAlarm $null; Write-Note "Stopped by the STOP switch; starting nothing new."; return $false }
     if (Test-RestartPending) { Write-Note "Waiting: Windows wants to restart; restart the machine when convenient."; return $false }
     if ((Get-FreeGB) -lt $MinFreeStartGB) { Write-Note "Waiting: under $MinFreeStartGB GB free on the disk."; return $false }
@@ -446,7 +456,7 @@ function Invoke-Cycle {
             $partner = @($pending | Where-Object { $_.Id -eq $job.PartnerId })[0]
             if ($partner) {
                 $partnerHours = if ($approval.Limits.ContainsKey($partner.Script)) { [double]$approval.Limits[$partner.Script] } else { 8 }
-                if (-not (Test-PairFitsBackBy $job $hours $partner $partnerHours)) { $heldBack[$partner.Id] = $true; continue }
+                if (-not (Test-PairFitsBackBy $job $hours $partner $partnerHours) -or -not (Test-PairFitsNight $job $hours $partner $partnerHours)) { $heldBack[$partner.Id] = $true; continue }
             }
         }
         if ($job.Script -eq "runner/jobs/hello.ps1" -or (Test-JobFits $job $hours)) { $next = $job; break }
@@ -483,6 +493,14 @@ function Invoke-Cycle {
     }
     if ($next.Script -ne "runner/jobs/hello.ps1" -and -not (Test-PcFree)) {
         Write-Note "Waiting: $($next.Id) starts after 30 minutes without keyboard or mouse use (5 after 'Trinity Away')."
+        return $false
+    }
+    # The rest after a long job (also between the halves of a pair): the
+    # job is known, the PC sleeps first (Test-SleepNow) and wakes for it.
+    if ((Get-RestLeft) -gt 0 -and $next.Script -ne "runner/jobs/hello.ps1") {
+        $script:RestFor = $next.Id
+        $script:NextStart = $script:RestUntil
+        Write-Note "Resting until $($script:RestUntil.ToString('HH:mm')) after a long job; then $($next.Id)."
         return $false
     }
     $script:LastNote = ""
@@ -623,8 +641,32 @@ function Test-PairFitsBackBy($Job, [double]$LimitHours, $Partner, [double]$Partn
     $back = Get-AwayBackBy
     $now = Get-Date
     if ($null -eq $back -or $back -le $now -or $back -ge (Get-MorningDeadline $now)) { return $true }
-    $needed = (Get-ExpectedMinutes $Job $LimitHours) + (Get-ExpectedMinutes $Partner $PartnerLimitHours)
+    $first = Get-ExpectedMinutes $Job $LimitHours
+    $needed = (Get-RestLeft) + $first + $(if ($first -gt $LongJobMinutes) { $RestMinutes } else { 0 }) + (Get-ExpectedMinutes $Partner $PartnerLimitHours)
     return ($needed -le ($back - $now).TotalMinutes)
+}
+
+# The same against the morning deadline (28 December 2026, with the rest
+# between the halves; the referee's point): a first half whose partner could
+# not follow it the same night is half a pair for nothing. Judged by the
+# runs' own lengths without the 10% and 5 minutes each that a single job's
+# estimate carries, or a pair of nine hours would be refused from 8 pm on.
+# A kind of job with no history (its estimate is the time limit) is not
+# held back by this.
+function Test-PairFitsNight($Job, [double]$LimitHours, $Partner, [double]$PartnerLimitHours) {
+    $a = Get-ExpectedMinutes $Job $LimitHours
+    $b = Get-ExpectedMinutes $Partner $PartnerLimitHours
+    if ($a -ge $LimitHours * 60 -or $b -ge $PartnerLimitHours * 60) { return $true }
+    $now = Get-Date
+    $needed = (Get-RestLeft) + ($a - 5) / 1.1 + $(if ($a -gt $LongJobMinutes) { $RestMinutes } else { 0 }) + ($b - 5) / 1.1
+    return ($needed -le ((Get-MorningDeadline $now) - $now).TotalMinutes)
+}
+
+# Minutes left of the rest after a long job (Ayman, 28 December 2026: "I
+# want pc to sleep between tasks"); 0 when there is none.
+function Get-RestLeft {
+    if ($null -eq $script:RestUntil) { return 0 }
+    return [Math]::Max(0, ($script:RestUntil - (Get-Date)).TotalMinutes)
 }
 
 # Between the deadline and $MorningBack: the PC is Ayman's; nothing starts.
@@ -646,6 +688,8 @@ function Test-JobFits($Job, [double]$LimitHours, $At = $null) {
     $now = if ($null -ne $At) { [DateTime]$At } else { Get-Date }
     $left = ((Get-JobDeadline $At) - $now).TotalMinutes
     $leftResumable = ((Get-ResumableDeadline $At) - $now).TotalMinutes
+    # A job that has to wait for the end of the rest has that much less time.
+    if ($null -eq $At) { $rest = Get-RestLeft; $left -= $rest; $leftResumable -= $rest }
     if ($Job.Args -contains "-Tune") { return ($leftResumable - 20 -ge 30) }
     if (Test-ResumableTraining $Job) { return ($leftResumable - 25 -ge 60) }
     $expected = Get-ExpectedMinutes $Job $LimitHours
@@ -836,6 +880,8 @@ $script:NothingFits = $false
 $script:NextStart = $null
 $script:EveningHold = $null   # set in every cycle (Get-EveningHold)
 $script:WokeAt = $null
+$script:RestUntil = $null     # end of the rest after a long job
+$script:RestFor = ""          # the job that starts after it
 $script:StartedAt = Get-Date   # the runner starts when Windows starts
 function Initialize-Sleeper {
     if ("TrinityRunner.Sleeper" -as [type]) { return }
@@ -901,10 +947,11 @@ function Get-StayAwakeReason {
     return ""
 }
 function Test-SleepNow {
-    if (-not $script:NothingFits) { return $false }
+    if (-not $script:NothingFits -and -not $script:RestFor) { return $false }
     if (Test-Path -LiteralPath (Join-Path $RunnerDir "STOP")) { return $false }
     if ((Test-RestartPending) -or (Test-Busy)) { return $false }
     # Not for a few minutes: a job that can start within 10 minutes is waited for awake.
+    # (The same for the last 10 minutes of a rest.)
     if ($script:NextStart -and ($script:NextStart - (Get-Date)).TotalMinutes -lt 10) { return $false }
     $idle = Get-IdleMinutes
     if ($null -eq $idle) {
@@ -930,7 +977,7 @@ function Test-SleepNow {
 function Invoke-Sleep {
     $night = Test-Night
     $entered = Get-Date
-    $what = if ($night) { "the night's work is done; no queued job fits before $MorningDeadline" } else { "nothing queued can start now" }
+    $what = if ($script:RestFor) { "resting after a long job; $($script:RestFor) starts after it" } elseif ($night) { "the night's work is done; no queued job fits before $MorningDeadline" } else { "nothing queued can start now" }
     $wake = ""
     try {
         Initialize-Sleeper
@@ -954,8 +1001,16 @@ function Invoke-Sleep {
             Write-Log "Not sleeping: the PC slept and woke in the meantime (since $($entered.ToString('HH:mm')))"
             return
         }
+        $asleep = Get-Date
         $problem = [TrinityRunner.Sleeper]::Sleep()
-        if ($problem) { Write-Log "SLEEP failed: $problem (the PC stays awake)"; Publish-Log "SLEEP failed: $problem" }
+        if ($problem) { Write-Log "SLEEP failed: $problem (the PC stays awake)"; Publish-Log "SLEEP failed: $problem"; return }
+        # Windows comes back here after the PC has woken: look at the queue at
+        # once, before it dozes off again (it does so about 2 minutes after a
+        # timer woke it).
+        if (((Get-Date) - $asleep).TotalMinutes -gt 2) {
+            $script:WokeAt = Get-Date
+            Write-Log "The PC woke from sleep (asleep since about $($asleep.ToString('HH:mm')))"
+        }
     } catch { Write-Log "SLEEP failed: $($_.Exception.Message)" }
 }
 
@@ -1009,11 +1064,15 @@ while ($true) {
     $ran = $false
     try { $ran = Invoke-Cycle } catch { Write-Log "Cycle error: $($_.Exception.Message)" }
     if (-not $ran) { Set-Awake $false }   # nothing running: Windows may let the PC sleep
+    $before = Get-Date
     if (-not $ran -and (Test-SleepNow)) { Invoke-Sleep }
     if ($Once) { break }
+    if ($script:WokeAt -and $script:WokeAt -gt $before) { continue }
     # Wait by the wall clock in short steps, so a check follows soon after
     # the PC wakes (Windows puts it back to sleep a few minutes after a timer wake).
     $due = (Get-Date).AddSeconds($(if ($ran) { 30 } else { $PollSeconds }))
+    # A rest spent awake (another program needs the PC) ends on time.
+    if (-not $ran -and $script:RestFor -and $script:RestUntil -lt $due) { $due = $script:RestUntil.AddSeconds(5) }
     $tick = Get-Date
     while ((Get-Date) -lt $due) {
         Start-Sleep -Seconds 15

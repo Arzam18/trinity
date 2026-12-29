@@ -333,9 +333,7 @@
 2026-12-28-11 | pc | scripts/speedcheck.ps1 | -Ref net-wide-bundle -Copies 14
 2026-12-28-12 | pc | scripts/speedcheck.ps1 | -Ref wideclip-fast -Copies 14
 2026-12-28-13 | pc | scripts/speedcheck.ps1 | -Ref wideclip-fast
-2026-12-28-21 | pc | scripts/calibrate.ps1 | -Ref release-1.0.0 -TC 40/300 -Rounds 16 -Hash 256 -SameOpenings
-2026-12-28-22 | pc | scripts/calibrate.ps1 | -Ref release-1.0.0 -SameOpenings
-2026-12-28-23 | pc | tools/net/kb16.ps1 | -DryRun -Resume -From wdl25-900 -KingBuckets 8 -Wdl 0.25 -Seed 20261019 -Tag probe900
+#2026-12-28-23 | pc | tools/net/kb16.ps1 | -DryRun -Resume -From wdl25-900 -KingBuckets 8 -Wdl 0.25 -Seed 20261019 -Tag probe900
 # Training on her own games (row turn-zero), HELD BACK until turn0-big-1 to -4 lie in C:\Trinity\sprt\coder2\data. The Session takes the # away.
 # The first line blends the files, reads her files' K (inside 562 to 686: go on; outside the script stops) and trains one trial step; the second is the training.
 #2026-12-29-01 | pc | tools/net/kb16.ps1 | -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Wdl 0.25 -Tag turn0 -OwnData -OwnPercent 52 -DryRun

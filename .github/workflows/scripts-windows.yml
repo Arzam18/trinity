@@ -18,7 +18,7 @@ on:
       - "scripts/**"
       - "tools/**"
       - "runner/**"
-      - "measure/runner_clock_test.ps1"
+      - "measure/runner_*_test.ps1"
       - ".github/workflows/scripts-windows.yml"
 
 permissions:
@@ -52,6 +52,8 @@ jobs:
         run: |
           & powershell -NoProfile -ExecutionPolicy Bypass -File measure\runner_clock_test.ps1
           if ($LASTEXITCODE -ne 0) { Write-Host "::error::the runner's clock rules"; exit 1 }
+          & powershell -NoProfile -ExecutionPolicy Bypass -File measure\runner_night_test.ps1
+          if ($LASTEXITCODE -ne 0) { Write-Host "::error::the runner's nights"; exit 1 }
       # The wake timer for real: set, moved and taken back. Nothing sleeps.
       - name: The runner's wake timer
         shell: powershell

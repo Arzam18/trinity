@@ -8,11 +8,12 @@ $file = Join-Path (Join-Path (Join-Path $PSScriptRoot "..") "runner") "runner.ps
 $errors = $null
 $ast = [Management.Automation.Language.Parser]::ParseFile((Resolve-Path $file), [ref]$null, [ref]$errors)
 if ($errors.Count) { throw "runner.ps1 does not parse" }
-foreach ($p in $ast.ParamBlock.Parameters) { if ($p.DefaultValue -and $p.Name.VariablePath.UserPath -match "Evening|Morning|Night|LongJob") { Set-Variable $p.Name.VariablePath.UserPath (Invoke-Expression $p.DefaultValue.Extent.Text) } }
+foreach ($p in $ast.ParamBlock.Parameters) { if ($p.DefaultValue -and $p.Name.VariablePath.UserPath -match "Evening|Morning|Night|LongJob|RestMinutes") { Set-Variable $p.Name.VariablePath.UserPath (Invoke-Expression $p.DefaultValue.Extent.Text) } }
 foreach ($f in $ast.FindAll({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] }, $false)) {
     if ($f.Name -match "^(Test-|Get-)" -and $f.Name -notmatch "Get-(IdleMinutes|AwayBackBy|ExpectedMinutes|Fingerprint|Approval|Queue|JobStatus|StayAwake)|Test-(Away|RestartPending|Busy|Cargo|PcFree)$") { . ([scriptblock]::Create($f.Extent.Text)) }
 }
 $script:Now = Get-Date
+$script:RestUntil = $null; $script:RestFor = ""
 function Get-Date { return $script:Now }
 function Get-IdleMinutes { return $script:Idle }
 function Test-Away { return $script:Away }
@@ -30,6 +31,7 @@ $bad = 0; $n = 0
 function At([string]$Clock, $IdleNow = 40, $AwayNow = $false, $BackAt = $null, [string]$Playing = "") {
     $script:Now = [DateTime]::ParseExact("2026-12-28 $Clock", "yyyy-MM-dd HH:mm", $null); $script:Idle = $IdleNow; $script:Away = $AwayNow; $script:Video = $Playing
     $script:Back = if ($BackAt) { [DateTime]::ParseExact("2026-12-28 $BackAt", "yyyy-MM-dd HH:mm", $null) } else { $null }
+    $script:RestUntil = $null; $script:RestFor = ""
     $script:EveningHold = $null; $script:WokeAt = $null; $script:StartedAt = $script:Now.AddDays(-1)
 }
 function Check([string]$What, $Got, $Want) {
@@ -81,5 +83,28 @@ At "20:00" 45; Check "8 pm, unused, nothing playing: sleep?" (Test-SleepNow) Tru
 At "20:00" $null; Check "8 pm, idle time unknown: sleep?" (Test-SleepNow) False
 At "21:30" 45 $false $null "a film"; Check "9:30 pm as before (a film does not count)" (Test-SleepNow) True
 At "03:00" $null; Check "3 am, nobody signed in: sleep?" (Test-SleepNow) True
+# 5. The rest after a long job (Ayman, 28 December 2026).
+function Rest([string]$Clock) { $script:RestUntil = [DateTime]::ParseExact("2026-12-28 $Clock", "yyyy-MM-dd HH:mm", $null) }
+$script:NothingFits = $false; $script:NextStart = $null
+At "23:35"; Check "no long job before: rest left" (Get-RestLeft) 0
+At "23:35"; Rest "23:58"; Check "first half ended 11:28 pm, looked at 11:35: minutes of rest left" (Get-RestLeft) 23
+At "01:30"; Rest "01:45"; Check "second half (309) with 15 minutes of rest left: 6:54, fits" (Test-JobFits $pair[1] 9) True
+At "01:30"; Rest "01:50"; Check "with 20 minutes of rest left: 6:59, does not fit" (Test-JobFits $pair[1] 9) False
+At "23:35"; Rest "23:58"; $script:RestFor = "pair-b"; $script:NextStart = $script:RestUntil; Check "rest at 11:35 pm, unused: sleep?" (Test-SleepNow) True
+At "14:50" 300 $true; Rest "15:15"; $script:RestFor = "pair-b"; $script:NextStart = $script:RestUntil; Check "rest by day, unused, nothing else running: sleep?" (Test-SleepNow) True
+At "14:50" 300 $true $null "a download"; Rest "15:15"; $script:RestFor = "pair-b"; $script:NextStart = $script:RestUntil; Check "rest by day beside a download: sleep?" (Test-SleepNow) False
+At "14:50" 5; Rest "15:15"; $script:RestFor = "pair-b"; $script:NextStart = $script:RestUntil; Check "rest, but the PC was used 5 minutes ago: sleep?" (Test-SleepNow) False
+At "23:50"; Rest "23:55"; $script:RestFor = "pair-b"; $script:NextStart = $script:RestUntil; Check "5 minutes of rest left: sleep?" (Test-SleepNow) False
+At "14:50" 300 $true; Rest "15:15"; Check "second half by day after its rest, Trinity Away still in force" (Test-JobFits $pair[1] 9) True
+At "14:50" 300 $true "20:30"; Rest "15:15"; Check "the same, back by 8:30 pm (25 + 309 minutes: 8:24)" (Test-JobFits $pair[1] 9) True
+At "14:50" 300 $true "20:15"; Rest "15:15"; Check "the same, back by 8:15 pm" (Test-JobFits $pair[1] 9) False
+# A pair of 256 and 276 minutes (their estimates 287 and 309), with its rest: 562.
+$real = @((J "a" 287), (J "b" 309))
+At "19:00"; Check "the pair at 7 pm fits the night with its rest" (Test-PairFitsNight $real[0] 9 $real[1] 9) True
+At "21:25"; Check "at 9:25 pm (would end 6:47)" (Test-PairFitsNight $real[0] 9 $real[1] 9) True
+At "21:40"; Check "at 9:40 pm (would end 7:02): not started" (Test-PairFitsNight $real[0] 9 $real[1] 9) False
+At "23:00"; Check "a pair without history is not held back" (Test-PairFitsNight (J "a" 540) 9 (J "b" 540) 9) True
+At "10:00" 10 $true "20:30"; Check "back by 8:30 pm: 287 + 30 + 309 = 626 minutes from 10 am" (Test-PairFitsBackBy $real[0] 9 $real[1] 9) True
+At "10:10" 10 $true "20:30"; Check "from 10:10 am" (Test-PairFitsBackBy $real[0] 9 $real[1] 9) False
 Write-Host "$n situations, $bad wrong"
 if ($bad) { exit 1 }
