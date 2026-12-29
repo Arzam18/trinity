@@ -17,9 +17,17 @@ work shows real potential. The credit is $120, valid to 25 December 2027.
 | Trial, 4 cores | 25 Dec, 12:30 pm | done, passed | 2,102,937 (a check, not for training) | $0.10, paid by the credit |
 | Start 1, 96 cores | 27 Dec, 10:08 am | refused: we offered $1.70 an hour, AWS wanted at least $1.8054 | none | none |
 | Start 2 | 27 Dec, 10:19 am | stopped itself at 11:58 am, too slow | 40,005,167, kept | about $3 (estimate) |
-| Start 3 | 27 Dec, 12:38 pm | running; ends about 7 pm on 28 Dec | about 740 million expected | about $55 expected, $62.33 at most |
+| Start 3 | 27 Dec, 12:38 pm | DONE, 28 Dec, 7:11 pm ("END: DONE", report.txt) | 760,094,381, kept | about $55 expected, $62.33 at most; final sum still to be read |
 
-In all about 780 million positions.
+In all **800,099,548** positions for training (760,094,381 + 40,005,167), 24.9
+million an hour in start 3, 259,701 for each core. Four files, 25.6 GB:
+
+| File | Bytes | Fingerprint (first 16) |
+|---|---|---|
+| turn0-big-1.data | 1,280,165,344 | 93f096b32cdd8cd5 |
+| turn0-big-2.data | 9,601,169,536 | cdeb218dae21fbf5 |
+| turn0-big-3.data | 9,601,202,720 | fee28f2b72bf7e7a |
+| turn0-big-4.data | 5,120,647,936 | 91aead27c9005e3d |
 
 ## Why the limit rose from $45 to $63
 
