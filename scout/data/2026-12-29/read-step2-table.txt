@@ -1,0 +1,65 @@
+WHAT LINE 2 CAN SAY (4,000 plays on paper; theirs keep 0.62, no fault of the method, her gap 107 fast and 49 slow)
+their excess at 40/300 expected from the clock alone: +8 +/- 12
+true CCRL gap of 1.2.0 | CCRL games of 1.2.0 | margin of line 2 | 'it is Trinity' | first line met | rule E 'fades faster'
+   +36 | 105 | 49 |  4% |  3% | 78%
+   +36 | 200 | 39 |  4% |  2% | 77%
+   +36 | 300 | 35 |  5% |  2% | 78%
+   +36 | 500 | 31 |  5% |  2% | 76%
+   +15 | 105 | 49 | 19% |  2% | 77%
+   +15 | 200 | 39 | 24% |  3% | 77%
+   +15 | 300 | 35 | 30% |  3% | 77%
+   +15 | 500 | 31 | 36% |  2% | 78%
+    -5 | 105 | 49 | 45% |  2% | 77%
+    -5 | 200 | 39 | 62% |  2% | 77%
+    -5 | 300 | 35 | 72% |  2% | 77%
+    -5 | 500 | 31 | 80% |  2% | 78%
+   -25 | 105 | 49 | 73% |  2% | 77%
+   -25 | 200 | 39 | 90% |  2% | 77%
+   -25 | 300 | 35 | 94% |  2% | 76%
+   -25 | 500 | 31 | 97% |  2% | 76%
+
+THE READER ON TWELVE MADE-UP SETS (no real game; made before any game of step 2)
+== clock only
+      with the clock taken off (rule C) -3 +/- 17. READING: line NOT met: a fault of our measuring is not shown (never 'cleared')
+   2. TRINITY OR THE MEASURING: her excess less theirs +48 +/- 49 (CCRL -5 +/- 46). READING: not shown that it is Trinity
+   3. RULE E: share left at 40/300, theirs 0.64 +/- 0.07, hers 0.48 +/- 0.10, difference +0.16 +/- 0.13. READING: her gains fade faster than theirs
+== theirs agree exactly, she 54 above
+      with the clock taken off (rule C) -2 +/- 14. READING: line NOT met: a fault of our measuring is not shown (never 'cleared')
+   2. TRINITY OR THE MEASURING: her excess less theirs +57 +/- 49 (CCRL -5 +/- 46). READING: IT IS TRINITY, not the measuring
+   3. RULE E: share left at 40/300, theirs 0.90 +/- 0.12, hers 0.48 +/- 0.10, difference +0.42 +/- 0.16. READING: her gains fade faster than theirs
+== theirs 19 above
+      with the clock taken off (rule C) +8 +/- 17. READING: line NOT met: a fault of our measuring is not shown (never 'cleared')
+   2. TRINITY OR THE MEASURING: her excess less theirs +37 +/- 49 (CCRL -5 +/- 46). READING: not shown that it is Trinity
+   3. RULE E: share left at 40/300, theirs 0.68 +/- 0.07, hers 0.48 +/- 0.10, difference +0.19 +/- 0.12. READING: her gains fade faster than theirs
+== theirs 21 above
+      with the clock taken off (rule C) +9 +/- 17. READING: the clock is enough; a fault of the method is not shown
+   2. TRINITY OR THE MEASURING: her excess less theirs +36 +/- 49 (CCRL -5 +/- 46). READING: not asked (the first line is met)
+   3. RULE E: share left at 40/300, theirs 0.67 +/- 0.07, hers 0.48 +/- 0.10, difference +0.19 +/- 0.12. READING: her gains fade faster than theirs (WARNING: the first line is met, so this blames Trinity too easily)
+== fault of 45, small fade
+      with the clock taken off (rule C) +43 +/- 14. READING: OUR MEASURING IS AT FAULT, beyond the clock
+   2. TRINITY OR THE MEASURING: her excess less theirs +11 +/- 49 (CCRL -5 +/- 46). READING: not asked (the first line is met)
+   3. RULE E: share left at 40/300, theirs 0.93 +/- 0.08, hers 0.48 +/- 0.10, difference +0.45 +/- 0.13. READING: her gains fade faster than theirs (WARNING: the first line is met, so this blames Trinity too easily)
+== theirs 28, very fast fade
+      with the clock taken off (rule C) +6 +/- 21. READING: line met, but the corrected margin is above 20: CANNOT TELL clock from method
+   2. TRINITY OR THE MEASURING: her excess less theirs +29 +/- 49 (CCRL -5 +/- 46). READING: not asked (the first line is met)
+   3. RULE E: share left at 40/300, theirs 0.53 +/- 0.05, hers 0.48 +/- 0.10, difference +0.05 +/- 0.11. READING: not shown that she fades faster
+== kind of clock a cause
+      with the clock taken off (rule C) +43 +/- 14. READING: line met, but the kind of clock is a cause: CANNOT TELL clock from method
+   2. TRINITY OR THE MEASURING: her excess less theirs -20 +/- 49 (CCRL -5 +/- 46). READING: not asked (the first line is met)
+   3. RULE E: share left at 40/300, theirs 0.93 +/- 0.08, hers 0.19 +/- 0.10, difference +0.74 +/- 0.13. READING: her gains fade faster than theirs (WARNING: the first line is met, so this blames Trinity too easily)
+== kind a cause, line not met
+      with the clock taken off (rule C) -8 +/- 17. READING: line NOT met: a fault of our measuring is not shown (never 'cleared')
+   2. TRINITY OR THE MEASURING: her excess less theirs +77 +/- 49 (CCRL -5 +/- 46). READING: CANNOT TELL (the kind of clock is a cause, and CCRL mixes both kinds)
+   3. RULE E: share left at 40/300, theirs 0.61 +/- 0.07, hers 0.72 +/- 0.11, difference -0.11 +/- 0.13. READING: not shown that she fades faster
+== faults
+   40/300: 9 faults in 4860 games, 1 in 1,000 or more: NOT READ, find the cause first.
+== one run missing
+   not read: rofChade 40/300: 2 of 3 runs, 540 games a version; Alexandria 40/300: 2 of 3 runs, 540 games a version; RubiChess 40/300: 2 of 3 runs, 540 games a version
+== more CCRL games
+      with the clock taken off (rule C) -3 +/- 17. READING: line NOT met: a fault of our measuring is not shown (never 'cleared')
+   2. TRINITY OR THE MEASURING: her excess less theirs +48 +/- 35 (CCRL -5 +/- 31). READING: IT IS TRINITY, not the measuring
+   3. RULE E: share left at 40/300, theirs 0.64 +/- 0.07, hers 0.48 +/- 0.10, difference +0.16 +/- 0.13. READING: her gains fade faster than theirs
+== CCRL agrees with us
+      with the clock taken off (rule C) -3 +/- 17. READING: line NOT met: a fault of our measuring is not shown (never 'cleared')
+   2. TRINITY OR THE MEASURING: her excess less theirs +7 +/- 35 (CCRL +36 +/- 31). READING: not shown that it is Trinity
+   3. RULE E: share left at 40/300, theirs 0.64 +/- 0.07, hers 0.48 +/- 0.10, difference +0.16 +/- 0.13. READING: her gains fade faster than theirs
