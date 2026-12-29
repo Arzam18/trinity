@@ -2871,8 +2871,12 @@ network, and the second week merged nothing):
    line about 30 minutes after the first half's DONE).
    8:15 pm (the 8:11 pm run). GITHUB'S WINDOWS CHECK OF THE RUNNER IS
    GOOD (run 52439331429, through the PC's own kind of PowerShell: 53
-   situations, 0 wrong; seven nights and days, 0 wrong; the wake timer
-   set, moved and taken back). THE REINSTALL OF NOTICE #17 MAY GO AHEAD
+   situations, 0 wrong; seven nights and days, 0 wrong). The wake
+   timer's calls run there without a fault, but that machine is a
+   virtual one and answers "this PC cannot be woken by a timer", so it
+   shows NO wake-up (this also corrects the 11:15 am line above, "the
+   real wake timer set"). On Ayman's PC the same call has always been
+   accepted ("wake timer set for 07:30", 27 December). THE REINSTALL OF NOTICE #17 MAY GO AHEAD
    tomorrow after 7 am with all three changes.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
