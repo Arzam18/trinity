@@ -1,0 +1,9 @@
+margin of the difference if each clock has +/- 11.5: 16
+  true difference  0: called a cause  2%
+  true difference  5: called a cause  4%
+  true difference 10: called a cause 11%
+  true difference 15: called a cause 27%
+  true difference 20: called a cause 50%
+  true difference 25: called a cause 73%
+  true difference 30: called a cause 89%
+  true difference 40: called a cause 99%
