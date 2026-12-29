@@ -626,6 +626,12 @@ before any code (with the advisor's and Scout's additions):
    and the end by 6:55 am stay. (runner/runner.ps1; needs the runner
    reinstalled; until the log's RUNNER UP line shows it, 9 pm holds,
    and Trinity Away starts long jobs at once as before.)
+   (Reinstalled by Ayman on 29 December 2026: "07:55 RUNNER UP
+   (runner.ps1 of commit 473f01d)". Since then 7 pm holds, the wake
+   alarm is set on every check, so it also stands when he presses Sleep
+   himself, and the rest of rule 9 is in force; a pair is started only
+   if both halves and the rest fit before 6:55 am. The first real sleep
+   and wake between two halves is read from the log of that night.)
 18. (Session, 16 November, after wdl25-900 missed two nights for want of
    a free 9-hour slot; needs Ayman's yes, a reinstall and an approval)
    Resumable training: a kb16.ps1 job with -Resume is treated like
