@@ -2878,6 +2878,19 @@ network, and the second week merged nothing):
    real wake timer set"). On Ayman's PC the same call has always been
    accepted ("wake timer set for 07:30", 27 December). THE REINSTALL OF NOTICE #17 MAY GO AHEAD
    tomorrow after 7 am with all three changes.
+   10:15 pm (the 10:11 pm run). THE PC SLEEPS since 9:46 pm (Ayman,
+   9:19 pm: "Pc needs a break"): the advisor took contempt's look out
+   of the queue. Its first half alone (base-1223, 5,000 games, done
+   9:46 pm) gives no reading and is not used; the pair is played again
+   in one sitting. NOTHING IS QUEUED ON THE PC before 29 December, 7 pm;
+   then one pair a night until Ayman says otherwise. WHICH PAIR FIRST:
+   contempt's look, unless Ayman lets GitHub play it (notice #18), then
+   pair 3. Why the look first: it decides whether ten nights are played
+   at all, and it is the shorter one (about 6.5 hours with its rest),
+   which suits the new runner's first night. The training on her games
+   (about 8 hours of the graphics card) waits its turn. On GitHub:
+   300+3 waits for one machine of its sixth run; the one-byte network's
+   first 30+0.3 run has played its games and waits for the adding-up.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
@@ -6178,6 +6191,15 @@ tools: measurements/2026-12-08-endings/README.md.
 ## Decisions needed (dated; read by the phone summary)
 
 (Lines go here only when Ayman can answer yes or no; advisor, 4 November.)
+- 2026-12-28, 10:15 pm (Session; GitHub notice #18). Decision needed, by
+  29 December, 7 pm: may contempt's first look (5,000 games a side at
+  10+0.1; rule of 23 December: on the PC, in one sitting) be played on
+  GitHub's machines instead? Yes = one pool run of about 5 hours, 13,500
+  games a side, and the PC plays pair 3 of main alone tomorrow evening;
+  the line stays (below 0: the ten slow pairs are not played). No = the
+  PC plays the look tomorrow evening and pair 3 the day after. SESSION'S
+  ADVICE: yes: the PC now plays one pair a night, and this saves one.
+  No answer by 7 pm: the PC plays the look.
 - 2026-12-28, 11:15 am (Session; GitHub notice #17). Step at the PC,
   tomorrow, 29 December, any time after 7:00 am (not today: a pair is
   playing): ONE REINSTALL of the runner, for the 7 pm start and the
