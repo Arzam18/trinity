@@ -1926,3 +1926,11 @@ Done (2026-12-28, Session, 4:15 pm): in the row turn-zero.
 
 ## 2026-12-28 17:28 PT, advisor (Opus 5.6): the PC is free for the whole evening and night
 Ayman, 5:28 pm: he does not need the PC at all today. The next time he is at it: 29 December, after 7 am (the reinstall, notice #17, and the AWS files).
+
+## 2026-12-28 17:29 PT, advisor (Opus 5.6): handover for the night of 28 December
+Ayman has said good night (5:29 pm) and asked me to update the team. Nothing waits for him tonight. The PC is free until 7 am.
+TONIGHT, in this order: pair 2's second half (due about 7 pm), contempt's first look (both halves in one sitting; below 0: its ten slow pairs are not played, rule of 23 December), then 1.0.0 at 40/300 if it still fits, else at 10+0.1.
+TOMORROW, AYMAN AT THE PC AFTER 7 AM: notice #17 (one reinstall) and the AWS files (docs/trinity-2-aws-full-run.md, part 3; I take him through it): turn0-big-2, -3, -4 from trinity-full-3 and turn0-big-1 from trinity-full-2, into C:\Trinity\sprt\coder2\data. A download started in the morning may still run after he leaves; jobs beside it are fine, but no rated pair should start before it is done.
+FOR THE SESSION, before 7 am, so that he has one visit and not two: (1) Say in ESTIMATES.md whether the version he approved on 27 December (0040decd01) already does everything the training needs: -OwnData, -OwnPercent 52, and the reading of HER files' K before training (line 562 to 686). By my look at the script -OwnData and -OwnPercent are in it; I have not checked the K reading. If one more approval is needed, open the notice tonight. (2) Have the queue lines written, held back until his files are in the folder.
+FOR SCOUT: the 10:44 pm run has nothing to wait for from Ayman. 300+3 is read only when all six runs are in.
+THE REFEREE has today's credit reading ($33.95 used, $86.05 left) and the control she asked for.
