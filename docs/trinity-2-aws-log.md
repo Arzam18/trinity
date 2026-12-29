@@ -65,6 +65,8 @@ would fit only just or not at all.
 
 ## Still to check
 
-- 28 December: the Credits page, to see that the credit is paying. Amazon
-  updates it about once a day.
+- DONE, 28 December, 4:06 pm (Ayman's screenshot of the Credits page):
+  estimated used $33.95, remaining $86.05 of $120. The credit is paying for
+  the runs of 27 December. The page lags by up to a day, so this is not the
+  final sum; about $58 is expected for all runs together.
 - After the run: the machine is gone, and the final cost goes in the table.
