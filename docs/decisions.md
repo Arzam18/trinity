@@ -8,6 +8,13 @@ and ESTIMATES.md.
 
 ## 28 December 2026
 
+- **6:18 pm, the PC rests between jobs.** "I want pc to sleep between
+  tasks...pc is a machine that overworked breaks down". It is his machine and
+  his call. The rule: 30 minutes asleep after every job of more than 90
+  minutes (the advisor's figure), and no job queued only to fill time. Cost:
+  about half an hour a pair; if the wake alarm ever fails, the 11 pm and 6 am
+  alarms are left. Known from the log: from 10:15 am on 28 December the PC
+  was to work without a break until the next morning.
 - **10:07 am, long jobs start from 7 pm in place of 9 pm.** "i always T A
   before dinner not later than 6:30pm .. change 9pm to 7pm". Why it helps:
   a pair takes about 9 hours, so from 9 pm it ends at about 6 am with little

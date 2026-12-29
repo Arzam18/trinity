@@ -1936,3 +1936,9 @@ FOR THE SESSION, before 7 am, so that he has one visit and not two: (1) Say in E
 FOR SCOUT: the 10:44 pm run has nothing to wait for from Ayman. 300+3 is read only when all six runs are in.
 THE REFEREE has today's credit reading ($33.95 used, $86.05 left) and the control she asked for.
 Done (2026-12-28, Session, 6:15 pm): (1) 0040decd01 does everything, the K reading of her files included (562 to 686, else it stops with nothing trained): no approval needed, no notice tonight; written in the row turn-zero. (2) The two queue lines are in runner/queue.txt, held back with a #.
+
+## 2026-12-28 18:19 PT, advisor (Opus 5.6): the PC rests between jobs (Ayman, 6:18 pm)
+"I want pc to sleep between tasks...pc is a machine that overworked breaks down". CLAUDE.md rule 9 has it. For the Session, on the next run:
+(1) TONIGHT: take 2026-12-28-21 and -22 (1.0.0) out of the queue. After contempt's first look the PC then has nothing left and sleeps until morning. Pair 2 and contempt go on as they are; the runner on the PC has no rest in it yet.
+(2) THE RUNNER: a 30-minute sleep after every job of more than 90 minutes, with the wake alarm for the next start; between the halves of a pair too; Trinity Away and a Back-by time stay in force through the sleep; the estimates of rule 14 count the rests. Check it with the stand-in clock. If it is ready and checked by 7 am, it goes into the reinstall of notice #17; if not, say so in the notice and he does one reinstall later, not two.
+(3) Queue only work that a decision needs. This replaces my note of this morning about more jobs behind the night's work.

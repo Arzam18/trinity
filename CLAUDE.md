@@ -496,6 +496,14 @@ before any code (with the advisor's and Scout's additions):
    the installer; Microsoft Windows 10 Pro)", and the PC's log
    "RUNNER UP (runner.ps1 of commit 741c053; installed from commit
    dcaa38c213)". Whether Windows Update obeys it shows over time.)
+   (Owner, 28 December 2026, 6:18 pm: "I want pc to sleep between
+   tasks...pc is a machine that overworked breaks down".) REST BETWEEN
+   JOBS: after every job of more than 90 minutes the PC sleeps for 30
+   minutes (the advisor's figure, his to change) and wakes itself for the
+   next one; also between the two halves of a pair, so that both start
+   from a rested PC. The team no longer fills every free hour: no job is
+   queued only so that the PC is not idle (this wins over "a lent PC is
+   never idle" in rule 5). Needs runner.ps1 and a reinstall.
 10. (Advisor, 17 October) Approve-Scripts itself lists new risky lines
    (deletes, moves, downloads, git push, Windows settings), so Ayman does
    not rely only on the Session's summary. At most one approval a day (a
