@@ -1,0 +1,13 @@
+SPRT test #263, finished 2026-12-29 08:36 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/52334122200 (run id 52334122200)
+SPRT RESULT: PASSED - 'wideclip-fast' is stronger than 'net-wide-bundle'
+Where: GitHub Actions, 15 of 15 jobs finished
+Test: wideclip-fast (bench 929819) vs net-wide-bundle (bench 944902), tc 30+0.3, bounds [0, 5]
+Games: 7200, Wins: 1813, Losses: 1550, Draws: 3837, Points: 3731.5 (51.83 %)
+Ptnml(0-2): [14, 728, 1863, 971, 24]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 12.70 +/- 4.05, nElo: 25.16 +/- 8.03
+LLR: 6.76 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): wideclip-fast won 1813 / 0; net-wide-bundle won 1550 / 0; draws 2534 / 1303
+Does not continue by itself: the test is decided.
