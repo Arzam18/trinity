@@ -1,0 +1,31 @@
+match  0: 4500 pairs, side A minus side B  -2.16 +/- 3.76
+match  1: 4500 pairs, side A minus side B  +6.52 +/- 3.68
+match  2: 4500 pairs, side A minus side B  +7.88 +/- 3.75
+match  3: 4500 pairs, side A minus side B  +1.93 +/- 3.74
+match  4: 4500 pairs, side A minus side B  -3.90 +/- 3.72
+match  5: 4500 pairs, side A minus side B  +5.83 +/- 3.73
+match  6: 4500 pairs, side A minus side B  +2.78 +/- 3.72
+match  7: 4500 pairs, side A minus side B  -1.08 +/- 3.65
+match  8: 4500 pairs, side A minus side B  -3.78 +/- 3.75
+match  9: 4500 pairs, side A minus side B  +3.47 +/- 3.78
+match 10: 4500 pairs, side A minus side B  +2.16 +/- 3.76
+match 11: 4500 pairs, side A minus side B  -1.51 +/- 3.66
+match 12: 4500 pairs, side A minus side B  -5.40 +/- 3.76
+match 13: 4500 pairs, side A minus side B  -2.43 +/- 3.76
+match 14: 4500 pairs, side A minus side B  -0.89 +/- 3.74
+match 15: 4500 pairs, side A minus side B  -4.48 +/- 3.79
+
+One idea's margin: +/- 0.93
+idea | reading | pulled toward the average | picked
+fine-lmr             |  -0.72 |  -0.71 | no
+no-double-discount   |  -0.54 |  -0.53 | no
+once-main-line       |  +1.51 |  +1.46 | yes
+pawn-layout          |  +1.92 |  +1.85 | yes
+quiet-after-capture  |  -2.86 |  -2.77 | no
+average of the readings -0.14 ; pull toward it 3% (100% = the readings scatter no more than noise)
+
+Picked (reading +0.5 or more): 2 of 5: once-main-line, pawn-layout
+Combined estimate of the picked ideas: +3.31 +/- 1.33   (their readings simply added: +3.42)
+Reads +4 or more with its margin clear of zero: NO
+All 5 ideas together, readings added: -0.70 +/- 2.09 ; match 0 alone (all on against main): -2.16 +/- 3.76
+Check, the 11 columns that carry no idea: +0.31, -0.07, -0.26, -0.35, -0.11, -0.19, -0.34, -0.67, +0.46, -0.45, +0.21 ; sum of squares in margins' units 6.0 (95% of the time below 19.7)

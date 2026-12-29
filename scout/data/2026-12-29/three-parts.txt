@@ -1,0 +1,51 @@
+ended on a stored result: no move, capture, quiet; searched quiet cut-offs: [         0  370105796  656139144 1063289700]
+
+R: late moves, by worked-out shortening; "turns good" = not above the target now, above it with one more ply
+depth 3-6 quiet   r -99..-3 n    588 good now  29.8% turns good  6.05% +/- 2.30  turns bad   4.6%  extra positions     14 (now     8)  extra per found     231
+depth 3-6 quiet   r  -2..-2 n   1431 good now  23.0% turns good  5.44% +/- 1.34  turns bad   7.6%  extra positions     11 (now     7)  extra per found     208
+depth 3-6 quiet   r  -1..-1 n   5380 good now  14.4% turns good  3.62% +/- 0.54  turns bad   9.3%  extra positions     12 (now     8)  extra per found     321
+depth 3-6 quiet   r   0.. 0 n  39467 good now   7.4% turns good  1.97% +/- 0.14  turns bad  16.0%  extra positions      8 (now     5)  extra per found     407
+depth 3-6 quiet   r   1.. 1 n  46186 good now   4.0% turns good  2.65% +/- 0.15  turns bad  16.0%  extra positions     10 (now     4)  extra per found     362
+depth 3-6 capture r  -1..-1 n    993 good now   4.5% turns good  1.58% +/- 0.79  turns bad  13.3%  extra positions      9 (now     6)  extra per found     558
+depth 3-6 capture r   0.. 0 n   5824 good now   4.8% turns good  0.54% +/- 0.19  turns bad   4.3%  extra positions      5 (now     4)  extra per found     971
+depth 3-6 capture r   1.. 1 n   9362 good now   4.0% turns good  1.02% +/- 0.21  turns bad   6.5%  extra positions      6 (now     3)  extra per found     556
+depth 7-9 quiet   r -99..-3 n   1636 good now  20.7% turns good  4.70% +/- 1.15  turns bad   6.5%  extra positions     80 (now    74)  extra per found    1701
+depth 7-9 quiet   r  -2..-2 n   2854 good now  13.6% turns good  3.24% +/- 0.70  turns bad   9.3%  extra positions     75 (now    74)  extra per found    2306
+depth 7-9 quiet   r  -1..-1 n   7710 good now   9.3% turns good  2.54% +/- 0.37  turns bad  13.9%  extra positions     64 (now    65)  extra per found    2534
+depth 7-9 quiet   r   0.. 0 n  36040 good now   4.9% turns good  1.47% +/- 0.13  turns bad  18.4%  extra positions     45 (now    42)  extra per found    3033
+depth 7-9 quiet   r   1.. 1 n  48769 good now   2.0% turns good  1.38% +/- 0.10  turns bad  13.4%  extra positions     48 (now    24)  extra per found    3521
+depth 7-9 capture r  -2..-2 n    267 good now   6.0% turns good  3.59% +/- 2.30  turns bad   0.0%  extra positions    104 (now    63)  extra per found    2889
+depth 7-9 capture r  -1..-1 n   1290 good now   3.4% turns good  2.01% +/- 0.78  turns bad  11.4%  extra positions     67 (now    58)  extra per found    3332
+depth 7-9 capture r   0.. 0 n   4945 good now   4.0% turns good  0.74% +/- 0.24  turns bad  11.6%  extra positions     37 (now    30)  extra per found    4959
+depth 7-9 capture r   1.. 1 n   7738 good now   2.1% turns good  0.79% +/- 0.20  turns bad  11.2%  extra positions     33 (now    15)  extra per found    4219
+depth 10-99 quiet   r -99..-3 n   1653 good now  11.2% turns good  2.11% +/- 0.74  turns bad   7.6%  extra positions    296 (now   493)  extra per found   14011
+depth 10-99 quiet   r  -2..-2 n   1827 good now   6.2% turns good  2.57% +/- 0.75  turns bad  10.6%  extra positions    270 (now   391)  extra per found   10531
+depth 10-99 quiet   r  -1..-1 n   3799 good now   4.2% turns good  1.84% +/- 0.44  turns bad  13.3%  extra positions    197 (now   321)  extra per found   10716
+depth 10-99 quiet   r   0.. 0 n  14975 good now   2.3% turns good  1.09% +/- 0.17  turns bad  12.6%  extra positions    152 (now   194)  extra per found   13984
+depth 10-99 quiet   r   1.. 1 n  18779 good now   0.9% turns good  0.66% +/- 0.12  turns bad  32.5%  extra positions    180 (now   100)  extra per found   27488
+depth 10-99 capture r  -1..-1 n    644 good now   1.7% turns good  2.53% +/- 1.22  turns bad   9.1%  extra positions    242 (now   277)  extra per found    9572
+depth 10-99 capture r   0.. 0 n   1917 good now   2.5% turns good  0.70% +/- 0.38  turns bad  10.4%  extra positions    149 (now   118)  extra per found   21410
+depth 10-99 capture r   1.. 1 n   3263 good now   1.4% turns good  0.50% +/- 0.24  turns bad  15.6%  extra positions    103 (now    47)  extra per found   20746
+
+C: captures, non-main line, by (evaluation + piece won - target)
+depth 1-2 gap -9999.. -600 n  31809 (13.1%) good  6.58% +/- 0.27, work  6.5%, positions each     1, per good      18
+depth 1-2 gap  -600.. -400 n  14580 ( 6.0%) good 14.33% +/- 0.57, work  3.7%, positions each     1, per good      10
+depth 1-2 gap  -400.. -300 n   8950 ( 3.7%) good 17.55% +/- 0.79, work  2.6%, positions each     2, per good      10
+depth 1-2 gap  -300.. -200 n  10825 ( 4.5%) good 20.14% +/- 0.76, work  3.4%, positions each     2, per good       9
+depth 1-2 gap  -200.. -100 n  14664 ( 6.0%) good 22.73% +/- 0.68, work  5.2%, positions each     2, per good       9
+depth 1-2 gap  -100..    0 n  22987 ( 9.5%) good 26.88% +/- 0.57, work  9.4%, positions each     2, per good       9
+depth 1-2 gap     0.. 9999 n 138929 (57.2%) good 55.18% +/- 0.26, work 69.1%, positions each     3, per good       5
+depth 3-5 gap -9999.. -600 n  14320 ( 9.5%) good  2.65% +/- 0.26, work  3.2%, positions each     2, per good      62
+depth 3-5 gap  -600.. -400 n   6505 ( 4.3%) good  5.58% +/- 0.56, work  2.2%, positions each     3, per good      46
+depth 3-5 gap  -400.. -300 n   3962 ( 2.6%) good  7.93% +/- 0.84, work  1.6%, positions each     3, per good      39
+depth 3-5 gap  -300.. -200 n   5286 ( 3.5%) good  9.74% +/- 0.80, work  2.5%, positions each     3, per good      36
+depth 3-5 gap  -200.. -100 n   7784 ( 5.1%) good  9.55% +/- 0.65, work  3.9%, positions each     4, per good      39
+depth 3-5 gap  -100..    0 n  12533 ( 8.3%) good 12.26% +/- 0.57, work  7.0%, positions each     4, per good      34
+depth 3-5 gap     0.. 9999 n 100835 (66.7%) good 48.44% +/- 0.31, work 79.5%, positions each     6, per good      12
+depth 6-9 gap -9999.. -600 n   4507 (12.3%) good  1.55% +/- 0.36, work  2.0%, positions each     5, per good     302
+depth 6-9 gap  -600.. -400 n   1501 ( 4.1%) good  2.93% +/- 0.85, work  1.6%, positions each    11, per good     379
+depth 6-9 gap  -400.. -300 n    963 ( 2.6%) good  4.05% +/- 1.25, work  1.4%, positions each    15, per good     382
+depth 6-9 gap  -300.. -200 n   1266 ( 3.5%) good  4.27% +/- 1.11, work  2.2%, positions each    18, per good     421
+depth 6-9 gap  -200.. -100 n   1904 ( 5.2%) good  3.57% +/- 0.83, work  3.1%, positions each    17, per good     485
+depth 6-9 gap  -100..    0 n   2979 ( 8.1%) good  5.14% +/- 0.79, work  5.2%, positions each    18, per good     358
+depth 6-9 gap     0.. 9999 n  23443 (64.1%) good 38.49% +/- 0.62, work 84.5%, positions each    38, per good      98

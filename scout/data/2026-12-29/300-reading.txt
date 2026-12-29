@@ -1,0 +1,9 @@
+pool-15.txt Machines counted: 15 Bench: base 780879; candidate 948275 POOL RESULT: candidate minus base +30.9 +/- 22.0
+pool-17.txt Machines counted: 15 Bench: base 780879; candidate 948275 POOL RESULT: candidate minus base +47.7 +/- 21.6
+pool-18.txt Machines counted: 15 Bench: base 780879; candidate 948275 POOL RESULT: candidate minus base +47.7 +/- 23.0
+pool-19.txt Machines counted: 15 Bench: base 780879; candidate 948275 POOL RESULT: candidate minus base +51.7 +/- 25.1
+pool-20.txt Machines counted: 15 Bench: base 780879; candidate 948275 POOL RESULT: candidate minus base +55.5 +/- 23.1
+pool-21.txt Machines counted: 15 Bench: base 780879; candidate 948275 POOL RESULT: candidate minus base +60.7 +/- 24.1
+1.0.0 W170 L244 D1206; 1.2.0 W249 L95 D1276; gap +49.0 +/- 9.4; faults 0 in 3240 games
+thinking time: drop 58 +/- 10, a cause: True
+rule B: left at CCRL +36 +/- 16; difference 41 +/- 49: not shown (final only when 40/300 shows no effect of the kind of clock)

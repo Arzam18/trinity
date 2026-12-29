@@ -1,0 +1,61 @@
+51718
+
+beat the target, depth 1-5, n 14844
+  short result beyond by    0..   1 (mean     0) n   713: deeper result beyond by mean   44.2 +/- 14.4, median     2; static eval beyond by median    -1; deeper on the other side 19%
+  short result beyond by    1..  10 (mean     4) n  2672: deeper result beyond by mean   70.4 +/- 8.6, median    10; static eval beyond by median    -2; deeper on the other side 17%
+  short result beyond by   10..  25 (mean    16) n  2049: deeper result beyond by mean  131.4 +/- 12.2, median    41; static eval beyond by median    -2; deeper on the other side 13%
+  short result beyond by   25..  50 (mean    36) n  1924: deeper result beyond by mean  192.0 +/- 13.6, median    89; static eval beyond by median    -1; deeper on the other side 9%
+  short result beyond by   50.. 100 (mean    71) n  2148: deeper result beyond by mean  291.8 +/- 15.4, median   166; static eval beyond by median    -3; deeper on the other side 6%
+  short result beyond by  100.. 200 (mean   141) n  1622: deeper result beyond by mean  403.4 +/- 18.9, median   284; static eval beyond by median   -17; deeper on the other side 4%
+  short result beyond by  200.. 400 (mean   285) n  1094: deeper result beyond by mean  570.6 +/- 24.4, median   477; static eval beyond by median   -36; deeper on the other side 3%
+  short result beyond by  400.. 900 (mean   633) n  1664: deeper result beyond by mean  926.3 +/- 18.3, median   875; static eval beyond by median   -56; deeper on the other side 1%
+
+beat the target, depth 6-8, n 9917
+  short result beyond by    0..   1 (mean     0) n  1662: deeper result beyond by mean   67.9 +/- 10.2, median     4; static eval beyond by median     2; deeper on the other side 15%
+  short result beyond by    1..  10 (mean     4) n  2932: deeper result beyond by mean  124.1 +/- 9.2, median    44; static eval beyond by median     1; deeper on the other side 13%
+  short result beyond by   10..  25 (mean    16) n  1704: deeper result beyond by mean  198.5 +/- 14.6, median    96; static eval beyond by median    12; deeper on the other side 9%
+  short result beyond by   25..  50 (mean    37) n  1208: deeper result beyond by mean  253.5 +/- 16.9, median   164; static eval beyond by median    15; deeper on the other side 5%
+  short result beyond by   50.. 100 (mean    71) n  1068: deeper result beyond by mean  357.2 +/- 20.0, median   257; static eval beyond by median    19; deeper on the other side 4%
+  short result beyond by  100.. 200 (mean   140) n   811: deeper result beyond by mean  554.1 +/- 29.0, median   438; static eval beyond by median    -1; deeper on the other side 2%
+  short result beyond by  200.. 400 (mean   268) n   416: deeper result beyond by mean  781.7 +/- 40.0, median   705; static eval beyond by median   -38; deeper on the other side 2%
+  short result beyond by  400.. 900 (mean   516) n    98: deeper result beyond by mean 1101.1 +/- 69.6, median  1160; static eval beyond by median  -192; deeper on the other side 0%
+
+beat the target, depth 9-99, n 2763
+  short result beyond by    0..   1 (mean     0) n  1033: deeper result beyond by mean   85.3 +/- 15.9, median     2; static eval beyond by median     3; deeper on the other side 9%
+  short result beyond by    1..  10 (mean     3) n   806: deeper result beyond by mean  154.0 +/- 19.6, median    67; static eval beyond by median    -2; deeper on the other side 12%
+  short result beyond by   10..  25 (mean    15) n   287: deeper result beyond by mean  251.3 +/- 33.8, median   159; static eval beyond by median    -8; deeper on the other side 7%
+  short result beyond by   25..  50 (mean    37) n   172: deeper result beyond by mean  342.9 +/- 55.8, median   220; static eval beyond by median    -9; deeper on the other side 8%
+  short result beyond by   50.. 100 (mean    68) n   123: deeper result beyond by mean  493.0 +/- 77.5, median   371; static eval beyond by median   -24; deeper on the other side 3%
+  short result beyond by  100.. 200 (mean   141) n   117: deeper result beyond by mean  578.6 +/- 83.3, median   453; static eval beyond by median   -12; deeper on the other side 5%
+  short result beyond by  200.. 400 (mean   305) n    89: deeper result beyond by mean  931.0 +/- 95.5, median   878; static eval beyond by median  -147; deeper on the other side 1%
+  short result beyond by  400.. 900 (mean   578) n   102: deeper result beyond by mean 1163.5 +/- 72.4, median  1266; static eval beyond by median  -180; deeper on the other side 0%
+
+fell short, depth 1-5, n 14220
+  short result beyond by    0..   1 (mean     0) n   792: deeper result beyond by mean    4.9 +/- 10.4, median     0; static eval beyond by median     2; deeper on the other side 34%
+  short result beyond by    1..  10 (mean     4) n  2600: deeper result beyond by mean   21.8 +/- 6.3, median     5; static eval beyond by median     8; deeper on the other side 32%
+  short result beyond by   10..  25 (mean    16) n  2012: deeper result beyond by mean   40.5 +/- 9.8, median    23; static eval beyond by median    26; deeper on the other side 23%
+  short result beyond by   25..  50 (mean    36) n  2004: deeper result beyond by mean   98.8 +/- 11.4, median    64; static eval beyond by median    65; deeper on the other side 17%
+  short result beyond by   50.. 100 (mean    71) n  2054: deeper result beyond by mean  185.0 +/- 13.1, median   131; static eval beyond by median   125; deeper on the other side 11%
+  short result beyond by  100.. 200 (mean   139) n  1461: deeper result beyond by mean  305.6 +/- 18.5, median   245; static eval beyond by median   250; deeper on the other side 8%
+  short result beyond by  200.. 400 (mean   282) n  1066: deeper result beyond by mean  550.8 +/- 24.4, median   520; static eval beyond by median   480; deeper on the other side 3%
+  short result beyond by  400.. 900 (mean   618) n  1349: deeper result beyond by mean  989.4 +/- 23.2, median  1024; static eval beyond by median   941; deeper on the other side 2%
+
+fell short, depth 6-8, n 7546
+  short result beyond by    0..   1 (mean     0) n  1454: deeper result beyond by mean   33.8 +/- 7.1, median     2; static eval beyond by median     5; deeper on the other side 21%
+  short result beyond by    1..  10 (mean     4) n  2066: deeper result beyond by mean   73.8 +/- 7.7, median    30; static eval beyond by median    23; deeper on the other side 23%
+  short result beyond by   10..  25 (mean    16) n   885: deeper result beyond by mean  127.8 +/- 14.7, median    80; static eval beyond by median    63; deeper on the other side 14%
+  short result beyond by   25..  50 (mean    36) n   651: deeper result beyond by mean  183.5 +/- 19.9, median   129; static eval beyond by median   118; deeper on the other side 10%
+  short result beyond by   50.. 100 (mean    70) n   560: deeper result beyond by mean  293.8 +/- 26.8, median   234; static eval beyond by median   218; deeper on the other side 8%
+  short result beyond by  100.. 200 (mean   147) n   456: deeper result beyond by mean  508.5 +/- 32.3, median   430; static eval beyond by median   370; deeper on the other side 4%
+  short result beyond by  200.. 400 (mean   292) n   428: deeper result beyond by mean  837.1 +/- 35.5, median   804; static eval beyond by median   722; deeper on the other side 2%
+  short result beyond by  400.. 900 (mean   617) n   601: deeper result beyond by mean 1311.4 +/- 20.0, median  1449; static eval beyond by median  1219; deeper on the other side 0%
+
+fell short, depth 9-99, n 2428
+  short result beyond by    0..   1 (mean     0) n   831: deeper result beyond by mean   43.4 +/- 11.8, median     0; static eval beyond by median     7; deeper on the other side 17%
+  short result beyond by    1..  10 (mean     3) n   588: deeper result beyond by mean  135.0 +/- 19.6, median    58; static eval beyond by median    36; deeper on the other side 19%
+  short result beyond by   10..  25 (mean    16) n   201: deeper result beyond by mean  254.5 +/- 42.6, median   149; static eval beyond by median   102; deeper on the other side 7%
+  short result beyond by   25..  50 (mean    35) n   114: deeper result beyond by mean  356.6 +/- 63.0, median   261; static eval beyond by median   196; deeper on the other side 5%
+  short result beyond by   50.. 100 (mean    68) n   108: deeper result beyond by mean  511.6 +/- 79.5, median   368; static eval beyond by median   340; deeper on the other side 4%
+  short result beyond by  100.. 200 (mean   146) n   103: deeper result beyond by mean  638.7 +/- 95.9, median   545; static eval beyond by median   540; deeper on the other side 7%
+  short result beyond by  200.. 400 (mean   300) n   117: deeper result beyond by mean 1014.7 +/- 76.4, median  1054; static eval beyond by median   758; deeper on the other side 2%
+  short result beyond by  400.. 900 (mean   625) n   202: deeper result beyond by mean 1380.0 +/- 27.5, median  1500; static eval beyond by median  1314; deeper on the other side 0%

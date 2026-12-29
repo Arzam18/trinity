@@ -1,0 +1,15 @@
+Beaten target:
+Tue Dec 29 14:47:01 UTC 2026
+forecast before reading: a search that beats its target by x is really worth, two plies deeper, about 0.6 to 0.8 of x above it; the share is smaller at low depth; for searches that fall short the same, 0.7 to 0.9
+
+Three parts:
+Tue Dec 29 14:49:43 UTC 2026
+forecast before reading:
+R: late moves whose worked-out shortening is below zero (cut off at 0 today) turn good with one more ply about 3 times as often as those at exactly 0 or 1, and are under 3% of late moves.
+C: captures that leave her more than 3.00 below the target even with the piece won are good under 1% of the time at depth 1-5 and take under 5% of the capture work.
+H: nodes that end at once on a stored result with a quiet move are at least as many as quiet cut-offs that were searched.
+
+Stored results:
+Tue Dec 29 14:51:59 UTC 2026
+forecast: crediting the quiet move of a stored result: positions to a fixed depth -1% (-4 to +2) at full credit, -0.5% at a quarter
+Result, 800 positions to depth 13: full credit +1.8% +/- 2.7, a quarter +1.1% +/- 2.7
