@@ -2869,6 +2869,11 @@ network, and the second week merged nothing):
    on GitHub's Windows machine. Not tried: a real sleep and wake on his
    PC; the log of the first night shows it (the second half's STARTED
    line about 30 minutes after the first half's DONE).
+   8:15 pm (the 8:11 pm run). GITHUB'S WINDOWS CHECK OF THE RUNNER IS
+   GOOD (run 52439331429, through the PC's own kind of PowerShell: 53
+   situations, 0 wrong; seven nights and days, 0 wrong; the wake timer
+   set, moved and taken back). THE REINSTALL OF NOTICE #17 MAY GO AHEAD
+   tomorrow after 7 am with all three changes.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
