@@ -335,6 +335,8 @@
 # Training on her own games (row turn-zero), HELD BACK until turn0-big-1 to -4 lie in C:\Trinity\sprt\coder2\data. The Session takes the # away.
 # The first line blends the files, reads her files' K (inside 562 to 686: go on; outside the script stops) and trains one trial step; the second is the training.
 #2026-12-29-01 | pc | tools/net/kb16.ps1 | -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Wdl 0.25 -Tag turn0 -OwnData -OwnPercent 52 -DryRun
+# (30 December: the line below is replaced by 2026-12-30-02, the same without -Resume, so that it is a job for the evening, not for an idle hour of the day, and sets the 7 pm alarm.)
 #2026-12-29-02 | pc | tools/net/kb16.ps1 | -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Wdl 0.25 -Tag turn0 -OwnData -OwnPercent 52 -Resume
 2026-12-29-11 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -SameOpenings | with-next
 2026-12-29-12 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -SameOpenings
+2026-12-30-02 | pc | tools/net/kb16.ps1 | -KingBuckets 8 -Seed 20261019 -Superbatches 900 -Wdl 0.25 -Tag turn0 -OwnData -OwnPercent 52
