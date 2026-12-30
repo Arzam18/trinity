@@ -57,6 +57,12 @@ param(
     #   each machine its own number, the same for both builds).
     [switch]$SameOpenings,
     [ValidateRange(0, 999999999)][long]$Seed = 0,
+    # Do not stop a game as drawn because both engines print a nearly level
+    # score (Ayman, 30 December 2026, the test of contempt at 30; the
+    # referee's change): contempt moves the printed scores, so the rule would
+    # stop the two builds' games differently. Games end by the rules of chess
+    # or by the win/loss stop. Without this option nothing changes.
+    [switch]$NoDrawStop,
     # Leave the summary and the games in sprt\results and publish nothing
     # (GitHub's own machines collect them there).
     [switch]$NoPublish
@@ -522,11 +528,11 @@ try {
             "-openings", "file=$book", "format=pgn", "order=random",
             "-repeat", "-games", "2", "-rounds", "$Rounds",
             "-concurrency", "$Concurrency",
-            "-draw", "movenumber=40", "movecount=8", "score=10",
             "-resign", "movecount=3", "score=600", "twosided=true",
             "-ratinginterval", "50",
             "-pgnout", "file=$pgn"
         )
+        if (-not $NoDrawStop) { $fcArgs += @("-draw", "movenumber=40", "movecount=8", "score=10") }
         # Each opponent its own number, so that the opponents do not all
         # get the same openings.
         if ($openingSeed -gt 0) { $fcArgs += @("-srand", "$($openingSeed * 100 + $oppIndex)") }

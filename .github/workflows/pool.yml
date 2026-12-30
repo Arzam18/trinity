@@ -69,6 +69,11 @@ on:
         type: choice
         options: ["usual", "new"]
         default: "usual"
+      draw_stop:
+        description: "on (usual): a game is stopped as drawn when both engines print a nearly level score. off: such games are played out, for a build that changes the printed scores (contempt); they take longer, so fewer rounds fit"
+        type: choice
+        options: ["on", "off"]
+        default: "on"
       stand_in:
         description: "Machinery trial only (leave empty for a real test): a Trinity branch or tag that plays instead of the rated engines, for example release-1.0.0"
         default: ""
@@ -100,6 +105,7 @@ jobs:
       HASH: ${{ inputs.hash }}
       SPREAD: ${{ inputs.spread }}
       OPPONENTS: ${{ inputs.opponents }}
+      DRAW_STOP: ${{ inputs.draw_stop || 'on' }}
       NEW_ENGINES: ${{ inputs.opponents == 'new' || startsWith(inputs.branch, 'engine:') || startsWith(inputs.base, 'engine:') }}
     steps:
       - uses: actions/checkout@v4
@@ -281,6 +287,7 @@ jobs:
             if ($env:STAND_IN) { $more = @("-Vs", "StandIn") }
             if ($env:SPREAD -eq "yes") { $more = @("-Vs", $(if ($env:OPPONENTS -eq "new") { @("SlowChess-2.8", "Seer-2.6", "rofChade-3.1", "RubiChess-20240112", "Alexandria-9.1.0") } else { @("akimbo-1.0.0", "Patricia", "Bread", "Prune", "Hobbes") })[([int]$env:MACHINE - 1) % 5]) }
             if ($env:OPPONENTS -eq "new") { $more += @("-Opponents", "new") }
+            if ($env:DRAW_STOP -eq "off") { $more += "-NoDrawStop" }
             $who = if ($ref -match '^engine:(.+)$') { @("-Engine", $Matches[1]) } else { @("-Ref", $ref) }
             Write-Host "===== $side : $ref (openings number $seed) ====="
             & powershell -NoProfile -ExecutionPolicy Bypass -File scripts\calibrate.ps1 @who -TC $env:TC -Rounds $env:ROUNDS `
@@ -365,6 +372,7 @@ jobs:
       HASH: ${{ inputs.hash }}
       SPREAD: ${{ inputs.spread }}
       OPPONENTS: ${{ inputs.opponents }}
+      DRAW_STOP: ${{ inputs.draw_stop || 'on' }}
       NUMBER: ${{ github.run_number }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
@@ -378,7 +386,7 @@ jobs:
           {
             echo "Pool test #$NUMBER, finished $(date -u '+%Y-%m-%d %H:%M UTC')"
             echo "Run: $RUN_URL (run id ${{ github.run_id }})"
-            echo "Test: '$CAND' against '$BASE', each against $([ -n "$STAND_IN" ] && echo "the stand-in '$STAND_IN' (a machinery trial, not a measurement against rated engines)" || { [ "$OPPONENTS" = new ] && echo "the second set of five rated engines" || echo "the five rated engines"; }), tc $TC, $ROUNDS rounds per opponent on each of 15 Windows machines, 3 games at a time, hash $HASH MB, $([ "$SPREAD" = yes ] && echo 'one opponent a machine, ')the same openings for both builds on each machine"
+            echo "Test: '$CAND' against '$BASE', each against $([ -n "$STAND_IN" ] && echo "the stand-in '$STAND_IN' (a machinery trial, not a measurement against rated engines)" || { [ "$OPPONENTS" = new ] && echo "the second set of five rated engines" || echo "the five rated engines"; }), tc $TC, $ROUNDS rounds per opponent on each of 15 Windows machines, 3 games at a time, hash $HASH MB, $([ "$SPREAD" = yes ] && echo 'one opponent a machine, ')the same openings for both builds on each machine$([ "$DRAW_STOP" = off ] && echo '; the early-draw rule was OFF for both builds')"
             cat result.txt
           } > pool.txt
           { echo '```'; cat pool.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
