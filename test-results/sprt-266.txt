@@ -1,0 +1,13 @@
+SPRT test #266, finished 2026-12-30 03:15 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/52550068744 (run id 52550068744)
+SPRT RESULT: PASSED - 'wideclip-main' is stronger than 'base-1226b'
+Where: GitHub Actions, 15 of 15 jobs finished
+Test: wideclip-main (bench 785104) vs base-1226b (bench 783984), tc 30+0.3, bounds [0, 5]
+Games: 7200, Wins: 1837, Losses: 1691, Draws: 3672, Points: 3673.0 (51.01 %)
+Ptnml(0-2): [20, 802, 1806, 956, 16]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 7.05 +/- 4.12, nElo: 13.73 +/- 8.03
+LLR: 3.35 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): wideclip-main won 1837 / 0; base-1226b won 1691 / 0; draws 2562 / 1110
+Does not continue by itself: the test is decided.
