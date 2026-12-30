@@ -1,0 +1,12 @@
+Positions to depth 13, 800 starting positions, against the build without the change:
+noah against main 800 positions: -0.2% +/- 3.0 total 0.991
+pawnh against main 800 positions: +0.4% +/- 2.9 total 0.999
+hash1 against base27 800 positions: +1.8% +/- 2.7 total 1.010
+hash4 against base27 800 positions: +1.1% +/- 2.7 total 0.994
+noah = without attack-history (worth +15.76 in games); pawnh = with pawn-layout (+1.92)
+
+Fault check, 10,000 positions a move, 300 pairs each, against base-1226b:
+Wed Dec 30 14:49:18 UTC 2026 forecast before the match: near 0, split 0, hash 0, each -25 to +25 at 10,000 positions a move; only faults and clear losses count
+near: FINAL pairs 300 (games 600): A scores 48.17% ; Elo -12.7 +/- 20.2 ; pentanomial [25, 78, 108, 72, 17] ; draws 47%
+split: FINAL pairs 300 (games 600): A scores 50.33% ; Elo +2.3 +/- 18.8 ; pentanomial [19, 62, 131, 72, 16] ; draws 49%
+hash: FINAL pairs 300 (games 600): A scores 49.00% ; Elo -6.9 +/- 20.7 ; pentanomial [24, 79, 103, 73, 21] ; draws 44%
