@@ -212,6 +212,14 @@ merges, releases and contact with CCRL (rule 6).
    ASIDE. Its ten slow pairs are not queued now, though the look met
    its line; they are not cancelled either. The review does not wait
    for them. They are taken up again only on Ayman's word.
+   (Owner, the same day, 7:34 am, "yes", to the advisor's question, with
+   the referee's change pasted beside it:) ONE LAST TEST OF CONTEMPT, at 30
+   in place of 8, on GitHub's machines only: 10+0.1 against the five rated
+   engines, the early-draw rule of the match program off for both
+   builds, behind wideclip-main's runs and the fourth shelf. "Clearly
+   better" is above 0 with the whole margin clear; anything else closes
+   contempt for good, with no other value tried. Score decides, not the
+   number of draws. A pass is put to Ayman as a slow-clock test.
    (Owner, 20 December 2026, 12:45 pm, adopting the referee's line, "feb
    1":) the test for the shelf on 11 January, written now: if the shelf's
    method C run has finished and the combined estimate of the ideas it

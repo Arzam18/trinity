@@ -79,3 +79,13 @@ and ESTIMATES.md.
   attack-history, after-look). Limits: a commit is only a sign that a run
   found something, and some came from Ayman talking to the Session.
   Advice: keep them until the review on 16 January, then look again.
+- **7:34 am, one last test of contempt, at 30 instead of 8, on GitHub:**
+  "yes", with the referee's change (verdict
+  2026-12-30-referee-note-contempt-30.md). Why 30: at 8 it changed almost
+  nothing (62.1% drawn against 62.4%). Why the early-draw rule goes off for
+  both builds: the match program stops a game as drawn when both sides
+  show nearly level scores, and contempt changes the scores she shows; so
+  two things would change at once. One try only; the score decides, not the
+  draws. Cost: no PC time, no money, several hours of GitHub's machines,
+  behind the wide network and the fourth shelf. The advisor's odds that it
+  makes her stronger: about 1 in 10.
