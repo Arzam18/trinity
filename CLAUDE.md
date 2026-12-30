@@ -206,6 +206,12 @@ merges, releases and contact with CCRL (rule 6).
    line is unchanged: below 0 the ten slow pairs are not played; at 0
    or above they go ahead. Her condition is met in writing: contempt is
    base-1223 plus the contempt change alone (ESTIMATES.md, 29 December).
+   (Owner, 30 December 2026, 6:59 am, "Set it aside for later", to the
+   advisor's question "May we drop contempt's ten nights on the PC?",
+   after its first look read +0.9 +/- 4.3, pool #26:) CONTEMPT IS SET
+   ASIDE. Its ten slow pairs are not queued now, though the look met
+   its line; they are not cancelled either. The review does not wait
+   for them. They are taken up again only on Ayman's word.
    (Owner, 20 December 2026, 12:45 pm, adopting the referee's line, "feb
    1":) the test for the shelf on 11 January, written now: if the shelf's
    method C run has finished and the combined estimate of the ideas it

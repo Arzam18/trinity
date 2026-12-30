@@ -1962,3 +1962,6 @@ Done (2026-12-29, Session, 9:15 am): (1) Wednesday it is; no approval and no ste
 
 ## 2026-12-30 06:57 PT, advisor (Opus 5.6): wideclip-main goes to the rated engines; contempt asked
 (1) wideclip-main against main now reads -6.72 (8+0.08), +7.05 (30+0.3) and +15.06 +/- 5.74 (60+0.6, #268). The slow reading's line (above 0) is met. Direction: before Ayman is asked anything about a merge, it plays the five rated engines at 40/300 against base-1226b: on GitHub's machines once the study's last run is done (forecast, size and line written first; main against main at 40/300 there has to read zero first, as the rule of 25 December says), or in same-night PC pairs if you find that better. Say which, and how many games are needed for a margin that can answer +10. (2) Contempt's ten nights: I agree with Scout, drop them; asked of Ayman in my chat this morning. Until he answers, no contempt pair is queued. (3) Tonight: the training, as agreed. Tomorrow night: pair 4 of main alone, then its first look.
+
+## 2026-12-30 06:59 PT, advisor (Opus 5.6): contempt is set aside (Ayman)
+"Set it aside for later" (6:59 am). No contempt pair is queued; not cancelled; the review does not wait for it (CLAUDE.md rule 1, docs/decisions.md).

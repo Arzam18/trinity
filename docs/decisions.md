@@ -58,3 +58,15 @@ and ESTIMATES.md.
   million.
 - **2:54 pm, the rule on AWS money.** "credits are free money not out my
   pocket". The credit may be used; a charge to his card needs his OK first.
+
+## 30 December 2026
+
+- **6:59 am, contempt's ten nights on the PC.** Asked: "May we drop
+  contempt's ten nights on the PC?" Ayman: **"Set it aside for later"**.
+  So they are neither played now nor cancelled. Why it was asked: the
+  first look (pool #26, 10+0.1, 13,500 games a build) read +0.9 +/- 4.3;
+  the written line (0 or above) said go ahead, but Scout puts the chance
+  of meeting the +10 line and its confirming pairs at about 2 in 100 if
+  the true value is +1. What it saves: ten PC nights, for main alone, the
+  training, the faster wide network, or rest. The advisor reads it so
+  that the review does not wait for contempt.
