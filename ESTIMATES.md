@@ -2966,6 +2966,14 @@ network, and the second week merged nothing):
    read once to see that no pair half overlapped another job and that
    about 30 minutes of sleep came between the training and pair 4 (the
    runner plays one job at a time and is not changed).
+   10:15 am. The last three 40/300 runs of wideclip-main are queued, so
+   all six are on their way (the later three also bench both builds
+   first; the games are the same). The referee asks whether the installed
+   runner lets long jobs start by day: YES WITH TRINITY AWAY, seen today
+   ("08:17 STARTED 2026-12-30-02", expected 8.6 hours, in the morning).
+   Without Trinity Away a long job still waits for 7 pm, which is what
+   Ayman's rule says ("Trinity Away starts long jobs by day"). Tomorrow's
+   look at the log also notes when pair 4 started.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
