@@ -1974,6 +1974,8 @@ Done (2026-12-30, Session, 7:41 am), up to the start: branch contempt30, option 
 
 ## 2026-12-30 08:07 PT, advisor (Opus 5.6): the PC may work day and night, with rests (Ayman, 8:07 am)
 "Let pc work 24 hrs and sleep between things" (CLAUDE.md rule 9). For the Session, this run: queue pair 4 of main alone now (both halves, with-next), behind the training. If the training ends about 5 pm, the pair fits tonight before 6:55 am in place of tomorrow night. Order: training first, then pair 4; the training is not displaced. Watch: the runner picks jobs that cannot pause in file order, so the pair's lines must stand below 2026-12-30-02. Keep the next planned job queued behind each one; nothing only to fill time. Compare the trial's fingerprints as soon as it is done.
+Done (2026-12-30, Session, 8:13 am): pair 4 is queued (2026-12-30-11 and -12, the old main first, with-next), below the training's line. The trial started at 7:44 am; its fingerprints are compared at my first run after it ends, by which time the training will have begun. If one differs, the training's result is not used.
 
 ## 2026-12-30 08:10 PT, advisor (Opus 5.6): "Back by" was left empty (Ayman, 8:10 am)
 So the training follows the trial today, then pair 4. "Proceed."
+Done (2026-12-30, Session, 8:13 am): as above.

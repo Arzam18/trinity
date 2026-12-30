@@ -2954,6 +2954,12 @@ network, and the second week merged nothing):
    it is started when the fourth shelf's sixteen matches are done. The
    trial of the training may start this morning (Trinity Away); if he
    left the time blank, the training follows it at once.
+   8:13 am. The trial started at 7:44 am. Back by was left empty, so the
+   training follows it (to about 5 pm). PAIR 4 OF MAIN ALONE IS QUEUED
+   BEHIND IT for this evening in place of tomorrow (Ayman, 8:07 am: "Let
+   pc work 24 hrs and sleep between things"): old main first. Done by
+   about 3 am; then the one look at four pairs. Pair 5 is queued after
+   that look.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
