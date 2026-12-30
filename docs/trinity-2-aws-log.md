@@ -78,3 +78,4 @@ would fit only just or not at all.
   the runs of 27 December. The page lags by up to a day, so this is not the
   final sum; about $58 is expected for all runs together.
 - 29 December, 4:30 pm (Ayman, Budgets page): $57.25 used in all, against the $50 monthly budget, which only sends warnings. Credits page, 4:35 pm: estimated used $57.25, remaining $62.75 of $120, so the credit covers all of it (estimates until the monthly invoice).
+- 29 December, 4:37 pm (Ayman, EC2 page): "No instances": the machine is gone. The data files are still in S3 storage (25.6 GB, well under $1 a month, from the credit); they stay as the backup until the training has read them.
