@@ -526,6 +526,12 @@ before any code (with the advisor's and Scout's additions):
    from a rested PC. The team no longer fills every free hour: no job is
    queued only so that the PC is not idle (this wins over "a lent PC is
    never idle" in rule 5). Needs runner.ps1 and a reinstall.
+   (Owner, 30 December 2026, 8:07 am: "Let pc work 24 hrs and sleep
+   between things".) The PC may work by day as well as by night whenever
+   Ayman is away from it (Trinity Away starts long jobs by day), always
+   with the rest of 30 minutes after a long job. This replaces the pause
+   by day of 28 December. Still no job only to fill time: planned work
+   is queued ahead, in order, so that one follows the other.
 10. (Advisor, 17 October) Approve-Scripts itself lists new risky lines
    (deletes, moves, downloads, git push, Windows settings), so Ayman does
    not rely only on the Session's summary. At most one approval a day (a

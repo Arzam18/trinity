@@ -89,3 +89,7 @@ and ESTIMATES.md.
   draws. Cost: no PC time, no money, several hours of GitHub's machines,
   behind the wide network and the fourth shelf. The advisor's odds that it
   makes her stronger: about 1 in 10.
+- **8:07 am, the PC by day.** "Let pc work 24 hrs and sleep between
+  things". So planned work may follow on by day and night while he is
+  away, with the 30-minute sleep after every long job. It replaces the
+  pause by day of 28 December ("Pc needs a break").
