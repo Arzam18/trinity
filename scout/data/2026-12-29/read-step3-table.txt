@@ -1,0 +1,67 @@
+STEP 3. Margin of the difference with +/- 11 on each side and 12 for the choice: 20; without the 12: 16
+  usual five truly  0 higher: called a cause  2%
+  usual five truly 10 higher: called a cause 16%
+  usual five truly 20 higher: called a cause 51%
+  usual five truly 30 higher: called a cause 83%
+  usual five truly 40 higher: called a cause 97%
+THE PROOF. share kept at 40/300 | fault of the method, both clocks | proven as worded | only with the clock off | not proven | the plan's words (any one pair inside its own margin): fix, old way
+  0.90 |  0 |  27% |   1% |  72% | 100%,  98%
+  0.90 | 20 |  11% |  22% |  68% |  80%,  16%
+  0.90 | 40 |   0% |   0% | 100% |   5%,   0%
+  0.75 |  0 |  90% |   9% |   1% | 100%,  10%
+  0.75 | 20 |   3% |  38% |  60% |  61%,   0%
+  0.75 | 40 |   0% |   0% | 100% |   2%,   0%
+  0.62 |  0 |  74% |  26% |   0% |  99%,   0%
+  0.62 | 20 |   0% |  59% |  40% |  38%,   0%
+  0.62 | 40 |   0% |   1% |  99% |   0%,   0%
+  0.50 |  0 |  39% |   3% |  59% |  96%,   0%
+  0.50 | 20 |   0% |   2% |  98% |  18%,   0%
+  0.50 | 40 |   0% |   0% | 100% |   0%,   0%
+
+THE READERS ON NINE MADE-UP SETS (no real game)
+== usual 25 higher
+  usual five         older W14784 L24096 D123120; newer W27570 L11310 D123120; gap +55.0 +/- 10.6; faults 0 in 3240 games; runs 6
+  new five           older W17112 L21768 D123120; newer W24096 L14784 D123120; gap +30.0 +/- 10.6; faults 0 in 3240 games; runs 6
+usual less new +25 +/- 19 (needs 20, clear of the margin). READING: THE OPPONENTS ARE A CAUSE
+
+== usual 19 higher
+  usual five         older W14784 L24096 D123120; newer W27570 L11310 D123120; gap +55.0 +/- 10.6; faults 0 in 3240 games; runs 6
+  new five           older W17112 L21768 D123120; newer W25488 L13392 D123120; gap +36.0 +/- 10.6; faults 0 in 3240 games; runs 6
+usual less new +19 +/- 19 (needs 20, clear of the margin). READING: not shown that the opponents are a cause (never 'cleared')
+
+== new higher
+  usual five         older W14784 L24096 D123120; newer W21768 L17112 D123120; gap +30.0 +/- 10.6; faults 0 in 3240 games; runs 6
+  new five           older W17112 L21768 D123120; newer W31020 L7860 D123120; gap +60.0 +/- 10.6; faults 0 in 3240 games; runs 6
+usual less new -30 +/- 19 (needs 20, clear of the margin). READING: not shown that the opponents are a cause (never 'cleared')
+
+== five new runs
+not read: 6 of 6 usual runs, 5 of 6 new runs at 40/300
+
+== faults
+  usual five         older W14784 L24096 D123120; newer W27570 L11310 D123120; gap +55.0 +/- 10.6; faults 0 in 3240 games; runs 6
+new: 6 faults in 3240 games, 1 in 1,000 or more: NOT READ, find the cause first.
+
+== fix right
+  the old way, 10+0.1              less CCRL +60 +/- 10
+  the fix, 40/300                  less CCRL +4 +/- 12
+  40/300 with the clock taken off  less CCRL -8 +/- 17
+READING: THE FIX IS PROVEN AS WORDED
+
+== fix needs clock off
+  the old way, 10+0.1              less CCRL +69 +/- 10
+  the fix, 40/300                  less CCRL +16 +/- 12
+  40/300 with the clock taken off  less CCRL +4 +/- 17
+READING: PROVEN ONLY WITH THE CLOCK TAKEN OFF
+
+== fault
+  the old way, 10+0.1              less CCRL +60 +/- 10
+  the fix, 40/300                  less CCRL +43 +/- 12
+  40/300 with the clock taken off  less CCRL +39 +/- 15
+READING: NOT PROVEN
+
+== both right
+  the old way, 10+0.1              less CCRL +4 +/- 10
+  the fix, 40/300                  less CCRL -0 +/- 12
+  40/300 with the clock taken off  less CCRL -1 +/- 14
+READING: NOT PROVEN (the old way passes too: the test cannot tell them apart)
+
