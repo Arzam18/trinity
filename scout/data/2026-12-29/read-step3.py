@@ -13,11 +13,13 @@ one direction only (a larger gap with the new five is printed, and is not a caus
 
 THE PROOF. The plan: "the new method must give the step 2 engines' CCRL gaps within its margin, on at least one engine
 pair not used to choose the fix". No pair was used to choose it, so all three count. The fix is "the 40/300 pool result
-is the gain". PROPOSED (needs the referee's yes): the mean of the three pairs decides, not the best single pair, and
+is the gain". ACCEPTED BY THE REFEREE: the mean of the three pairs decides, not the best single pair, and
 the old way (10+0.1) must fail the same test, else the test cannot tell a good method from a bad one:
   old way outside its margin, 40/300 inside       -> THE FIX IS PROVEN AS WORDED
-  old way outside, 40/300 outside, carried inside -> PROVEN ONLY WITH THE CLOCK TAKEN OFF (rule C's correction)
-  anything else                                   -> NOT PROVEN
+  anything else                                   -> NOT PROVEN, and the reading says which row and why
+The referee, 29 December, 6:27 pm: accepted, with one change, made the same evening before any game of step 2: the row
+"old way outside, 40/300 outside, inside only with the clock taken off (rule C)" was called a kind of proof; it is
+"not proven: a fault of 20 is not ruled out". A real fault of 20 lands there more often (59%) than no fault (26%).
 """
 import importlib.util, math, os, random, re, glob, sys
 here = os.path.dirname(os.path.abspath(__file__))
@@ -50,8 +52,8 @@ def proof(g1, m1, g3, m3):
     ok = lambda v: abs(v[0]) <= v[1]
     if ok(old): w = "NOT PROVEN (the old way passes too: the test cannot tell them apart)"
     elif ok(new): w = "THE FIX IS PROVEN AS WORDED"
-    elif ok(car) and cm <= 20: w = "PROVEN ONLY WITH THE CLOCK TAKEN OFF"
-    else: w = "NOT PROVEN"
+    elif ok(car) and cm <= 20: w = "NOT PROVEN: A FAULT OF 20 IS NOT RULED OUT (40/300 is outside its margin; it fits only with the clock taken off)"
+    else: w = "NOT PROVEN (40/300 is outside its margin" + (", and with the clock taken off too)" if not ok(car) else "; with the clock taken off it fits, but only because that margin is over 20)")
     return old, new, car, w
 
 def readfix(folder):
@@ -65,7 +67,7 @@ def table():
     random.seed(1230); N = 4000; z = random.gauss
     print("STEP 3. Margin of the difference with +/- 11 on each side and 12 for the choice: %.0f; without the 12: %.0f" % (Q((11, 11, 12)), Q((11, 11))))
     for t in (0, 10, 20, 30, 40): print("  usual five truly %2d higher: called a cause %2.0f%%" % (t, 100 * sum(step3(49 + t + z(0, Q((11, 12)) / 1.96), 11, 49 + z(0, 11 / 1.96), 11)[2].startswith("THE") for _ in range(N)) / N))
-    print("THE PROOF. share kept at 40/300 | fault of the method, both clocks | proven as worded | only with the clock off | not proven | the plan's words (any one pair inside its own margin): fix, old way")
+    print("THE PROOF. share kept at 40/300 | fault of the method, both clocks | proven as worded | not proven: a fault of 20 not ruled out | not proven, other rows | the plan's words (any one pair inside its own margin): fix, old way")
     for sh in (.9, .75, .62, .5):
         for fault in (0, 20, 40):
             l = 1 - sh ** (1 / M.D); G = M.table(l, bias=fault); n = [0] * 5; P = []
@@ -75,7 +77,7 @@ def table():
                 Z = [(z(0, p[1] / 1.96), z(0, p[3] / 1.96), z(0, p[5] / 1.96)) for p in P]
                 e = sum(q[0] for q in Z) / 3
                 w = proof(G[0] + sum(q[1] for q in Z) / 3 - e, G[1], G[2] + sum(q[2] for q in Z) / 3 - e, G[3])[3]
-                n[0 if w.startswith("THE FIX") else 1 if w.startswith("PROVEN") else 2] += 1
+                n[0 if w.startswith("THE FIX") else 1 if "FAULT OF 20" in w else 2] += 1
                 n[3] += any(abs(p[4] + q[2] - p[0] - q[0]) <= Q((p[1], p[5])) for p, q in zip(P, Z)); n[4] += any(abs(p[2] + q[1] - p[0] - q[0]) <= Q((p[1], p[3])) for p, q in zip(P, Z))
             print("  %.2f | %2d | %3.0f%% | %3.0f%% | %3.0f%% | %3.0f%%, %3.0f%%" % (sh, fault, *(100 * v / N for v in n)))
 

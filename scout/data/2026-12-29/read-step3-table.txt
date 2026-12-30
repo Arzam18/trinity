@@ -4,7 +4,7 @@ STEP 3. Margin of the difference with +/- 11 on each side and 12 for the choice:
   usual five truly 20 higher: called a cause 51%
   usual five truly 30 higher: called a cause 83%
   usual five truly 40 higher: called a cause 97%
-THE PROOF. share kept at 40/300 | fault of the method, both clocks | proven as worded | only with the clock off | not proven | the plan's words (any one pair inside its own margin): fix, old way
+THE PROOF. share kept at 40/300 | fault of the method, both clocks | proven as worded | not proven: a fault of 20 not ruled out | not proven, other rows | the plan's words (any one pair inside its own margin): fix, old way
   0.90 |  0 |  27% |   1% |  72% | 100%,  98%
   0.90 | 20 |  11% |  22% |  68% |  80%,  16%
   0.90 | 40 |   0% |   0% | 100% |   5%,   0%
@@ -51,13 +51,13 @@ READING: THE FIX IS PROVEN AS WORDED
   the old way, 10+0.1              less CCRL +69 +/- 10
   the fix, 40/300                  less CCRL +16 +/- 12
   40/300 with the clock taken off  less CCRL +4 +/- 17
-READING: PROVEN ONLY WITH THE CLOCK TAKEN OFF
+READING: NOT PROVEN: A FAULT OF 20 IS NOT RULED OUT (40/300 is outside its margin; it fits only with the clock taken off)
 
 == fault
   the old way, 10+0.1              less CCRL +60 +/- 10
   the fix, 40/300                  less CCRL +43 +/- 12
   40/300 with the clock taken off  less CCRL +39 +/- 15
-READING: NOT PROVEN
+READING: NOT PROVEN (40/300 is outside its margin, and with the clock taken off too)
 
 == both right
   the old way, 10+0.1              less CCRL +4 +/- 10
