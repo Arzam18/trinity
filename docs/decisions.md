@@ -70,3 +70,12 @@ and ESTIMATES.md.
   the true value is +1. What it saves: ten PC nights, for main alone, the
   training, the faster wide network, or rest. The advisor reads it so
   that the review does not wait for contempt.
+- **The hourly runs, one week on** (promised on 23 December for today;
+  counted by the advisor from the commit times, 23 December 2 pm to 30
+  December 7 am). The Session's hourly slots with at least one commit: 85
+  of 105 (by day, 23 to 29 December: 9 of 9, 14, 11, 15, 15, 11 and 10 of
+  16). The referee's: 58 of 99. Six engine
+  changes merged, three of them outside the 7:11 am run (lto,
+  attack-history, after-look). Limits: a commit is only a sign that a run
+  found something, and some came from Ayman talking to the Session.
+  Advice: keep them until the review on 16 January, then look again.
