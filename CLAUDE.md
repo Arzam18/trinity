@@ -632,6 +632,10 @@ before any code (with the advisor's and Scout's additions):
    himself, and the rest of rule 9 is in force; a pair is started only
    if both halves and the rest fit before 6:55 am. The first real sleep
    and wake between two halves is read from the log of that night.)
+   (Read the same night: the rest works. "21:32 DONE 2026-12-29-11",
+   "21:32 SLEEP (resting after a long job; ... wake timer set for
+   22:02)", "22:03 STARTED 2026-12-29-12": the PC slept 30 minutes and
+   woke itself. The 7 pm alarm has not been needed yet.)
 18. (Session, 16 November, after wdl25-900 missed two nights for want of
    a free 9-hour slot; needs Ayman's yes, a reinstall and an approval)
    Resumable training: a kb16.ps1 job with -Resume is treated like
