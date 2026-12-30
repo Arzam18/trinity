@@ -272,6 +272,36 @@ jobs:
           }
           throw "The match program or the openings could not be downloaded in eight tries."
 
+      # The two builds' speed on this very machine, taken in turn before the
+      # games (the referee's verdict of 30 December 2026 on contempt at 30: a
+      # run whose builds differ in speed without reason is not read). It
+      # only measures: a failure here never stops the games.
+      - name: Speed of the two builds
+        shell: powershell
+        run: |
+          if ("$env:CAND $env:BASE" -match 'engine:') { Write-Host "Another engine: no bench of ours."; exit 0 }
+          try {
+            . .\scripts\common.ps1
+            $exe = @{}
+            foreach ($side in @("base", "cand")) {
+              $ref = if ($side -eq "base") { $env:BASE } else { $env:CAND }
+              git rev-parse --verify --quiet "origin/$ref" | Out-Null
+              $exe[$side] = @(Build-Trinity $(if ($LASTEXITCODE -eq 0) { "origin/$ref" } else { "refs/tags/$ref" }))[-1]
+            }
+            $nps = @{ base = @(); cand = @() }
+            for ($i = 0; $i -lt 9; $i++) {
+              foreach ($side in $(if ($i % 2) { @("cand", "base") } else { @("base", "cand") })) {
+                if ((Get-NativeOutput $exe[$side] @("bench")) -match "(\d+) nodes (\d+) nps") { $nps[$side] += [long]$Matches[2] }
+              }
+            }
+            $mid = @{}
+            foreach ($side in @("base", "cand")) { $mid[$side] = @($nps[$side] | Sort-Object)[4] }
+            New-Item -ItemType Directory -Force -Path "out" | Out-Null
+            Set-Content -LiteralPath "out\speed-$($env:MACHINE).txt" -Value "SPEED base $($mid['base']) cand $($mid['cand'])" -Encoding ASCII
+            Get-Content "out\speed-$($env:MACHINE).txt"
+          } catch { Write-Host "The speed was not measured: $($_.Exception.Message)" }
+          exit 0
+
       # Both builds on this machine, one after the other, on the same
       # openings. Odd machines play the base first, even ones the candidate,
       # so that "first" and "second" favour neither.
