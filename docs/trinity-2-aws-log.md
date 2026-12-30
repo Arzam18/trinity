@@ -77,4 +77,4 @@ would fit only just or not at all.
   estimated used $33.95, remaining $86.05 of $120. The credit is paying for
   the runs of 27 December. The page lags by up to a day, so this is not the
   final sum; about $58 is expected for all runs together.
-- 29 December, 4:30 pm (Ayman, Budgets page): $57.25 used in all, against the $50 monthly budget, which only sends warnings. About $62.75 of the $120 credit should be left; the Credits page has not been read again yet.
+- 29 December, 4:30 pm (Ayman, Budgets page): $57.25 used in all, against the $50 monthly budget, which only sends warnings. Credits page, 4:35 pm: estimated used $57.25, remaining $62.75 of $120, so the credit covers all of it (estimates until the monthly invoice).
