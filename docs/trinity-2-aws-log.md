@@ -17,7 +17,7 @@ work shows real potential. The credit is $120, valid to 25 December 2027.
 | Trial, 4 cores | 25 Dec, 12:30 pm | done, passed | 2,102,937 (a check, not for training) | $0.10, paid by the credit |
 | Start 1, 96 cores | 27 Dec, 10:08 am | refused: we offered $1.70 an hour, AWS wanted at least $1.8054 | none | none |
 | Start 2 | 27 Dec, 10:19 am | stopped itself at 11:58 am, too slow | 40,005,167, kept | about $3 (estimate) |
-| Start 3 | 27 Dec, 12:38 pm | DONE, 28 Dec, 7:11 pm ("END: DONE", report.txt) | 760,094,381, kept | about $55 expected, $62.33 at most; final sum still to be read |
+| Start 3 | 27 Dec, 12:38 pm | DONE, 28 Dec, 7:11 pm ("END: DONE", report.txt) | 760,094,381, kept | about $55 expected, $62.33 at most; the whole account stood at $57.25 on 29 December, 4:30 pm (Budgets page), all starts together |
 
 In all **800,099,548** positions for training (760,094,381 + 40,005,167), 24.9
 million an hour in start 3, 259,701 for each core. Four files, 25.6 GB:
@@ -77,4 +77,4 @@ would fit only just or not at all.
   estimated used $33.95, remaining $86.05 of $120. The credit is paying for
   the runs of 27 December. The page lags by up to a day, so this is not the
   final sum; about $58 is expected for all runs together.
-- After the run: the machine is gone, and the final cost goes in the table.
+- 29 December, 4:30 pm (Ayman, Budgets page): $57.25 used in all, against the $50 monthly budget, which only sends warnings. About $62.75 of the $120 credit should be left; the Credits page has not been read again yet.
