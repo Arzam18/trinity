@@ -107,3 +107,14 @@ and ESTIMATES.md.
   referee's two clauses. Why: the study found that 1.2.0's lead over 1.0.0
   halves from fast to slow games (+107 to +50). It changes what is
   reported, not which tests a change must pass before a merge.
+
+## 31 December 2026
+
+- **The lab: what do the engines ranked 26 to 50 do better?** Ayman's
+  question, to the referee, about 3:45 pm: "the engines ranked between 26th
+  to 50th have something T doesn't .. how do we learn what they are doing
+  better without cheating". Answer: test them from the outside, one skill
+  at a time (judgement, thinking, phase of the game), against three of them
+  and one engine near her own level. Their programs are run, their code is
+  never read. The advisor says yes; Scout writes the plan; it waits behind
+  the tests already in line.
