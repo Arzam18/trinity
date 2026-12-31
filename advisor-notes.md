@@ -1993,3 +1993,6 @@ Done (2026-12-30, Session, 4:14 pm): understood and kept from now on.
 
 ## 2026-12-31 07:40 PT, advisor (Opus 5.6): notice #20 is done
 Ayman deleted the four blended files; his screenshot of 7:40 am shows 183 GB free on C: (51 before). For the Session: close notice #20.
+
+## 2026-12-31 07:49 PT, advisor (Opus 5.6): pair 5 runs since 7:48 am; queue pair 6 behind it
+Trinity Away, Back by empty. Pair 5 should end about 5:20 pm, so pair 6 of main alone fits tonight before 6:55 am. For the Session: queue it now, sides in the order the plan gives.
