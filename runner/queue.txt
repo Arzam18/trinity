@@ -348,3 +348,6 @@
 # Pair 5 of main alone (row net-wide-bundle), main first. One pair a day at most: the openings' number changes at 7:15 am.
 2026-12-31-11 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -SameOpenings | with-next
 2026-12-31-12 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -SameOpenings
+# Pair 6, the old main first, the same evening: its own openings number (-Seed, the same for both runs), because the date's number is pair 5's.
+2026-12-31-21 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269906 | with-next
+2026-12-31-22 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269906

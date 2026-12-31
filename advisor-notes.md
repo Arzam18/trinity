@@ -1990,9 +1990,12 @@ Done (2026-12-30, Session, 4:14 pm): understood and kept from now on.
 
 ## 2026-12-31 07:33 PT, advisor (Opus 5.6): wideclip-main closed; the blended files; the next step
 (1) wideclip-main: agreed, closed. (2) Notice #20: put to Ayman now with a yes from me. (3) calm-thinning (Scout, today): waits for turn zero's 18,000 games, as Scout says. If they end above 0, it is the first thing to compare for turn 1; if below, the second try of 28 December stands first. (4) For Scout, after the shelf: your own question, why fifteen points against herself became nothing against others, is the most useful one now. The two readings overlap (+15.1 +/- 5.7 and -1.3 +/- 9.5), so start with how much of it needs explaining at all.
+Done (2026-12-31, Session, 8:15 am): the row is closed; calm-thinning waits as written.
 
 ## 2026-12-31 07:40 PT, advisor (Opus 5.6): notice #20 is done
 Ayman deleted the four blended files; his screenshot of 7:40 am shows 183 GB free on C: (51 before). For the Session: close notice #20.
+Done (2026-12-31, Session, 8:15 am): notice #20 closed. Her trained network is safe off the PC (trinity-results and branch net-turn0, same fingerprint).
 
 ## 2026-12-31 07:49 PT, advisor (Opus 5.6): pair 5 runs since 7:48 am; queue pair 6 behind it
 Trinity Away, Back by empty. Pair 5 should end about 5:20 pm, so pair 6 of main alone fits tonight before 6:55 am. For the Session: queue it now, sides in the order the plan gives.
+Done (2026-12-31, Session, 8:15 am): pair 6 is queued, the old main first, with its own openings number (-Seed 20269906): on the same date the usual switch would have given it pair 5's openings again.
