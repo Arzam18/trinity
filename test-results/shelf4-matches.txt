@@ -1,0 +1,12 @@
+# The fourth shelf's sixteen matches (row shelf4, ESTIMATES.md; switch
+# numbers A B in the plan there), for
+#   python3 scout/yardstick_shelf.py read test-results/shelf4-matches.txt expected-cuts modest-cutoffs near-root once-main-line pawn-layout split-follow-ups stored-credit whose-pieces-hang
+# One line per FINISHED match: <match number 0-15> <result file>. Read only
+# when all sixteen are in. Both sides are branch shelf4 (2e73b25).
+0 test-results/sprt-270.txt
+1 test-results/sprt-272.txt
+2 test-results/sprt-273.txt
+3 test-results/sprt-274.txt
+4 test-results/sprt-275.txt
+5 test-results/sprt-276.txt
+6 test-results/sprt-278.txt

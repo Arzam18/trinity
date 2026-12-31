@@ -3015,6 +3015,9 @@ network, and the second week merged nothing):
    question, main against main at 40/300 must read zero within about 5;
    that is about 22 pool runs of 270 games a build, so when to spend them
    is a question of direction.
+  31 December, 1:12 pm. Shelf matches 0 to 6 are in (list:
+   test-results/shelf4-matches.txt; read when all sixteen are), 7 waits
+   its turn. PC: pair 5's first half done (12:19 pm), the second playing.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
