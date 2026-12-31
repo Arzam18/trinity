@@ -1,0 +1,3 @@
+Thu Dec 31 14:46:35 UTC 2026
+forecast before reading: her evaluation (a one-ply look against 300,000 positions) errs about 10% more in winning-chance points on positions from real games against others than on her practice positions at the same number of pieces and the same size of score; practice games that start from real-game positions land in between. Real positions look different: fewer lost castling rights, more pawns, more level scores.
+second forecast, before reading: the fifth of practice positions where her 5,000-position score disagrees most with her first look holds about 60% of her squared error, and about 70% of such a disagreement is still there at 300,000
