@@ -4121,6 +4121,10 @@ network, and the second week merged nothing):
   passed 1 (rep-history, a no-worse test), merged 3 (rep-history by
   its rule; tm-front and print-endings on Ayman's decision), failed
   3 (ending-pawns, ending-draws, tm-pieces).
+  Updated 31 December, 7:15 am (pace routine): week of 28 December so
+  far: closed today wideclip-main (-1.3 +/- 9.5 at 40/300 against the
+  rated engines); in test the fourth shelf (eight ideas, 5 of 16
+  matches played) and net-turn0 (9,000 of 18,000 games); merged none.
   Updated 30 December, 7:20 am (pace routine): week of 28 December so
   far: 2 candidate builds written (wideclip-main, shelf4 with eight
   ideas); wideclip-main tested at three clocks (8+0.08 failed, 30+0.3
