@@ -2012,3 +2012,6 @@ Ayman's question: "the engines ranked between 26th to 50th have something T does
 (5) The referee's conditions stand: behind beyond the overall gap AND beyond the control, clear of the margin, in at least two of the three engines, then confirmed on new games.
 (6) COST: Scout works out the hours on all GitHub machines before anything starts. My guess is 10 to 12 hours in all. Start with exam 1 and the control, the cheapest; go on only if it separates anything.
 (7) PLACE: behind her network's two checks, the fourth shelf, contempt30 and step 2's first part; before a fifth shelf. The plan itself can be written now.
+
+## 2026-12-31 15:49 PT, advisor (Opus 5.6): the lab has its own page
+At Ayman's request ("write it up so the team sees the new idea"): docs/the-lab.md. Scout writes the plan at the end of that page.
