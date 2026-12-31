@@ -101,3 +101,9 @@ and ESTIMATES.md.
   double starts or repeated lines found in the commits. Active hours: 91 of
   113. Limit: the next commit need not be about that result. Advice
   unchanged: hourly until 16 January.
+- **4:07 pm, slow games count.** "Fast games are only for sorting ideas. A
+  gain counts only when slow games show it, and we stop adding up fast
+  gains. -- yes". Now a standing rule (CLAUDE.md, rule 4), with the
+  referee's two clauses. Why: the study found that 1.2.0's lead over 1.0.0
+  halves from fast to slow games (+107 to +50). It changes what is
+  reported, not which tests a change must pass before a merge.

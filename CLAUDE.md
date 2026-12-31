@@ -252,6 +252,18 @@ merges, releases and contact with CCRL (rule 6).
    (calibration). Expect self-play gains to shrink against other engines.
 4. Log every predicted gain next to the actual result in `ESTIMATES.md`,
    and use that history to calibrate future estimates.
+   (Owner, 30 December 2026, 4:07 pm: "Fast games are only for sorting
+   ideas. A gain counts only when slow games show it, and we stop adding
+   up fast gains. -- yes", after the measuring study's step 1: 1.2.0 over
+   1.0.0 is +107 at 10+0.1 and +50 at 40/300.) SLOW GAMES COUNT. Fast
+   tests only sort ideas. A round's or a release's gain is its 40/300
+   result against the rated engines; from GitHub's pool test only once
+   main against main at 40/300 there has read zero with a margin of about
+   5 or less (the condition of 25 December stands). Fast gains are never
+   added up; where a forecast needs one, it counts at about one half
+   (measured: 0.47 +/- 0.09). A 40/300 gain is our own measure: progress
+   toward the goal is still reported against CCRL's own numbers. Which
+   tests a change must pass before a merge is unchanged.
 5. Protect credit: no scheduled check-ins or PR watching. Wait for the
    owner to paste results. One exception (owner, 18 October 2026): a daily
    morning check-in (scheduled task "Trinity morning check-in", 6:20 am
