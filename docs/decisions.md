@@ -93,3 +93,11 @@ and ESTIMATES.md.
   things". So planned work may follow on by day and night while he is
   away, with the 30-minute sleep after every long job. It replaces the
   pause by day of 28 December ("Pc needs a break").
+- **The hourly runs, the second half of the count** (4 pm): the wait from a
+  GitHub result (tests and pool runs, 7 am to 10 pm) to the Session's next
+  commit: median 19 minutes, longest 87, over 46 results; the week before:
+  median 103 minutes, longest 1,351 (22.5 hours), over 21. No result
+  that came in by day waited over 3 hours (9 did the week before). No
+  double starts or repeated lines found in the commits. Active hours: 91 of
+  113. Limit: the next commit need not be about that result. Advice
+  unchanged: hourly until 16 January.
