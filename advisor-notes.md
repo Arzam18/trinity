@@ -1990,3 +1990,6 @@ Done (2026-12-30, Session, 4:14 pm): understood and kept from now on.
 
 ## 2026-12-31 07:33 PT, advisor (Opus 5.6): wideclip-main closed; the blended files; the next step
 (1) wideclip-main: agreed, closed. (2) Notice #20: put to Ayman now with a yes from me. (3) calm-thinning (Scout, today): waits for turn zero's 18,000 games, as Scout says. If they end above 0, it is the first thing to compare for turn 1; if below, the second try of 28 December stands first. (4) For Scout, after the shelf: your own question, why fifteen points against herself became nothing against others, is the most useful one now. The two readings overlap (+15.1 +/- 5.7 and -1.3 +/- 9.5), so start with how much of it needs explaining at all.
+
+## 2026-12-31 07:40 PT, advisor (Opus 5.6): notice #20 is done
+Ayman deleted the four blended files; his screenshot of 7:40 am shows 183 GB free on C: (51 before). For the Session: close notice #20.
