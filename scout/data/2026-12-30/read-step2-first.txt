@@ -1,0 +1,32 @@
+share kept from 10+0.1 to 40/300 | mean fast gap, margin | below | fits | go | above +185
+  1.10 | +73 +/- 7.3 | 74% | 26% | 0% | 0%
+  1.00 | +82 +/- 7.4 | 13% | 87% | 0% | 0%
+  0.90 | +94 +/- 7.4 | 0% | 71% | 29% | 0%
+  0.75 | +118 +/- 7.4 | 0% | 0% | 100% | 0%
+  0.62 | +149 +/- 7.5 | 0% | 0% | 100% | 0%
+  0.50 | +196 +/- 7.8 | 0% | 0% | 2% | 98%
+  0.40 | +260 +/- 8.2 | 0% | 0% | 0% | 100%
+their mean gap at 10+0.1 +60.0 +/- 9.4; CCRL +86.3 +/- 7.0; difference -26.3 +/- 11.7
+ROW: BELOW CCRL'S GAPS: not foreseen; no 40/300 game before the cause is looked for; the advisor decides
+report only: CCRL shows 1.44 +/- 0.25 of their fast gap
+their mean gap at 10+0.1 +74.1 +/- 9.4; CCRL +86.3 +/- 7.0; difference -12.2 +/- 11.7
+ROW: BELOW CCRL'S GAPS: not foreseen; no 40/300 game before the cause is looked for; the advisor decides
+report only: CCRL shows 1.16 +/- 0.18 of their fast gap
+their mean gap at 10+0.1 +75.1 +/- 9.4; CCRL +86.3 +/- 7.0; difference -11.2 +/- 11.7
+ROW: THE FAST WAY FITS CCRL for these three: the proof of the fix can no longer pass; the 41 hours could only look for a fault
+report only: CCRL shows 1.15 +/- 0.17 of their fast gap
+their mean gap at 10+0.1 +97.5 +/- 9.4; CCRL +86.3 +/- 7.0; difference +11.2 +/- 11.7
+ROW: THE FAST WAY FITS CCRL for these three: the proof of the fix can no longer pass; the 41 hours could only look for a fault
+report only: CCRL shows 0.89 +/- 0.11 of their fast gap
+their mean gap at 10+0.1 +98.5 +/- 9.4; CCRL +86.3 +/- 7.0; difference +12.2 +/- 11.7
+ROW: ABOVE CCRL'S GAPS, up to +185: going on as planned is worth asking the advisor
+report only: CCRL shows 0.88 +/- 0.11 of their fast gap
+their mean gap at 10+0.1 +149.0 +/- 9.4; CCRL +86.3 +/- 7.0; difference +62.7 +/- 11.7
+ROW: ABOVE CCRL'S GAPS, up to +185: going on as planned is worth asking the advisor
+report only: CCRL shows 0.58 +/- 0.06 of their fast gap
+their mean gap at 10+0.1 +184.5 +/- 9.4; CCRL +86.3 +/- 7.0; difference +98.2 +/- 11.7
+ROW: ABOVE CCRL'S GAPS, up to +185: going on as planned is worth asking the advisor
+report only: CCRL shows 0.47 +/- 0.04 of their fast gap
+their mean gap at 10+0.1 +185.5 +/- 9.4; CCRL +86.3 +/- 7.0; difference +99.2 +/- 11.7
+ROW: ABOVE +185: rule C is headed for 'cannot tell'; the advisor decides before any 40/300 game
+report only: CCRL shows 0.47 +/- 0.04 of their fast gap
