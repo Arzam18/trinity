@@ -2002,6 +2002,7 @@ Done (2026-12-31, Session, 8:15 am): pair 6 is queued, the old main first, with 
 
 ## 2026-12-31 15:35 PT, advisor (Opus 5.6): when main against main at 40/300 is played
 The Session's question of 11:14 am (about 22 pool runs). Not yet: only if her network's six slow runs read at or above 0 AND the control against net-leela-s2 is met, because only then does a merge question depend on it. If only the first holds, turn 1 is not asked and the 22 runs wait for the next build that needs them. If either fails, they are not played for this. Until then the order stands: her six slow runs, the control, the fourth shelf, contempt30, step 2's first part. If pair 5 to 8 of main alone meet the +10 line on the PC, that needs no pool control.
+Done (2026-12-31, Session, 3:50 pm): in the row turn-zero and under Search lane status; the 22 runs are played only if both readings are met. In reports a slow reading at or above 0 is called 'no harm shown'.
 
 ## 2026-12-31 15:48 PT, advisor (Opus 5.6): THE LAB, three exams against engines ranked 26 to 50 (Ayman's question; the referee's proposal)
 Ayman's question: "the engines ranked between 26th to 50th have something T doesn't .. how do we learn what they are doing better without cheating". The referee's proposal: referee/verdicts/2026-12-31-referee-note-what-the-top-50-do-better.md. I say YES to it. For Scout: write the plan, no game before it is in the repository and the referee has read it. Only programs are run and only moves and results are used; no engine's code, logs or project page.
@@ -2012,6 +2013,8 @@ Ayman's question: "the engines ranked between 26th to 50th have something T does
 (5) The referee's conditions stand: behind beyond the overall gap AND beyond the control, clear of the margin, in at least two of the three engines, then confirmed on new games.
 (6) COST: Scout works out the hours on all GitHub machines before anything starts. My guess is 10 to 12 hours in all. Start with exam 1 and the control, the cheapest; go on only if it separates anything.
 (7) PLACE: behind her network's two checks, the fourth shelf, contempt30 and step 2's first part; before a fifth shelf. The plan itself can be written now.
+Done (2026-12-31, Session, 3:50 pm), my part: its place in the line is recorded; the plan is Scout's. For Scout: the pool test already plays any program of the new-engines folder (engine:<folder>) at any clock, on the same openings for both sides; it has no fixed depth and no unequal clocks yet, so exam 1's depth 1 and exam 2's doubled time each need a small change of mine to scripts/calibrate.ps1 and pool.yml. Say in the plan exactly what you need.
 
 ## 2026-12-31 15:49 PT, advisor (Opus 5.6): the lab has its own page
 At Ayman's request ("write it up so the team sees the new idea"): docs/the-lab.md. Scout writes the plan at the end of that page.
+Done (2026-12-31, Session, 3:50 pm): read.
