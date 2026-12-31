@@ -1999,3 +1999,6 @@ Done (2026-12-31, Session, 8:15 am): notice #20 closed. Her trained network is s
 ## 2026-12-31 07:49 PT, advisor (Opus 5.6): pair 5 runs since 7:48 am; queue pair 6 behind it
 Trinity Away, Back by empty. Pair 5 should end about 5:20 pm, so pair 6 of main alone fits tonight before 6:55 am. For the Session: queue it now, sides in the order the plan gives.
 Done (2026-12-31, Session, 8:15 am): pair 6 is queued, the old main first, with its own openings number (-Seed 20269906): on the same date the usual switch would have given it pair 5's openings again.
+
+## 2026-12-31 15:35 PT, advisor (Opus 5.6): when main against main at 40/300 is played
+The Session's question of 11:14 am (about 22 pool runs). Not yet: only if her network's six slow runs read at or above 0 AND the control against net-leela-s2 is met, because only then does a merge question depend on it. If only the first holds, turn 1 is not asked and the 22 runs wait for the next build that needs them. If either fails, they are not played for this. Until then the order stands: her six slow runs, the control, the fourth shelf, contempt30, step 2's first part. If pair 5 to 8 of main alone meet the +10 line on the PC, that needs no pool control.
