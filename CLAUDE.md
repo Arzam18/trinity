@@ -131,6 +131,18 @@ merges, releases and contact with CCRL (rule 6).
    It is not a time limit: what has been started is finished, nothing is
    rushed, shortened or dropped for the date, and new ideas and tests are
    welcome. The +10 line and the daily drift check are unchanged.
+   (Owner, 31 December 2026, 5:07 pm: "what date?  eliminate jan 16 date
+   .. no date .. we are open forever because we review this project every
+   freakin day", after "dont rush anything .. let it play out naturally":)
+   NO REVIEW DATE. The review of 16 January is gone, and no other date
+   takes its place; this wins over every review date, "last date" and
+   "at the review" in this file. The project is open and is reviewed
+   every day. Nothing parks Trinity by itself: parking, like going on, is
+   Ayman's word on any day he chooses. The +10 line (40/300 against the
+   rated engines, margin clear of zero, then the confirming games) stays
+   as the measure of a real gain, and any agent still says plainly when
+   it thinks the work is off track or drifting. The goal of rule 1 (top
+   50 by October 2027) is unchanged.
    (Owner, 23 December 2026, 8:24 am, "Yes to all four", to the
    Session's four questions of that morning, ESTIMATES.md, Decisions
    needed:) (1) The shelf bundle is merged into main (it passed #205;

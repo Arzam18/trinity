@@ -120,3 +120,10 @@ and ESTIMATES.md.
   the tests already in line.
 - **5:06 pm, pace.** "dont rush anything .. let it play out naturally". The
   tests and the lab keep their order; nothing is hurried for a date.
+- **5:07 pm, no review date.** "what date?  eliminate jan 16 date .. no date
+  .. we are open forever because we review this project every freakin day".
+  The review of 16 January is removed, with nothing in its place. The
+  advisor reads it so: nothing parks Trinity by itself any more; the +10
+  line stays as the measure of a real gain; the goal (top 50 by October
+  2027) stays. The hourly runs, until now advised "until 16 January", go on
+  until he says otherwise.

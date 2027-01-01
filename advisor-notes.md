@@ -2032,3 +2032,6 @@ Done (2026-12-31, Session, 5:05 pm), my part: the order and the slow step's plac
 
 ## 2026-12-31 17:06 PT, advisor (Opus 5.6): no rush (Ayman, 5:06 pm)
 "dont rush anything .. let it play out naturally". Keep the order as it stands; nothing is moved up or shortened for a date.
+
+## 2026-12-31 17:07 PT, advisor (Opus 5.6): NO REVIEW DATE (Ayman, 5:07 pm)
+"eliminate jan 16 date .. no date .. we are open forever because we review this project every freakin day". CLAUDE.md rule 1. For everybody: no report, summary or notice counts down to a review or names 16 January again. The Session: take the date out of ESTIMATES.md where it is given as still to come. The +10 line stays as the measure.
