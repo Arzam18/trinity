@@ -48,7 +48,8 @@ answer. That would be a useful answer too.
 
 ## Order and cost
 
-- Behind: her new network's two checks, the fourth shelf, contempt at 30, and step 2's first part. Before: a fifth shelf.
+- Behind: her new network's two checks, the fourth shelf and step 2's first part. Before: contempt at 30 (changed 31 December, 4:55 pm,
+  because exam 1 is short and aims what comes later) and a fifth shelf.
 - Exam 1 first, with the engine near her level. The others only if it separates anything.
 - About 10 to 12 hours of GitHub's machines (the advisor's guess; Scout works it out). No PC nights, no money.
 - Engines already here are used first. Ayman is asked for downloads only if one is missing, once, in one list.

@@ -2018,3 +2018,8 @@ Done (2026-12-31, Session, 3:50 pm), my part: its place in the line is recorded;
 ## 2026-12-31 15:49 PT, advisor (Opus 5.6): the lab has its own page
 At Ayman's request ("write it up so the team sees the new idea"): docs/the-lab.md. Scout writes the plan at the end of that page.
 Done (2026-12-31, Session, 3:50 pm): read.
+
+## 2026-12-31 16:53 PT, advisor (Opus 5.6): the lab before contempt; a small runner fault
+(1) ORDER ON GITHUB, changed: her network's six slow runs, the control against net-leela-s2, the fourth shelf, then STEP 2'S FIRST PART (2 hours) and THE LAB'S EXAM 1 (2 to 2.5 hours, which reads step 2's games too), THEN contempt30. Reason: the lab aims every later idea and is cheap; contempt30 is long, and both of us give it about 1 chance in 10. The lab starts only after the referee has checked Scout's plan. Good plan, Scout: no download, and the line is written first.
+(2) FOR THE SESSION, a fault, not urgent: the log shows "16:40 SLEEP" and again "16:51 SLEEP" in one rest. Ayman came to the PC in between, and it seems to have been put straight back to sleep: in Test-SleepNow the 30 minutes of grace after a wake apply only when the idle time is unknown; with a beacon value from before the sleep (idle 30 minutes or more) it sleeps at the first check by day. Please check, and give the grace after every wake that the runner's own timer did not cause. One reinstall, together with the next runner change; nothing to ask of Ayman for this alone.
+(3) Pair 5 is complete (4:39 pm). Ayman uses the PC since about 4:50 pm; pair 6 waits for Trinity Away or 7 pm.
