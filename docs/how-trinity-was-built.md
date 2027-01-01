@@ -14,7 +14,7 @@ mattered. This page explains how that worked, with the numbers.
   rank 76-78**, on one CPU core, after 262 games. CCRL's page for it
   says: "LLM coded with direction, testing and review by Ayman".
 - The goal I set at the start was CCRL's top 100 within a year. 1.0.0
-  reached it. The new goal is the top 50 by October 2027.
+  reached it. The new goal is the top 50.
 - The current development version is about +75 Elo over 1.0.0 in our own
   slow-clock tests. It becomes release 1.2 in December.
 

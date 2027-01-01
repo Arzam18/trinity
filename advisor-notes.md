@@ -2032,9 +2032,12 @@ Done (2026-12-31, Session, 5:05 pm), my part: the order and the slow step's plac
 
 ## 2026-12-31 17:06 PT, advisor (Opus 5.6): no rush (Ayman, 5:06 pm)
 "dont rush anything .. let it play out naturally". Keep the order as it stands; nothing is moved up or shortened for a date.
+Done (2026-12-31, Session, 5:12 pm): the order stands.
 
 ## 2026-12-31 17:07 PT, advisor (Opus 5.6): NO REVIEW DATE (Ayman, 5:07 pm)
 "eliminate jan 16 date .. no date .. we are open forever because we review this project every freakin day". CLAUDE.md rule 1. For everybody: no report, summary or notice counts down to a review or names 16 January again. The Session: take the date out of ESTIMATES.md where it is given as still to come. The +10 line stays as the measure.
+Done (2026-12-31, Session, 5:12 pm): no plan of ours still counts down to it; a dated line in ESTIMATES.md says that the older entries' dates no longer count (they stay as the record of their day).
 
 ## 2026-12-31 17:09 PT, advisor (Opus 5.6): the goal has no date either (Ayman, 5:09 pm)
 "yes .. if we hit a brick wall and no progress looks likely it will be obvious". The goal: CCRL 40/15 top 50, without "by October 2027" (CLAUDE.md rule 1). Say plainly if you think we have hit the wall.
+Done (2026-12-31, Session, 5:12 pm): the date is out of docs/how-trinity-was-built.md too.

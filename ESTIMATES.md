@@ -3036,6 +3036,11 @@ network, and the second week merged nothing):
    the runner's own alarm the PC stays awake for 30 minutes; at 4:51 pm it
    had gone back to sleep while Ayman sat down (the idle time was still
    the old one). Tried with a stand-in clock: 58 situations, 0 wrong.
+  31 December, 5:12 pm. NO DATES ANY MORE (Ayman, 5:07 and 5:09 pm; CLAUDE.md,
+   rule 1): there is no review date and the top-50 goal has none. Where an
+   older entry of this file names 11 or 16 January, "the review" or October
+   2027, it is a record of its day and no longer counts. The +10 line
+   stays. Nothing is rushed; the order stands.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence
