@@ -351,3 +351,6 @@
 # Pair 6, the old main first, the same evening: its own openings number (-Seed, the same for both runs), because the date's number is pair 5's.
 2026-12-31-21 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269906 | with-next
 2026-12-31-22 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -Seed 20269906
+# Pair 7, main first, for 1 January or later (openings by the date).
+2026-12-31-31 | pc | scripts/calibrate.ps1 | -Ref base-1226b -TC 40/300 -Rounds 16 -Hash 256 -SameOpenings | with-next
+2026-12-31-32 | pc | scripts/calibrate.ps1 | -Ref base-1222-shared -TC 40/300 -Rounds 16 -Hash 256 -SameOpenings
