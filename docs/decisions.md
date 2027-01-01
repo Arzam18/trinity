@@ -124,6 +124,9 @@ and ESTIMATES.md.
   .. we are open forever because we review this project every freakin day".
   The review of 16 January is removed, with nothing in its place. The
   advisor reads it so: nothing parks Trinity by itself any more; the +10
-  line stays as the measure of a real gain; the goal (top 50 by October
-  2027) stays. The hourly runs, until now advised "until 16 January", go on
+  line stays as the measure of a real gain. The hourly runs, until now advised "until 16 January", go on
   until he says otherwise.
+- **5:09 pm, the goal has no date either.** Told that the date of the top-50
+  goal (October 2027) was kept and could go too: "yes .. if we hit a brick
+  wall and no progress looks likely it will be obvious". The goal is now
+  CCRL 40/15 top 50, with no date.

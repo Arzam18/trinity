@@ -141,8 +141,12 @@ merges, releases and contact with CCRL (rule 6).
    Ayman's word on any day he chooses. The +10 line (40/300 against the
    rated engines, margin clear of zero, then the confirming games) stays
    as the measure of a real gain, and any agent still says plainly when
-   it thinks the work is off track or drifting. The goal of rule 1 (top
-   50 by October 2027) is unchanged.
+   it thinks the work is off track or drifting.
+   (Owner, the same day, 5:09 pm, "yes .. if we hit a brick wall and no
+   progress looks likely it will be obvious", to the advisor's "If you
+   want that date gone too, just say so":) THE GOAL HAS NO DATE EITHER:
+   CCRL 40/15 top 50, without "by October 2027". What stops the work is
+   a brick wall, seen and said plainly, not a calendar.
    (Owner, 23 December 2026, 8:24 am, "Yes to all four", to the
    Session's four questions of that morning, ESTIMATES.md, Decisions
    needed:) (1) The shelf bundle is merged into main (it passed #205;
