@@ -1,0 +1,11 @@
+300+3, added up opponent by opponent: 1.0.0 W170 L244 D1206, 1.2.0 W249 L95 D1276, +49.0 +/- 9.4; the six runs agree: chance figure 3.9, 95% limit 11.1
+40/300, added up opponent by opponent: 1.0.0 W156 L261 D1203, 1.2.0 W236 L107 D1277, +50.3 +/- 9.8; the six runs agree: chance figure 3.2, 95% limit 11.1
+both slow clocks, 12 runs (beside, enters no line): +49.6 +/- 6.8
+  akimbo-1.0.0   both slow clocks +56 +/- 16 (1.0.0 55.1%, 1.2.0 62.8%, 648 games each)
+  Hobbes         both slow clocks +54 +/- 15 (1.0.0 31.8%, 1.2.0 38.9%, 648 games each)
+  Patricia       both slow clocks +56 +/- 16 (1.0.0 54.2%, 1.2.0 62.0%, 648 games each)
+  Bread          both slow clocks +55 +/- 14 (1.0.0 48.9%, 1.2.0 56.8%, 648 games each)
+  Prune          both slow clocks +36 +/- 13 (1.0.0 46.2%, 1.2.0 51.4%, 648 games each)
+  the five agree: chance figure 6.0, 95% limit 9.5
+rule E, her side: share of the 10+0.1 gap left at 40/300 0.47 +/- 0.09
+her excess over CCRL at 40/300, clock not taken off: 55 +/- 47

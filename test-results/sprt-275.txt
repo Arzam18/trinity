@@ -1,0 +1,13 @@
+SPRT test #275, finished 2026-12-31 14:28 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/52969502731 (run id 52969502731)
+SPRT RESULT: FAILED - 'shelf4' is not stronger than 'shelf4'
+Where: GitHub Actions, 15 of 15 jobs finished
+Test: shelf4 (bench 783984) vs shelf4 (bench 783984), tc 8+0.08, bounds [0, 5]
+Games: 9000, Wins: 2079, Losses: 2200, Draws: 4721, Points: 4439.5 (49.33 %)
+Ptnml(0-2): [43, 1129, 2259, 1044, 25]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: -4.67 +/- 3.74, nElo: -8.97 +/- 7.18
+LLR: -4.28 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): shelf4 won 2079 / 0; shelf4 won 2199 / 1; draws 2871 / 1850
+Shelf switches: the first side (counted as shelf4 above) played with 155, the second side with 100

@@ -64,3 +64,5 @@ page.
 | 2026-12-25 | https://www.chessprogramming.org/Search_Progression | the section list only | the same file |
 | 2026-12-25 | https://www.chessprogramming.org/Node_Types | the section list only | the same file; not read further |
 | 2026-12-25 | https://arxiv.org/html/1902.10565v5 | 3.1 Playout Cap Randomization, 5.2 Ablation Runs (352 code blocks or fragments removed on the page: the formulae and symbols in the text) | Scout, scout/2026-12-25-4.md: split-budget self-play. Read again on Ayman's "Write up split-budget" (25 December, about 12:01 pm); first read on 22 December and not used then |
+| 2026-12-30 | https://www.chessprogramming.org/History_Heuristic | the section list only (3 code blocks or fragments removed; none shown) | scout/2026-12-30.md: looked up whether near-root or split-follow-ups are described there; the list names neither |
+| 2026-12-31 | https://arxiv.org/abs/1511.05952 | the abstract page (no code blocks on the page) | Scout, scout/2026-12-31.md: calm-thinning, learning more often from surprising positions; the rule and numbers are our own |

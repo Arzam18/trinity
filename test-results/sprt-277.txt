@@ -1,0 +1,13 @@
+SPRT test #277, finished 2026-12-31 17:13 UTC
+Run: https://github.com/ayman803/trinity/actions/runs/52988195826 (run id 52988195826)
+Continues run id 52868694813; the totals below include it.
+SPRT RESULT: PASSED - 'net-turn0' is stronger than 'base-1226b'
+Where: GitHub Actions, 15 of 15 jobs finished (plus an earlier run)
+Test: net-turn0 (bench 710953) vs base-1226b (bench 783984), tc 8+0.08, bounds [0, 5]
+Games: 18000, Wins: 4640, Losses: 4342, Draws: 9018, Points: 9149.0 (50.83 %)
+Ptnml(0-2): [74, 2060, 4476, 2274, 116]
+Games lost on time (either side): 0
+Illegal moves: 0; crashes or hangs: 0
+Elo: 5.75 +/- 2.70, nElo: 10.82 +/- 5.08
+LLR: 6.21 (-2.94, 2.94) [0.00, 5.00]
+How this run's games ended (stopped early on the printed scores / played out): net-turn0 won 2323 / 0; base-1226b won 2213 / 0; draws 2697 / 1767

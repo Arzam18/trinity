@@ -131,6 +131,22 @@ merges, releases and contact with CCRL (rule 6).
    It is not a time limit: what has been started is finished, nothing is
    rushed, shortened or dropped for the date, and new ideas and tests are
    welcome. The +10 line and the daily drift check are unchanged.
+   (Owner, 31 December 2026, 5:07 pm: "what date?  eliminate jan 16 date
+   .. no date .. we are open forever because we review this project every
+   freakin day", after "dont rush anything .. let it play out naturally":)
+   NO REVIEW DATE. The review of 16 January is gone, and no other date
+   takes its place; this wins over every review date, "last date" and
+   "at the review" in this file. The project is open and is reviewed
+   every day. Nothing parks Trinity by itself: parking, like going on, is
+   Ayman's word on any day he chooses. The +10 line (40/300 against the
+   rated engines, margin clear of zero, then the confirming games) stays
+   as the measure of a real gain, and any agent still says plainly when
+   it thinks the work is off track or drifting.
+   (Owner, the same day, 5:09 pm, "yes .. if we hit a brick wall and no
+   progress looks likely it will be obvious", to the advisor's "If you
+   want that date gone too, just say so":) THE GOAL HAS NO DATE EITHER:
+   CCRL 40/15 top 50, without "by October 2027". What stops the work is
+   a brick wall, seen and said plainly, not a calendar.
    (Owner, 23 December 2026, 8:24 am, "Yes to all four", to the
    Session's four questions of that morning, ESTIMATES.md, Decisions
    needed:) (1) The shelf bundle is merged into main (it passed #205;
@@ -198,6 +214,28 @@ merges, releases and contact with CCRL (rule 6).
    and its first look are measured against main as of 23 December 2026,
    commit 1109af7 (the main with the bundle merged; pinned as branch
    base-1223).
+   (Owner, 29 December 2026, morning, "Play it on GitHub", to the
+   Session's question, notice #18, with the referee's yes and her one
+   condition:) contempt's FIRST LOOK is played by the pool test on
+   GitHub's machines (10+0.1, 90 rounds, base-1223 against contempt)
+   instead of on the PC, because the PC plays one pair a night now. The
+   line is unchanged: below 0 the ten slow pairs are not played; at 0
+   or above they go ahead. Her condition is met in writing: contempt is
+   base-1223 plus the contempt change alone (ESTIMATES.md, 29 December).
+   (Owner, 30 December 2026, 6:59 am, "Set it aside for later", to the
+   advisor's question "May we drop contempt's ten nights on the PC?",
+   after its first look read +0.9 +/- 4.3, pool #26:) CONTEMPT IS SET
+   ASIDE. Its ten slow pairs are not queued now, though the look met
+   its line; they are not cancelled either. The review does not wait
+   for them. They are taken up again only on Ayman's word.
+   (Owner, the same day, 7:34 am, "yes", to the advisor's question, with
+   the referee's change pasted beside it:) ONE LAST TEST OF CONTEMPT, at 30
+   in place of 8, on GitHub's machines only: 10+0.1 against the five rated
+   engines, the early-draw rule of the match program off for both
+   builds, behind wideclip-main's runs and the fourth shelf. "Clearly
+   better" is above 0 with the whole margin clear; anything else closes
+   contempt for good, with no other value tried. Score decides, not the
+   number of draws. A pass is put to Ayman as a slow-clock test.
    (Owner, 20 December 2026, 12:45 pm, adopting the referee's line, "feb
    1":) the test for the shelf on 11 January, written now: if the shelf's
    method C run has finished and the combined estimate of the ideas it
@@ -230,6 +268,18 @@ merges, releases and contact with CCRL (rule 6).
    (calibration). Expect self-play gains to shrink against other engines.
 4. Log every predicted gain next to the actual result in `ESTIMATES.md`,
    and use that history to calibrate future estimates.
+   (Owner, 30 December 2026, 4:07 pm: "Fast games are only for sorting
+   ideas. A gain counts only when slow games show it, and we stop adding
+   up fast gains. -- yes", after the measuring study's step 1: 1.2.0 over
+   1.0.0 is +107 at 10+0.1 and +50 at 40/300.) SLOW GAMES COUNT. Fast
+   tests only sort ideas. A round's or a release's gain is its 40/300
+   result against the rated engines; from GitHub's pool test only once
+   main against main at 40/300 there has read zero with a margin of about
+   5 or less (the condition of 25 December stands). Fast gains are never
+   added up; where a forecast needs one, it counts at about one half
+   (measured: 0.47 +/- 0.09). A 40/300 gain is our own measure: progress
+   toward the goal is still reported against CCRL's own numbers. Which
+   tests a change must pass before a merge is unchanged.
 5. Protect credit: no scheduled check-ins or PR watching. Wait for the
    owner to paste results. One exception (owner, 18 October 2026): a daily
    morning check-in (scheduled task "Trinity morning check-in", 6:20 am
@@ -504,6 +554,12 @@ before any code (with the advisor's and Scout's additions):
    from a rested PC. The team no longer fills every free hour: no job is
    queued only so that the PC is not idle (this wins over "a lent PC is
    never idle" in rule 5). Needs runner.ps1 and a reinstall.
+   (Owner, 30 December 2026, 8:07 am: "Let pc work 24 hrs and sleep
+   between things".) The PC may work by day as well as by night whenever
+   Ayman is away from it (Trinity Away starts long jobs by day), always
+   with the rest of 30 minutes after a long job. This replaces the pause
+   by day of 28 December. Still no job only to fill time: planned work
+   is queued ahead, in order, so that one follows the other.
 10. (Advisor, 17 October) Approve-Scripts itself lists new risky lines
    (deletes, moves, downloads, git push, Windows settings), so Ayman does
    not rely only on the Session's summary. At most one approval a day (a
@@ -618,6 +674,16 @@ before any code (with the advisor's and Scout's additions):
    and the end by 6:55 am stay. (runner/runner.ps1; needs the runner
    reinstalled; until the log's RUNNER UP line shows it, 9 pm holds,
    and Trinity Away starts long jobs at once as before.)
+   (Reinstalled by Ayman on 29 December 2026: "07:55 RUNNER UP
+   (runner.ps1 of commit 473f01d)". Since then 7 pm holds, the wake
+   alarm is set on every check, so it also stands when he presses Sleep
+   himself, and the rest of rule 9 is in force; a pair is started only
+   if both halves and the rest fit before 6:55 am. The first real sleep
+   and wake between two halves is read from the log of that night.)
+   (Read the same night: the rest works. "21:32 DONE 2026-12-29-11",
+   "21:32 SLEEP (resting after a long job; ... wake timer set for
+   22:02)", "22:03 STARTED 2026-12-29-12": the PC slept 30 minutes and
+   woke itself. The 7 pm alarm has not been needed yet.)
 18. (Session, 16 November, after wdl25-900 missed two nights for want of
    a free 9-hour slot; needs Ayman's yes, a reinstall and an approval)
    Resumable training: a kb16.ps1 job with -Resume is treated like

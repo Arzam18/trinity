@@ -879,7 +879,7 @@ $script:JobSinceSleep = $false
 $script:NothingFits = $false
 $script:NextStart = $null
 $script:EveningHold = $null   # set in every cycle (Get-EveningHold)
-$script:WokeAt = $null
+$script:WokeAt = $null; $script:WokeByHand = $false
 $script:RestUntil = $null     # end of the rest after a long job
 $script:RestFor = ""          # the job that starts after it
 $script:StartedAt = Get-Date   # the runner starts when Windows starts
@@ -953,6 +953,14 @@ function Test-SleepNow {
     # Not for a few minutes: a job that can start within 10 minutes is waited for awake.
     # (The same for the last 10 minutes of a rest.)
     if ($script:NextStart -and ($script:NextStart - (Get-Date)).TotalMinutes -lt 10) { return $false }
+    # Woken by somebody and not by the runner's own alarm: awake for 30
+    # minutes, whatever the idle time says. Just after a wake it is still
+    # the one from before the sleep (31 December 2026, 4:51 pm: back to
+    # sleep while Ayman was sitting down at the PC).
+    if ($script:WokeByHand -and $script:WokeAt -and ((Get-Date) - $script:WokeAt).TotalMinutes -lt 30) {
+        Write-Note "Not sleeping yet: somebody woke the PC less than 30 minutes ago."
+        return $false
+    }
     $idle = Get-IdleMinutes
     if ($null -eq $idle) {
         # Idle time unknown (nobody signed in, or the beacon stopped). By day
@@ -974,6 +982,13 @@ function Test-SleepNow {
     if ($why) { Write-Note "Not sleeping by day: $why."; return $false }
     return $true
 }
+# The PC has just woken. By the runner's own alarm? Then that time has just
+# come; any other wake counts as somebody at the PC.
+function Set-Woke {
+    $script:WokeAt = Get-Date
+    $after = if ($script:AlarmAt) { ($script:WokeAt - $script:AlarmAt).TotalMinutes } else { -999 }
+    $script:WokeByHand = $after -lt -1 -or $after -gt 5
+}
 function Invoke-Sleep {
     $night = Test-Night
     $entered = Get-Date
@@ -985,6 +1000,7 @@ function Invoke-Sleep {
             # Half a minute late, so the check after waking falls inside the start time.
             $problem = [TrinityRunner.Sleeper]::WakeAt($script:NextStart.AddSeconds(30).ToUniversalTime().ToFileTimeUtc())
             $when = if ($script:NextStart.Date -eq (Get-Date).Date) { $script:NextStart.ToString("HH:mm") } else { $script:NextStart.ToString("ddd HH:mm", [Globalization.CultureInfo]::InvariantCulture) }
+            if (-not $problem) { $script:AlarmAt = $script:NextStart }
             $wake = if ($problem) { "; wake timer for $when NOT set: $problem" } else { "; wake timer set for $when" }
         }
         Write-Log "SLEEP: $what$wake; putting the PC to sleep"
@@ -997,7 +1013,7 @@ function Invoke-Sleep {
         # went on from here and put it straight back to sleep. A clock that
         # has jumped means the PC slept and was woken: look at everything again.
         if (((Get-Date) - $entered).TotalMinutes -gt 3) {
-            $script:WokeAt = Get-Date
+            Set-Woke
             Write-Log "Not sleeping: the PC slept and woke in the meantime (since $($entered.ToString('HH:mm')))"
             return
         }
@@ -1008,7 +1024,7 @@ function Invoke-Sleep {
         # once, before it dozes off again (it does so about 2 minutes after a
         # timer woke it).
         if (((Get-Date) - $asleep).TotalMinutes -gt 2) {
-            $script:WokeAt = Get-Date
+            Set-Woke
             Write-Log "The PC woke from sleep (asleep since about $($asleep.ToString('HH:mm')))"
         }
     } catch { Write-Log "SLEEP failed: $($_.Exception.Message)" }
@@ -1077,7 +1093,7 @@ while ($true) {
     while ((Get-Date) -lt $due) {
         Start-Sleep -Seconds 15
         $now = Get-Date
-        if (($now - $tick).TotalSeconds -gt 120) { $script:WokeAt = $now; Write-Log "The PC woke from sleep (asleep since about $($tick.ToString('HH:mm')))"; break }
+        if (($now - $tick).TotalSeconds -gt 120) { Set-Woke; Write-Log "The PC woke from sleep (asleep since about $($tick.ToString('HH:mm')))"; break }
         $tick = $now
     }
 }

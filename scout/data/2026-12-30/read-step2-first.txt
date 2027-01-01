@@ -1,0 +1,37 @@
+share kept from 10+0.1 to 40/300 | mean fast gap, margin | below | fits | go | above +185
+  1.10 | +73 +/- 7.3 | 43% | 57% | 0% | 0%
+  1.00 | +82 +/- 7.4 | 2% | 95% | 3% | 0%
+  0.90 | +94 +/- 7.4 | 0% | 40% | 60% | 0%
+  0.75 | +118 +/- 7.4 | 0% | 0% | 100% | 0%
+  0.62 | +149 +/- 7.5 | 0% | 0% | 100% | 0%
+  0.50 | +196 +/- 7.8 | 0% | 0% | 2% | 98%
+  0.40 | +260 +/- 8.2 | 0% | 0% | 0% | 100%
+their mean gap at 10+0.1 +60.0 +/- 9.4; CCRL +82.1 on the pool test's scale (raw +86.3) +/- 7.0; difference -22.1 +/- 11.7
+ROW: BELOW CCRL'S GAPS: not foreseen; no 40/300 game before the cause is looked for; the advisor decides
+report only: CCRL shows 1.37 +/- 0.24 of their fast gap
+their mean gap at 10+0.1 +69.8 +/- 9.4; CCRL +82.1 on the pool test's scale (raw +86.3) +/- 7.0; difference -12.2 +/- 11.7
+ROW: BELOW CCRL'S GAPS: not foreseen; no 40/300 game before the cause is looked for; the advisor decides
+report only: CCRL shows 1.17 +/- 0.18 of their fast gap
+their mean gap at 10+0.1 +70.8 +/- 9.4; CCRL +82.1 on the pool test's scale (raw +86.3) +/- 7.0; difference -11.2 +/- 11.7
+ROW: THE FAST WAY FITS CCRL for these three: the proof of the fix can no longer pass; the 41 hours could only look for a fault
+NOTE: the proof in read-step3.py, on the raw CCRL gap, says otherwise here; settle that before any 40/300 game
+report only: CCRL shows 1.16 +/- 0.18 of their fast gap
+their mean gap at 10+0.1 +93.3 +/- 9.4; CCRL +82.1 on the pool test's scale (raw +86.3) +/- 7.0; difference +11.2 +/- 11.7
+ROW: THE FAST WAY FITS CCRL for these three: the proof of the fix can no longer pass; the 41 hours could only look for a fault
+report only: CCRL shows 0.88 +/- 0.11 of their fast gap
+their mean gap at 10+0.1 +94.3 +/- 9.4; CCRL +82.1 on the pool test's scale (raw +86.3) +/- 7.0; difference +12.2 +/- 11.7
+ROW: ABOVE CCRL'S GAPS, up to +185: going on as planned is worth asking the advisor
+NOTE: the proof in read-step3.py, on the raw CCRL gap, says otherwise here; settle that before any 40/300 game
+report only: CCRL shows 0.87 +/- 0.11 of their fast gap
+their mean gap at 10+0.1 +98.5 +/- 9.4; CCRL +82.1 on the pool test's scale (raw +86.3) +/- 7.0; difference +16.5 +/- 11.7
+ROW: ABOVE CCRL'S GAPS, up to +185: going on as planned is worth asking the advisor
+report only: CCRL shows 0.83 +/- 0.10 of their fast gap
+their mean gap at 10+0.1 +149.0 +/- 9.4; CCRL +82.1 on the pool test's scale (raw +86.3) +/- 7.0; difference +66.9 +/- 11.7
+ROW: ABOVE CCRL'S GAPS, up to +185: going on as planned is worth asking the advisor
+report only: CCRL shows 0.55 +/- 0.06 of their fast gap
+their mean gap at 10+0.1 +184.5 +/- 9.4; CCRL +82.1 on the pool test's scale (raw +86.3) +/- 7.0; difference +102.4 +/- 11.7
+ROW: ABOVE CCRL'S GAPS, up to +185: going on as planned is worth asking the advisor
+report only: CCRL shows 0.44 +/- 0.04 of their fast gap
+their mean gap at 10+0.1 +185.5 +/- 9.4; CCRL +82.1 on the pool test's scale (raw +86.3) +/- 7.0; difference +103.4 +/- 11.7
+ROW: ABOVE +185: rule C is headed for 'cannot tell'; the advisor decides before any 40/300 game
+report only: CCRL shows 0.44 +/- 0.04 of their fast gap

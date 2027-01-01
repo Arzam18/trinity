@@ -51,7 +51,7 @@ on:
         description: "Base branch it is compared with, or engine:<folder>"
         default: "main"
       tc:
-        description: "Time control: 10+0.1 (the calibration's own) or a slow one such as 40/300"
+        description: "Time control: 10+0.1 (the calibration's own) or a slow one such as 40/300; depth=1 in place of a clock lets every engine search one move deep (the lab)"
         default: "10+0.1"
       rounds:
         description: "Rounds per opponent on each machine (a round is 2 games; against the five rated engines 100 makes 1,000 games per build on each machine at 10+0.1, about 4.5 hours by the trial of 23 December; a job is stopped at 5 hours 50)"
@@ -69,6 +69,11 @@ on:
         type: choice
         options: ["usual", "new"]
         default: "usual"
+      draw_stop:
+        description: "on (usual): a game is stopped as drawn when both engines print a nearly level score. off: such games are played out, for a build that changes the printed scores (contempt); they take longer, so fewer rounds fit"
+        type: choice
+        options: ["on", "off"]
+        default: "on"
       stand_in:
         description: "Machinery trial only (leave empty for a real test): a Trinity branch or tag that plays instead of the rated engines, for example release-1.0.0"
         default: ""
@@ -100,6 +105,7 @@ jobs:
       HASH: ${{ inputs.hash }}
       SPREAD: ${{ inputs.spread }}
       OPPONENTS: ${{ inputs.opponents }}
+      DRAW_STOP: ${{ inputs.draw_stop || 'on' }}
       NEW_ENGINES: ${{ inputs.opponents == 'new' || startsWith(inputs.branch, 'engine:') || startsWith(inputs.base, 'engine:') }}
     steps:
       - uses: actions/checkout@v4
@@ -121,7 +127,7 @@ jobs:
               if ($LASTEXITCODE -ne 0) { throw "No branch or tag called '$ref' on GitHub." }
             }
           }
-          if ($env:TC -notmatch '^([0-9]+/)?[0-9]+(\.[0-9]+)?(\+[0-9]+(\.[0-9]+)?)?$') { throw "Time control must look like 10+0.1 or 40/300." }
+          if ($env:TC -notmatch '^([0-9]+/)?[0-9]+(\.[0-9]+)?(\+[0-9]+(\.[0-9]+)?)?$' -and $env:TC -notmatch '^depth=[0-9]{1,2}$') { throw "Time control must look like 10+0.1 or 40/300, or depth=1." }
           if ($env:ROUNDS -notmatch '^[0-9]+$' -or [int]$env:ROUNDS -lt 1 -or [int]$env:ROUNDS -gt 500) { throw "Rounds must be 1 to 500." }
           if (@("16", "64", "256") -notcontains $env:HASH) { throw "Hash must be 16, 64 or 256." }
           if ($env:SPREAD -eq "yes" -and $env:STAND_IN) { throw "spread works only with the five rated engines." }
@@ -266,6 +272,36 @@ jobs:
           }
           throw "The match program or the openings could not be downloaded in eight tries."
 
+      # The two builds' speed on this very machine, taken in turn before the
+      # games (the referee's verdict of 30 December 2026 on contempt at 30: a
+      # run whose builds differ in speed without reason is not read). It
+      # only measures: a failure here never stops the games.
+      - name: Speed of the two builds
+        shell: powershell
+        run: |
+          if ("$env:CAND $env:BASE" -match 'engine:') { Write-Host "Another engine: no bench of ours."; exit 0 }
+          try {
+            . .\scripts\common.ps1
+            $exe = @{}
+            foreach ($side in @("base", "cand")) {
+              $ref = if ($side -eq "base") { $env:BASE } else { $env:CAND }
+              git rev-parse --verify --quiet "origin/$ref" | Out-Null
+              $exe[$side] = @(Build-Trinity $(if ($LASTEXITCODE -eq 0) { "origin/$ref" } else { "refs/tags/$ref" }))[-1]
+            }
+            $nps = @{ base = @(); cand = @() }
+            for ($i = 0; $i -lt 9; $i++) {
+              foreach ($side in $(if ($i % 2) { @("cand", "base") } else { @("base", "cand") })) {
+                if ((Get-NativeOutput $exe[$side] @("bench")) -match "(\d+) nodes (\d+) nps") { $nps[$side] += [long]$Matches[2] }
+              }
+            }
+            $mid = @{}
+            foreach ($side in @("base", "cand")) { $mid[$side] = @($nps[$side] | Sort-Object)[4] }
+            New-Item -ItemType Directory -Force -Path "out" | Out-Null
+            Set-Content -LiteralPath "out\speed-$($env:MACHINE).txt" -Value "SPEED base $($mid['base']) cand $($mid['cand'])" -Encoding ASCII
+            Get-Content "out\speed-$($env:MACHINE).txt"
+          } catch { Write-Host "The speed was not measured: $($_.Exception.Message)" }
+          exit 0
+
       # Both builds on this machine, one after the other, on the same
       # openings. Odd machines play the base first, even ones the candidate,
       # so that "first" and "second" favour neither.
@@ -281,6 +317,7 @@ jobs:
             if ($env:STAND_IN) { $more = @("-Vs", "StandIn") }
             if ($env:SPREAD -eq "yes") { $more = @("-Vs", $(if ($env:OPPONENTS -eq "new") { @("SlowChess-2.8", "Seer-2.6", "rofChade-3.1", "RubiChess-20240112", "Alexandria-9.1.0") } else { @("akimbo-1.0.0", "Patricia", "Bread", "Prune", "Hobbes") })[([int]$env:MACHINE - 1) % 5]) }
             if ($env:OPPONENTS -eq "new") { $more += @("-Opponents", "new") }
+            if ($env:DRAW_STOP -eq "off") { $more += "-NoDrawStop" }
             $who = if ($ref -match '^engine:(.+)$') { @("-Engine", $Matches[1]) } else { @("-Ref", $ref) }
             Write-Host "===== $side : $ref (openings number $seed) ====="
             & powershell -NoProfile -ExecutionPolicy Bypass -File scripts\calibrate.ps1 @who -TC $env:TC -Rounds $env:ROUNDS `
@@ -365,6 +402,7 @@ jobs:
       HASH: ${{ inputs.hash }}
       SPREAD: ${{ inputs.spread }}
       OPPONENTS: ${{ inputs.opponents }}
+      DRAW_STOP: ${{ inputs.draw_stop || 'on' }}
       NUMBER: ${{ github.run_number }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
@@ -378,7 +416,7 @@ jobs:
           {
             echo "Pool test #$NUMBER, finished $(date -u '+%Y-%m-%d %H:%M UTC')"
             echo "Run: $RUN_URL (run id ${{ github.run_id }})"
-            echo "Test: '$CAND' against '$BASE', each against $([ -n "$STAND_IN" ] && echo "the stand-in '$STAND_IN' (a machinery trial, not a measurement against rated engines)" || { [ "$OPPONENTS" = new ] && echo "the second set of five rated engines" || echo "the five rated engines"; }), tc $TC, $ROUNDS rounds per opponent on each of 15 Windows machines, 3 games at a time, hash $HASH MB, $([ "$SPREAD" = yes ] && echo 'one opponent a machine, ')the same openings for both builds on each machine"
+            echo "Test: '$CAND' against '$BASE', each against $([ -n "$STAND_IN" ] && echo "the stand-in '$STAND_IN' (a machinery trial, not a measurement against rated engines)" || { [ "$OPPONENTS" = new ] && echo "the second set of five rated engines" || echo "the five rated engines"; }), tc $TC, $ROUNDS rounds per opponent on each of 15 Windows machines, 3 games at a time, hash $HASH MB, $([ "$SPREAD" = yes ] && echo 'one opponent a machine, ')the same openings for both builds on each machine$([ "$DRAW_STOP" = off ] && echo '; the early-draw rule was OFF for both builds')"
             cat result.txt
           } > pool.txt
           { echo '```'; cat pool.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

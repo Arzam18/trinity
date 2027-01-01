@@ -52,13 +52,29 @@ def wld(letters):
     return s.count("W"), s.count("L"), s.count("D")
 
 
+def speed(folder):
+    """The candidate's bench speed against the base's, machine by machine."""
+    ratios = []
+    for path in sorted(glob.glob(os.path.join(folder, "*", "speed-*.txt"))):
+        m = re.search(r"SPEED base (\d+) cand (\d+)", open(path, encoding="utf-8", errors="replace").read())
+        if m and int(m.group(1)) > 0:
+            ratios.append(100 * int(m.group(2)) / int(m.group(1)))
+    if len(ratios) < 2:
+        print("Speed: not measured in this run")
+        return
+    mean = sum(ratios) / len(ratios)
+    var = sum((x - mean) ** 2 for x in ratios) / (len(ratios) - 1)
+    print(f"Speed (bench, middle of 9 a machine, {len(ratios)} machines): the candidate runs at {mean:.1f}% +/- {1.96 * math.sqrt(var / len(ratios)):.1f} of the base's speed")
+
+
 def faults(folder):
-    """Faults by engine name from the match program's logs."""
+    """Faults by build and engine name from the match program's logs."""
     kinds = (("lost on time", r"(White|Black) loses on time"),
              ("illegal move", r"(White|Black) makes an illegal move"),
              ("crash or stall", r"(White|Black)(?: disconnects|'s connection stalls)"))
     count, games = {}, 0
     for log in glob.glob(os.path.join(folder, "*", "logs-*", "*.log")):
+        build = "candidate" if os.path.basename(os.path.dirname(log)) == "logs-cand" else "base"
         raw = open(log, "rb").read()
         # Windows PowerShell writes these logs as UTF-16.
         text = raw.decode("utf-16", errors="replace") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8", errors="replace")
@@ -71,6 +87,7 @@ def faults(folder):
                 k = re.search(pattern, m.group(3))
                 if k:
                     who = m.group(1) if k.group(1) == "White" else m.group(2)
+                    who = f"{who} ({build}'s games)"
                     count[(who, label)] = count.get((who, label), 0) + 1
     return count, games
 
@@ -137,6 +154,7 @@ def main(folder):
         print(line)
         if opp == "ALL":
             total_line = f"POOL RESULT: candidate minus base {diff:+.1f} +/- {paired:.1f} (paired; {apart:.1f} apart) over {2 * n} games a build"
+    speed(folder)
     count, games = faults(folder)
     if games:
         names = sorted({who for who, _ in count})

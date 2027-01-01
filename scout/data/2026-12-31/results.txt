@@ -1,0 +1,38 @@
+random   n 900, mistake 5.36 points (4.88 to 5.98); pieces 18.0 pawns 8.7 castling still possible 23% level within 0.50: 25%, beyond 3.00: 40%
+real     n 900, mistake 4.80 points (4.30 to 5.43); pieces 15.5 pawns 8.0 castling still possible 5% level within 0.50: 36%, beyond 3.00: 33%
+outside  n 900, mistake 4.40 points (3.99 to 4.81); pieces 18.2 pawns 9.4 castling still possible 8% level within 0.50: 52%, beyond 3.00: 6%
+same pieces and size of score: real minus random -1.15 points
+same pieces and size of score: outside minus random -1.04 points
+(0, 50) {'random': '3.90 (n 223)', 'real': '3.14 (n 323)', 'outside': '3.59 (n 466)'}
+(51, 150) {'random': '4.92 (n 170)', 'real': '4.55 (n 161)', 'outside': '4.65 (n 300)'}
+(151, 400) {'random': '6.11 (n 198)', 'real': '5.95 (n 175)', 'outside': '6.46 (n 98)'}
+(401, 9999) {'random': '6.17 (n 309)', 'real': '6.36 (n 241)', 'outside': '7.28 (n 36)'}
+pieces (2, 10) {'random': '4.72 (n 247)', 'real': '4.97 (n 266)', 'outside': '2.37 (n 190)'}
+pieces (11, 18) {'random': '6.13 (n 235)', 'real': '4.69 (n 330)', 'outside': '5.59 (n 273)'}
+pieces (19, 26) {'random': '7.05 (n 199)', 'real': '5.25 (n 221)', 'outside': '5.18 (n 303)'}
+pieces (27, 32) {'random': '3.71 (n 219)', 'real': '3.51 (n 83)', 'outside': '3.11 (n 134)'}
+
+1800 positions; squared error of the first look 65.2 ; of the 5,000-position score 22.7
+top   5% by disagreement (18.2 points and more): holds 49% of the squared error; still there at 300,000: 91%; sign right 97%; removed by learning it 89% of its error
+top  10% by disagreement (13.1 points and more): holds 61% of the squared error; still there at 300,000: 86%; sign right 95%; removed by learning it 84% of its error
+top  20% by disagreement (8.3 points and more): holds 75% of the squared error; still there at 300,000: 83%; sign right 92%; removed by learning it 77% of its error
+top  40% by disagreement (4.7 points and more): holds 87% of the squared error; still there at 300,000: 82%; sign right 90%; removed by learning it 72% of its error
+top 100% by disagreement (0.0 points and more): holds 100% of the squared error; still there at 300,000: 81%; sign right 78%; removed by learning it 65% of its error
+bottom half: holds 8% of the squared error
+
+('random', 'real') 1800
+  top fifth  {'1.0.0': 18.47, 'main': 17.38, 'turn0': 16.95} (typical error, points)
+  next       {'1.0.0': 7.76, 'main': 7.34, 'turn0': 7.31} (typical error, points)
+  calm half  {'1.0.0': 3.41, 'main': 3.12, 'turn0': 3.43} (typical error, points)
+  all        {'1.0.0': 9.6, 'main': 9.03, 'turn0': 8.91}
+('outside',) 900
+  top fifth  {'1.0.0': 15.22, 'main': 13.54, 'turn0': 13.35} (typical error, points)
+  next       {'1.0.0': 6.62, 'main': 5.55, 'turn0': 5.49} (typical error, points)
+  calm half  {'1.0.0': 3.22, 'main': 2.9, 'turn0': 2.66} (typical error, points)
+  all        {'1.0.0': 8.04, 'main': 7.08, 'turn0': 6.94}
+below 1.5 points: 25% of positions, 3% of the squared error; keeping one in three leaves 83% of positions
+below 2.0 points: 31% of positions, 4% of the squared error; keeping one in three leaves 79% of positions
+below 2.5 points: 38% of positions, 6% of the squared error; keeping one in three leaves 74% of positions
+below 3.0 points: 45% of positions, 7% of the squared error; keeping one in three leaves 70% of positions
+below 3.5 points: 49% of positions, 8% of the squared error; keeping one in three leaves 67% of positions
+below 4.0 points: 54% of positions, 10% of the squared error; keeping one in three leaves 64% of positions
