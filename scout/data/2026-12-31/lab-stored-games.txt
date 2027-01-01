@@ -1,4 +1,9 @@
-Today's main and the five usual opponents, games already played:
+Today's main and the usual five, games ALREADY SEEN (a hint, cannot count):
+THE LINES, 10+0.1 less 40/300, today's main. Equals: Bread, Patricia, Prune, akimbo
+  A. Trinity against her equals: change +35 +/- 15: MET: she is weaker than her equals when there is MORE time
+  B: not read (the control was not played at both clocks)
+  Not met means: nothing of about the size the trials could see, never "no weakness". Met: to be confirmed on new openings.
+
 
 10+0.1: 27000 games; slope 1.38 +/- 0.35 (points here for one point of CCRL rating)
   Bread over main: gap -107, excess -49 +/- 48
@@ -21,40 +26,3 @@ CHANGE of the excess between clocks (the reading)
   Prune over main: 10+0.1 less 40/300: -33 +/- 17
   akimbo over main: 10+0.1 less 40/300: -18 +/- 37
 
-1.0.0 and 1.2.0:
-
-10+0.1: 25200 games; slope 1.04 +/- 0.29 (points here for one point of CCRL rating)
-  Bread over 1.0.0: gap +21, excess +17 +/- 28
-  Hobbes over 1.0.0: gap +228, excess +130 +/- 37
-  Patricia over 1.0.0: gap +6, excess +36 +/- 28
-  Prune over 1.0.0: gap +74, excess +59 +/- 17
-  akimbo over 1.0.0: gap -5, excess +45 +/- 34
-  Bread over 1.2.0: gap -92, excess -86 +/- 48
-  Hobbes over 1.2.0: gap +115, excess +25 +/- 50
-  Patricia over 1.2.0: gap -107, excess -69 +/- 46
-  Prune over 1.2.0: gap -39, excess -50 +/- 25
-  akimbo over 1.2.0: gap -118, excess -58 +/- 57
-
-40/300: 3240 games; slope 0.95 +/- 0.30 (points here for one point of CCRL rating)
-  Bread over 1.0.0: gap +3, excess -1 +/- 27
-  Hobbes over 1.0.0: gap +142, excess +51 +/- 40
-  Patricia over 1.0.0: gap -28, excess -3 +/- 28
-  Prune over 1.0.0: gap +34, excess +12 +/- 25
-  akimbo over 1.0.0: gap -31, excess +16 +/- 35
-  Bread over 1.2.0: gap -49, excess -44 +/- 43
-  Hobbes over 1.2.0: gap +90, excess +8 +/- 50
-  Patricia over 1.2.0: gap -80, excess -47 +/- 43
-  Prune over 1.2.0: gap -18, excess -33 +/- 37
-  akimbo over 1.2.0: gap -83, excess -26 +/- 55
-
-CHANGE of the excess between clocks (the reading)
-  Bread over 1.0.0: 10+0.1 less 40/300: +17 +/- 15
-  Hobbes over 1.0.0: 10+0.1 less 40/300: +78 +/- 32
-  Patricia over 1.0.0: 10+0.1 less 40/300: +39 +/- 19
-  Prune over 1.0.0: 10+0.1 less 40/300: +47 +/- 20
-  akimbo over 1.0.0: 10+0.1 less 40/300: +29 +/- 22
-  Bread over 1.2.0: 10+0.1 less 40/300: -43 +/- 16
-  Hobbes over 1.2.0: 10+0.1 less 40/300: +17 +/- 29
-  Patricia over 1.2.0: 10+0.1 less 40/300: -21 +/- 22
-  Prune over 1.2.0: 10+0.1 less 40/300: -17 +/- 21
-  akimbo over 1.2.0: 10+0.1 less 40/300: -32 +/- 24

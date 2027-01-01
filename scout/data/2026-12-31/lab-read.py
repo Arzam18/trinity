@@ -48,25 +48,31 @@ def redraw(v,rng):
     n=sum(v);w,l=v[0]/n,v[1]/n
     W=min(n,max(0,rng.gauss(n*w,math.sqrt(n*w*(1-w)))));q=l/max(1e-9,1-w)
     L=min(n-W,max(0,rng.gauss((n-W)*q,math.sqrt(max(0,(n-W)*q*(1-q))))));return [W,L,n-W-L]
+CONTROL='rofChade-3.1';KEEP=None   # KEEP: the engines played at every clock read; only they draw the line
 def line(s,rt,out=()):
-    X=[(rt[p],s[p]) for p in s if p in rt and p not in STRONG and p not in out];n=len(X);mx=sum(a for a,b in X)/n;my=sum(b for a,b in X)/n
-    return sum((a-mx)*(b-my) for a,b in X)/sum((a-mx)**2 for a,b in X)
+    """Slope and mean point of the line: strength here against CCRL rating, engines neither strong nor Trinity."""
+    X=[(rt[p],s[p]) for p in s if p in rt and p not in STRONG and p not in out and (KEEP is None or p in KEEP)]
+    n=len(X);mx=sum(a for a,b in X)/n;my=sum(b for a,b in X)/n
+    return sum((a-mx)*(b-my) for a,b in X)/sum((a-mx)**2 for a,b in X),mx,my
 def excess(s,rt,T):
-    """The strong engines, and for comparison every other one with the line laid without it."""
+    """Each engine's lead over Trinity beyond its rating; the line is laid without that engine, and for the strong ones without the control."""
     f=lambda x,k:s[x]-s[T]-k*(rt[x]-rt['T '+T])
-    return line(s,rt),{x:f(x,line(s,rt,(x,))) for x in s if x in rt}
+    return line(s,rt)[0],{x:f(x,line(s,rt,(CONTROL,) if x in STRONG else (x,))[0]) for x in s if x in rt and (KEEP is None or x in KEEP)}
+def own(s,rt,T):
+    """Line A: how far Trinity stands above (+) or below (-) the line through her equals at this clock."""
+    k,mx,my=line(s,rt);return s[T]-my-k*(rt['T '+T]-mx)
 if __name__=='__main__':
     F=sys.argv[1];C={a.split('=')[0]:load(F,a.split('=')[1].split(',')) for a in sys.argv[2:]};rng=random.Random(6);ALL={**R,**{'T '+k:v for k,v in RT.items()}};full={c:v[0] for c,v in ALL.items()}
     names=None
     for c,G in C.items():
         t={a for a,b in G if a not in R};names=t if names is None else names&t
-    T=sorted(names)
+    T=sorted(names);KEEP=set.intersection(*[{x for k in G for x in k} for G in C.values()])
     base={c:fit(G) for c,G in C.items()};BS=[]
     for _ in range(400):
         rt={p:rng.gauss(a,m/1.96) for p,(a,m) in ALL.items()};BS.append((rt,{c:fit({k:redraw(v,rng) for k,v in G.items()}) for c,G in C.items()}))
     sp=lambda v:1.96*math.sqrt(sum((x-sum(v)/len(v))**2 for x in v)/len(v))
     for c,G in C.items():
-        s=base[c];k,_=excess(s,full,T[0]);ks=[line(b[c],rt) for rt,b in BS]
+        s=base[c];k,_=excess(s,full,T[0]);ks=[line(b[c],rt)[0] for rt,b in BS]
         print(f'\n{c}: {round(sum(map(sum,G.values())))} games; slope {k:.2f} +/- {sp(ks):.2f} (points here for one point of CCRL rating)')
         for t in T:
             _,e=excess(s,full,t)
@@ -79,14 +85,23 @@ if __name__=='__main__':
                 a=excess(base[L[i]],full,t)[1];b=excess(base[L[j]],full,t)[1]
                 for x in a:
                     if x in b:print(f'  {x} over {t}: {L[i]} less {L[j]}: {a[x]-b[x]:+.0f} +/- {sp([excess(q[L[i]],rt,t)[1][x]-excess(q[L[j]],rt,t)[1][x] for rt,q in BS]):.0f}')
-    # The line of docs/the-lab.md: first clock less second clock, for today's main.
-    if len(L)==2 and 'main' in T and 'rofChade-3.1' in base[L[0]] and 'rofChade-3.1' in base[L[1]]:
-        ch=lambda p,q,rt,x:excess(p,rt,'main')[1][x]-excess(q,rt,'main')[1][x]
-        ok={1:[],-1:[]};print(f'\nTHE LINE, {L[0]} less {L[1]}, today\'s main')
-        for x in STRONG:
-            f=lambda p,q,rt:ch(p,q,rt,x);g=lambda p,q,rt:f(p,q,rt)-ch(p,q,rt,'rofChade-3.1')
-            v,m=f(base[L[0]],base[L[1]],full),sp([f(q[L[0]],q[L[1]],rt) for rt,q in BS])
-            w,n=g(base[L[0]],base[L[1]],full),sp([g(q[L[0]],q[L[1]],rt) for rt,q in BS])
-            print(f'  {x}: change {v:+.0f} +/- {m:.0f}; beyond the control {w:+.0f} +/- {n:.0f}')
-            for s in ok:ok[s].append(s*v>=20 and s*v>m and s*w>n)
-        print('  READING:','behind when there is little time (to be confirmed on new openings)' if all(ok[1]) else 'behind when there is more time (to be confirmed on new openings)' if all(ok[-1]) else 'no weak step shown (one of the two strong engines meets it: ask for a third)' if any(ok[1]) or any(ok[-1]) else 'no weak step shown')
+    # The two lines of docs/the-lab.md: first (faster) clock less second clock, for today's main.
+    if len(L)==2 and 'main' in T:
+        P,Q=base[L[0]],base[L[1]];print(f"\nTHE LINES, {L[0]} less {L[1]}, today's main. Equals: {', '.join(sorted(x for x in KEEP if x in R and x not in STRONG))}")
+        h=lambda p,q,rt:own(p,rt,'main')-own(q,rt,'main')
+        v,m=h(P,Q,full),sp([h(q[L[0]],q[L[1]],rt) for rt,q in BS]);A='not met'
+        if v<=-20 and -v>m:A='MET: she is weaker than her equals when there is LESS time'
+        if v>=20 and v>m:A='MET: she is weaker than her equals when there is MORE time'
+        print(f'  A. Trinity against her equals: change {v:+.0f} +/- {m:.0f}: {A}')
+        ok={1:[],-1:[]}
+        if CONTROL in KEEP:
+            ch=lambda p,q,rt,x:excess(p,rt,'main')[1][x]-excess(q,rt,'main')[1][x]
+            for x in STRONG:
+                if x not in KEEP:continue
+                g=lambda p,q,rt:ch(p,q,rt,x)-ch(p,q,rt,CONTROL)
+                w,n=g(P,Q,full),sp([g(q[L[0]],q[L[1]],rt) for rt,q in BS]);print(f'  B. {x} beyond the control: change {w:+.0f} +/- {n:.0f}')
+                for s in ok:ok[s].append(s*w>=20 and s*w>n)
+            two=len(ok[1])==2
+            print('  B:','MET: the strong engines gain when there is LESS time' if two and all(ok[1]) else 'MET: the strong engines gain when there is MORE time' if two and all(ok[-1]) else 'not met')
+        else:print('  B: not read (the control was not played at both clocks)')
+        print('  Not met means: nothing of about the size the trials could see, never "no weakness". Met: to be confirmed on new openings.')
