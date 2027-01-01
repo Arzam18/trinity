@@ -51,7 +51,7 @@ on:
         description: "Base branch it is compared with, or engine:<folder>"
         default: "main"
       tc:
-        description: "Time control: 10+0.1 (the calibration's own) or a slow one such as 40/300"
+        description: "Time control: 10+0.1 (the calibration's own) or a slow one such as 40/300; depth=1 in place of a clock lets every engine search one move deep (the lab)"
         default: "10+0.1"
       rounds:
         description: "Rounds per opponent on each machine (a round is 2 games; against the five rated engines 100 makes 1,000 games per build on each machine at 10+0.1, about 4.5 hours by the trial of 23 December; a job is stopped at 5 hours 50)"
@@ -127,7 +127,7 @@ jobs:
               if ($LASTEXITCODE -ne 0) { throw "No branch or tag called '$ref' on GitHub." }
             }
           }
-          if ($env:TC -notmatch '^([0-9]+/)?[0-9]+(\.[0-9]+)?(\+[0-9]+(\.[0-9]+)?)?$') { throw "Time control must look like 10+0.1 or 40/300." }
+          if ($env:TC -notmatch '^([0-9]+/)?[0-9]+(\.[0-9]+)?(\+[0-9]+(\.[0-9]+)?)?$' -and $env:TC -notmatch '^depth=[0-9]{1,2}$') { throw "Time control must look like 10+0.1 or 40/300, or depth=1." }
           if ($env:ROUNDS -notmatch '^[0-9]+$' -or [int]$env:ROUNDS -lt 1 -or [int]$env:ROUNDS -gt 500) { throw "Rounds must be 1 to 500." }
           if (@("16", "64", "256") -notcontains $env:HASH) { throw "Hash must be 16, 64 or 256." }
           if ($env:SPREAD -eq "yes" -and $env:STAND_IN) { throw "spread works only with the five rated engines." }

@@ -3023,6 +3023,11 @@ network, and the second week merged nothing):
    engines ranked 26 to 50, to see where she is behind. Scout writes the
    plan first; no game before the referee has read it. Its place: behind
    her network's two checks, the shelf, contempt30 and step 2's first part.
+   4:13 pm: SCOUT'S PLAN IS IN (the page's end); it waits for the referee's
+   reading. Its one wish is done: the pool test takes "depth=1" in place of
+   a clock (scripts/calibrate.ps1, GitHub's machines only; tried here with
+   the match program, 40 games). In its turn: a 1-round trial of each run,
+   then the four runs.
   2026-12-03, afternoon: still nothing running, by rule: Ayman changed
   the originality rule this morning (published ideas allowed, with the
   source named; no code looked at or copied) and asked for the fence

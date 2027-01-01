@@ -454,6 +454,9 @@ try {
         $openingSeed = [long](Get-Date).AddMinutes(-435).ToString("yyyyMMdd")
     }
 
+    # "depth=1" in place of a clock: every move is searched that deep (the lab,
+    # docs/the-lab.md; GitHub's machines only, never a rating).
+    $limit = if ($TC -match '^depth=\d+$') { $TC } else { "tc=$TC" }
     Write-Step "Calibration of '$Ref' ($($built.Count) opponents x $(2 * $Rounds) games, $TC, $Concurrency games at a time)"
     Write-Host "This takes about 30 minutes per opponent. To stop early, press Ctrl+C."
     $keepAwake = Start-KeepAwake
@@ -520,7 +523,7 @@ try {
             if ($Engine -like "SlowChess*") { $own += "option.OwnBook=false" }
             if ($o.Name -like "SlowChess*") { $other += "option.OwnBook=false" }
             $fcHead = $own + $other + @(
-                "-each", "proto=uci", "tc=$TC", "option.Hash=$Hash", "option.Threads=1",
+                "-each", "proto=uci", $limit, "option.Hash=$Hash", "option.Threads=1",
                 $syzygyArg
             )
         }
