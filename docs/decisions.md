@@ -118,3 +118,5 @@ and ESTIMATES.md.
   and one engine near her own level. Their programs are run, their code is
   never read. The advisor says yes; Scout writes the plan; it waits behind
   the tests already in line.
+- **5:06 pm, pace.** "dont rush anything .. let it play out naturally". The
+  tests and the lab keep their order; nothing is hurried for a date.
